@@ -1,0 +1,56 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    name: Deploy Staging
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Tambahkan server ke known_hosts
+        run: |
+          ssh-keyscan -H ${{ secrets.STAGING_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy ke server Staging
+        run: |
+          ssh ${{ secrets.STAGING_USER }}@${{ secrets.STAGING_HOST }} << 'ENDSSH'
+            set -e
+            echo "=== Masuk ke direktori project ==="
+            cd ${{ secrets.STAGING_PATH }}
+            
+            echo "=== Pull perubahan terbaru dari develop ==="
+            git pull origin develop
+            
+            echo "=== Build dan restart container Staging ==="
+            docker compose -f docker-compose.yml -f docker-compose.staging.yml \
+              up -d --build --remove-orphans
+            
+            echo "=== Bersihkan image Docker yang tidak terpakai ==="
+            docker image prune -f
+            
+            echo "=== Deploy Staging selesai! ==="
+            docker compose -f docker-compose.yml -f docker-compose.staging.yml ps
+          ENDSSH
+
+      - name: Notifikasi sukses
+        if: success()
+        run: |
+          echo "✅ Deploy Staging berhasil ke dev-rps.isusay.my.id"
+
+      - name: Notifikasi gagal
+        if: failure()
+        run: |
+          echo "❌ Deploy Staging GAGAL! Periksa log di atas."

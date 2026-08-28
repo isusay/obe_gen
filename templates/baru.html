@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}RPS Baru — Generator RPS{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>RPS Baru</h2>
+  <p><a class="plain" href="{{ url_for('index') }}">&larr; Daftar RPS</a></p>
+</div>
+
+{% if not daftar_prodi %}
+<div class="kosong">
+  Belum ada program studi terdaftar. <a class="plain" href="{{ url_for('prodi_baru_form') }}">Tambah prodi</a> dulu
+  (isi CPL &amp; bahan kajiannya) sebelum membuat RPS.
+</div>
+{% else %}
+
+<form method="get" action="{{ url_for('baru_form') }}" style="margin-bottom:1.2rem; max-width:340px;">
+  <div class="field">
+    <label for="pilih-prodi">Program studi</label>
+    <select id="pilih-prodi" name="prodi" onchange="this.form.submit()">
+      <option value="">— pilih prodi —</option>
+      {% for p in daftar_prodi %}
+        <option value="{{ p.kode }}" {% if prodi and prodi.kode == p.kode %}selected{% endif %}>{{ p.nama }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+{% if not prodi %}
+<p style="color:var(--muted); font-size:.88rem;">Pilih program studi dulu untuk memuat daftar CPL &amp; bahan kajiannya.</p>
+{% elif not cpl_ref or not bk_ref %}
+<div class="kosong">
+  Prodi <b>{{ prodi.nama }}</b> belum punya {{ 'CPL' if not cpl_ref else 'bahan kajian' }}.
+  <a class="plain" href="{{ url_for('prodi_detail', kode=prodi.kode) }}">Lengkapi dulu di Kelola Prodi</a>.
+</div>
+{% else %}
+
+<form method="post" action="{{ url_for('baru_buat') }}">
+  <input type="hidden" name="prodi" value="{{ prodi.kode }}">
+  <div class="form-grid">
+    <div class="field">
+      <label for="kode_mk">Kode MK</label>
+      <input type="text" id="kode_mk" name="kode_mk" value="{{ f.get('kode_mk','') }}" placeholder="TI60xxx" required>
+    </div>
+    <div class="field">
+      <label for="nama_mk">Nama mata kuliah</label>
+      <input type="text" id="nama_mk" name="nama_mk" value="{{ f.get('nama_mk','') }}" required>
+    </div>
+    <div class="field">
+      <label for="semester">Semester</label>
+      <input type="number" id="semester" name="semester" min="1" max="8" value="{{ f.get('semester','') }}" required>
+    </div>
+    <div class="field">
+      <label for="sks_teori">SKS teori</label>
+      <input type="number" id="sks_teori" name="sks_teori" min="0" value="{{ f.get('sks_teori','') }}">
+    </div>
+    <div class="field">
+      <label for="sks_praktikum">SKS praktikum</label>
+      <input type="number" id="sks_praktikum" name="sks_praktikum" min="0" value="{{ f.get('sks_praktikum','') }}">
+    </div>
+    <div class="field">
+      <label for="dosen_pengampu">Dosen pengampu</label>
+      <input type="text" id="dosen_pengampu" name="dosen_pengampu" value="{{ f.get('dosen_pengampu','') }}" placeholder="opsional, bisa diisi nanti">
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>CPL yang dibebankan — {{ prodi.nama }}</legend>
+    <div class="pilihan-grid">
+      {% for kode, teks in cpl_ref.items() %}
+        <label><input type="checkbox" name="cpl" value="{{ kode }}"
+          {% if kode in f.get('cpl', []) %}checked{% endif %}> <span><b>{{ kode }}</b> — {{ teks }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Bahan kajian — {{ prodi.nama }}</legend>
+    <div class="pilihan-grid">
+      {% for kode, teks in bk_ref.items() %}
+        <label><input type="checkbox" name="bahan_kajian" value="{{ kode }}"
+          {% if kode in f.get('bahan_kajian', []) %}checked{% endif %}> <span><b>{{ kode }}</b> — {{ teks }}</span></label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div style="margin-top:1.2rem;">
+    <button class="btn primary" type="submit">Buat kerangka RPS</button>
+    <span style="font-size:.8rem; color:var(--muted);">Bagian isi (CPMK, Sub-CPMK, materi, mingguan) dibuat sebagai kerangka bertanda TODO — lengkapi di halaman edit sesudahnya.</span>
+  </div>
+</form>
+{% endif %}
+{% endif %}
+{% endblock %}

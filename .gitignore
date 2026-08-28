@@ -1,0 +1,31 @@
+# === Environment Variables (RAHASIA - JANGAN COMMIT) ===
+.env
+.env.production
+.env.staging
+.env.local
+# Kecuali .env.example boleh dicommit sebagai template
+!.env.example
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+
+# === Data Sensitif (jangan commit, mount via Docker volume) ===
+data/.secret_key
+data/users.yaml
+data/prodi_management.db
+
+# === Output Dokumen yang Dihasilkan ===
+out/
+
+# === IDE & OS ===
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db

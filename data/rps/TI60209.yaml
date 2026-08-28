@@ -1,0 +1,471 @@
+kode_mk: TI60209
+nama_mk: Keamanan Jaringan Komputer
+semester: 4
+sks_teori: 1
+sks_praktikum: 2
+program_studi: Teknik Informatika
+dosen_pengampu: Yusuf Eko Rohmadi, S.Kom., M.Eng
+bentuk_pembelajaran: Kuliah, Praktikum
+periode: Genap 2025/2026
+pengesahan:
+- Taufik Nurhidayat, S.Kom., M.Kom
+- Topan Setiawan, S.Sos., M.I.Kom
+- Yusuf Eko Rohmadi, S.Kom., M.Eng
+cpl:
+- CPL02
+- CPL04
+- CPL05
+- CPL08
+bahan_kajian:
+- BK08
+- BK05
+- BK09
+cpmk:
+- id: CPMK1
+  cpl:
+  - CPL04
+  bloom:
+  - C2
+  - C3
+  deskripsi: Mampu menjelaskan konsep, prinsip, arsitektur, ancaman, dan mekanisme pengamanan pada
+    infrastruktur jaringan komputer sebagai dasar dalam penerapan keamanan jaringan.
+- id: CPMK2
+  cpl:
+  - CPL04
+  - CPL08
+  bloom:
+  - C3
+  deskripsi: Mampu mengimplementasikan mekanisme pengamanan pada infrastruktur jaringan, meliputi
+    pengamanan akses, switching, routing, wireless, dan firewall sesuai kebutuhan organisasi.
+- id: CPMK3
+  cpl:
+  - CPL04
+  - CPL08
+  bloom:
+  - C4
+  deskripsi: Mampu melakukan analisis terhadap trafik jaringan, log keamanan, dan hasil pemantauan
+    jaringan untuk mengidentifikasi potensi ancaman, serangan, dan kerentanan jaringan.
+- id: CPMK4
+  cpl:
+  - CPL08
+  bloom:
+  - C4
+  - C5
+  deskripsi: Mampu melakukan hardening, vulnerability assessment, troubleshooting, dan penanganan
+    awal insiden keamanan jaringan berdasarkan hasil analisis yang dilakukan.
+- id: CPMK5
+  cpl:
+  - CPL02
+  - CPL05
+  - CPL08
+  bloom:
+  - C6
+  deskripsi: Mampu merancang solusi keamanan infrastruktur jaringan sederhana melalui implementasi
+    pengamanan, dokumentasi teknis, serta pengujian keamanan sesuai kebutuhan organisasi dengan bekerja
+    secara kolaboratif dan menjunjung etika profesi.
+sub_cpmk:
+- id: Sub-CPMK1
+  cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan konsep keamanan infrastruktur jaringan, mengidentifikasi
+    aset jaringan, serta menganalisis potensi ancaman dan kerentanan pada topologi jaringan sederhana.
+- id: Sub-CPMK2
+  cpmk:
+  - 1
+  - 3
+  deskripsi: Mahasiswa mampu mengidentifikasi struktur paket jaringan dan menganalisis proses komunikasi
+    antar perangkat menggunakan aplikasi packet analyzer.
+- id: Sub-CPMK3
+  cpmk:
+  - 3
+  deskripsi: Mahasiswa mampu menganalisis lalu lintas jaringan untuk mendeteksi aktivitas jaringan
+    normal maupun indikasi anomali berdasarkan hasil packet capture.
+- id: Sub-CPMK4
+  cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengimplementasikan Access Control List (ACL) untuk mengendalikan hak
+    akses komunikasi pada jaringan sesuai kebutuhan skenario.
+- id: Sub-CPMK5
+  cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengimplementasikan mekanisme keamanan pada switch, meliputi VLAN Security,
+    Port Security, DHCP Snooping, dan Dynamic ARP Inspection.
+- id: Sub-CPMK6
+  cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengimplementasikan mekanisme pengamanan pada proses routing dan memverifikasi
+    keamanan komunikasi antarjaringan.
+- id: Sub-CPMK7
+  cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengonfigurasi jaringan nirkabel yang aman dengan menerapkan mekanisme
+    autentikasi dan enkripsi sesuai kebutuhan.
+- id: Sub-CPMK8
+  deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+- id: Sub-CPMK9
+  cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengimplementasikan firewall untuk mengendalikan lalu lintas jaringan
+    dan melindungi jaringan dari akses yang tidak sah.
+- id: Sub-CPMK10
+  cpmk:
+  - 3
+  deskripsi: Mahasiswa mampu mengoperasikan mekanisme deteksi dan pencegahan intrusi untuk mengidentifikasi
+    aktivitas yang berpotensi mengancam keamanan jaringan.
+- id: Sub-CPMK11
+  cpmk:
+  - 3
+  deskripsi: Mahasiswa mampu melakukan monitoring jaringan serta menganalisis log keamanan untuk
+    mengidentifikasi indikasi gangguan atau serangan jaringan.
+- id: Sub-CPMK12
+  cpmk:
+  - 4
+  deskripsi: Mahasiswa mampu melakukan pemindaian kerentanan jaringan, menganalisis hasil pemindaian,
+    serta menentukan rekomendasi pengamanan yang sesuai.
+- id: Sub-CPMK13
+  cpmk:
+  - 4
+  deskripsi: Mahasiswa mampu menerapkan hardening pada perangkat jaringan untuk meningkatkan keamanan
+    dan meminimalkan risiko serangan.
+- id: Sub-CPMK14
+  cpmk:
+  - 4
+  deskripsi: Mahasiswa mampu menganalisis penyebab permasalahan keamanan jaringan serta melakukan
+    troubleshooting dan penanganan awal insiden keamanan jaringan.
+- id: Sub-CPMK15
+  cpmk:
+  - 5
+  deskripsi: Mahasiswa mampu merancang, mengimplementasikan, menguji, mendokumentasikan, dan mempresentasikan
+    solusi keamanan infrastruktur jaringan secara kolaboratif sesuai studi kasus yang diberikan.
+- id: Sub-CPMK16
+  deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+materi_kajian:
+- Pengantar Keamanan Infrastruktur Jaringan
+- Analisis Trafik Jaringan
+- Access Control (ACL)
+- Keamanan Switching
+- Keamanan Routing
+- Keamanan Wireless
+- Firewall
+- IDS/IPS
+- Monitoring dan Logging
+- Vulnerability Assessment
+- Network Hardening
+- Troubleshooting Keamanan Jaringan
+deskripsi_singkat: Mata kuliah Keamanan Jaringan Komputer membahas konsep, prinsip, dan implementasi
+  keamanan pada infrastruktur jaringan komputer untuk melindungi perangkat, layanan, dan komunikasi
+  jaringan dari berbagai ancaman dan serangan siber. Materi meliputi analisis ancaman dan kerentanan
+  jaringan, analisis trafik menggunakan packet analyzer, pengamanan akses jaringan (Access Control
+  List), keamanan switching, routing, dan jaringan nirkabel, implementasi firewall, sistem deteksi
+  dan pencegahan intrusi (IDS/IPS), monitoring dan logging jaringan, vulnerability assessment, network
+  hardening, serta troubleshooting insiden keamanan jaringan. Pembelajaran dilaksanakan secara terpadu
+  antara teori dan praktikum melalui pendekatan case-based learning dan project-based learning, sehingga
+  mahasiswa mampu menganalisis, mengimplementasikan, mengevaluasi, serta merancang solusi keamanan
+  infrastruktur jaringan sesuai kebutuhan organisasi dengan menerapkan etika profesi dan kerja sama
+  tim.
+pustaka:
+- 'William Stallings - Network Security Essentials: Applications and Standards'
+- Wendell Odom - CCNA 200-301 Official Cert Guide (Vol. 1 & 2)
+- Cisco Learning Network & Documentation
+- Wireshark User Guide
+- Nmap Documentation
+- Snort Documentation
+mingguan:
+- bentuk: Kuliah
+  bentuk_penilaian: Tes tertulis (kuis), diskusi kelas, penugasan analisis studi kasus
+  bobot: 3
+  cpl:
+  - CPL08
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan prinsip keamanan infrastruktur jaringan dengan benar.
+  - Mengidentifikasi aset jaringan pada studi kasus secara tepat.
+  - Mengidentifikasi ancaman dan kerentanan berdasarkan topologi yang diberikan.
+  - Menyusun hasil analisis ancaman dalam bentuk sederhana.
+  kriteria: Ketepatan menjelaskan konsep, ketepatan identifikasi aset, ketepatan analisis ancaman
+    dan kerentanan
+  materi: Pengantar Keamanan Infrastruktur Jaringan
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 1
+  pustaka: Stallings Bab 1-2, Cisco CCNA Security Bab 1
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep keamanan infrastruktur jaringan, mengidentifikasi
+    aset jaringan, serta menganalisis potensi ancaman dan kerentanan pada topologi jaringan sederhana.
+- bentuk_penilaian: Praktik laboratorium, lembar observasi, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 1
+  - 3
+  indikator:
+  - Mengidentifikasi komponen paket Ethernet, IP, TCP, dan UDP.
+  - Menjelaskan proses komunikasi berdasarkan hasil packet capture.
+  - Menggunakan fitur dasar Wireshark untuk melakukan filtering paket.
+  kriteria: Ketepatan mengidentifikasi header paket, ketepatan penggunaan Wireshark, ketepatan interpretasi
+    paket
+  materi: Analisis Trafik Jaringan I
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 2
+  pustaka: Wireshark Network Analysis Bab 1-4
+  sub_cpmk: Mahasiswa mampu mengidentifikasi struktur paket jaringan dan menganalisis proses komunikasi
+    antar perangkat menggunakan aplikasi packet analyzer.
+- bentuk_penilaian: Praktik laboratorium, laporan analisis paket, presentasi hasil analisis
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 3
+  indikator:
+  - Membedakan trafik normal dan trafik yang menunjukkan anomali.
+  - Menginterpretasikan hasil packet capture sesuai skenario.
+  - Menyimpulkan indikasi gangguan atau serangan berdasarkan bukti paket.
+  kriteria: Ketepatan analisis trafik, kemampuan mengidentifikasi anomali, ketepatan menyimpulkan
+    hasil analisis
+  materi: Analisis Trafik Jaringan II
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 3
+  pustaka: Wireshark Network Analysis Bab 5-8
+  sub_cpmk: Mahasiswa mampu menganalisis lalu lintas jaringan untuk mendeteksi aktivitas jaringan
+    normal maupun indikasi anomali berdasarkan hasil packet capture.
+- bentuk_penilaian: Unjuk kerja/praktik, checklist konfigurasi, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 2
+  indikator:
+  - Menentukan aturan ACL sesuai kebutuhan jaringan.
+  - Mengonfigurasi Standard dan Extended ACL dengan benar.
+  - Menguji efektivitas ACL terhadap skenario akses jaringan.
+  kriteria: Ketepatan konfigurasi ACL, kesesuaian aturan dengan kebutuhan, keberhasilan pengujian
+    konfigurasi
+  materi: Access Control (ACL)
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 4
+  pustaka: Cisco CCNA Security (ACL & Access Control)
+  sub_cpmk: Mahasiswa mampu mengimplementasikan Access Control List (ACL) untuk mengendalikan hak
+    akses komunikasi pada jaringan sesuai kebutuhan skenario.
+- bentuk_penilaian: Praktik laboratorium, unjuk kerja, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 2
+  indikator:
+  - Mengonfigurasi Port Security.
+  - Mengimplementasikan VLAN Security.
+  - Mengimplementasikan DHCP Snooping atau Dynamic ARP Inspection.
+  - Memverifikasi konfigurasi keamanan switch.
+  kriteria: Ketepatan konfigurasi Port Security/VLAN Security/DHCP Snooping, keberhasilan verifikasi
+    konfigurasi
+  materi: Keamanan Switching
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 5
+  pustaka: Cisco CCNA Security (LAN Security)
+  sub_cpmk: Mahasiswa mampu mengimplementasikan mekanisme keamanan pada switch, meliputi VLAN Security,
+    Port Security, DHCP Snooping, dan Dynamic ARP Inspection.
+- bentuk_penilaian: Praktik laboratorium, unjuk kerja, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 2
+  indikator:
+  - Mengonfigurasi mekanisme keamanan routing sesuai skenario.
+  - Menguji konektivitas antarjaringan setelah konfigurasi.
+  - Memverifikasi keamanan komunikasi menggunakan tools yang tersedia.
+  kriteria: Ketepatan konfigurasi keamanan routing, keberhasilan komunikasi antarjaringan, hasil
+    verifikasi konfigurasi
+  materi: Keamanan Routing
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 6
+  pustaka: Cisco CCNA Security, CCNA Official Cert Guide
+  sub_cpmk: Mahasiswa mampu mengimplementasikan mekanisme pengamanan pada proses routing dan memverifikasi
+    keamanan komunikasi antarjaringan.
+- bentuk_penilaian: Praktik laboratorium, demonstrasi konfigurasi, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 2
+  indikator:
+  - Mengonfigurasi SSID dan mekanisme autentikasi.
+  - Mengimplementasikan WPA2/WPA3 sesuai skenario.
+  - Menguji konektivitas dan keamanan jaringan nirkabel.
+  kriteria: Ketepatan konfigurasi autentikasi dan enkripsi, keberhasilan pengujian koneksi, kesesuaian
+    implementasi dengan kebutuhan
+  materi: Keamanan Wireless
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 7
+  pustaka: Stallings (Wireless Security), Cisco CCNA Security
+  sub_cpmk: Mahasiswa mampu mengonfigurasi jaringan nirkabel yang aman dengan menerapkan mekanisme
+    autentikasi dan enkripsi sesuai kebutuhan.
+- bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+  bobot: 20
+  cpl:
+  - CPL04
+  - CPL08
+  deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+  judul: Ujian Tengah Semester
+  kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+  metode: uji tulis, praktikum
+  minggu: 8
+  tugas: UTS
+  ujian: true
+- bentuk_penilaian: Praktik laboratorium, unjuk kerja, laporan praktikum
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 2
+  indikator:
+  - Mengonfigurasi aturan firewall sesuai kebutuhan.
+  - Menguji fungsi firewall terhadap lalu lintas jaringan.
+  - Menganalisis hasil implementasi firewall.
+  kriteria: Ketepatan aturan firewall, keberhasilan filtering lalu lintas, hasil pengujian implementasi
+  materi: Firewall
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 9
+  pustaka: Stallings Bab Firewall, Cisco CCNA Security
+  sub_cpmk: Mahasiswa mampu mengimplementasikan firewall untuk mengendalikan lalu lintas jaringan
+    dan melindungi jaringan dari akses yang tidak sah.
+- bentuk_penilaian: Praktik laboratorium, laporan praktikum, presentasi
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 3
+  indikator:
+  - Menjelaskan fungsi IDS dan IPS.
+  - Mengoperasikan IDS/IPS sesuai panduan praktikum.
+  - Menginterpretasikan alert yang dihasilkan IDS/IPS.
+  kriteria: Ketepatan konfigurasi atau penggunaan IDS/IPS, ketepatan interpretasi alert, kemampuan
+    menjelaskan hasil deteksi
+  materi: IDS/IPS
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 10
+  pustaka: Stallings Bab IDS/IPS, Cisco CCNA Security
+  sub_cpmk: Mahasiswa mampu mengoperasikan mekanisme deteksi dan pencegahan intrusi untuk mengidentifikasi
+    aktivitas yang berpotensi mengancam keamanan jaringan.
+- bentuk_penilaian: Praktik laboratorium, laporan analisis log
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 3
+  indikator:
+  - Melakukan monitoring trafik jaringan menggunakan tools yang ditentukan.
+  - Mengumpulkan log keamanan.
+  - Menganalisis log untuk mengidentifikasi indikasi gangguan atau serangan.
+  kriteria: Ketepatan proses monitoring, ketepatan analisis log, kemampuan mengidentifikasi indikasi
+    serangan
+  materi: Monitoring dan Logging
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 11
+  pustaka: Computer Network Security (Monitoring, Syslog, SNMP)
+  sub_cpmk: Mahasiswa mampu melakukan monitoring jaringan serta menganalisis log keamanan untuk mengidentifikasi
+    indikasi gangguan atau serangan jaringan.
+- bentuk_penilaian: Praktik laboratorium, laporan vulnerability assessment
+  bobot: 3
+  cpl:
+  - CPL04
+  - CPL08
+  cpmk:
+  - 4
+  indikator:
+  - Melakukan vulnerability scanning.
+  - Menginterpretasikan hasil pemindaian.
+  - Menentukan rekomendasi pengamanan berdasarkan hasil analisis.
+  kriteria: Ketepatan penggunaan tools, ketepatan interpretasi hasil scanning, ketepatan rekomendasi
+    pengamanan
+  materi: Vulnerability Assessment
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 12
+  pustaka: Nmap Network Scanning (Official Guide)
+  sub_cpmk: Mahasiswa mampu melakukan pemindaian kerentanan jaringan, menganalisis hasil pemindaian,
+    serta menentukan rekomendasi pengamanan yang sesuai.
+- bentuk_penilaian: Praktik laboratorium, laporan hardening
+  bobot: 3
+  cpl:
+  - CPL08
+  cpmk:
+  - 4
+  indikator:
+  - Mengidentifikasi konfigurasi yang belum aman.
+  - Menerapkan hardening pada perangkat jaringan.
+  - Memverifikasi hasil hardening melalui pengujian konfigurasi.
+  kriteria: Ketepatan identifikasi konfigurasi yang tidak aman, ketepatan implementasi hardening,
+    keberhasilan verifikasi hasil hardening
+  materi: Network Hardening
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 13
+  pustaka: Computer Network Security (Device Hardening), Cisco CCNA Security
+  sub_cpmk: Mahasiswa mampu menerapkan hardening pada perangkat jaringan untuk meningkatkan keamanan
+    dan meminimalkan risiko serangan.
+- bentuk_penilaian: Praktik laboratorium berbasis studi kasus, laporan troubleshooting
+  bobot: 4
+  cpl:
+  - CPL08
+  cpmk:
+  - 4
+  indikator:
+  - Mengidentifikasi penyebab gangguan keamanan jaringan.
+  - Menentukan langkah troubleshooting yang tepat.
+  - Melakukan perbaikan sesuai skenario kasus.
+  - Menyusun laporan hasil troubleshooting.
+  kriteria: Ketepatan identifikasi penyebab masalah, ketepatan langkah troubleshooting, keberhasilan
+    penyelesaian masalah
+  materi: Troubleshooting Keamanan Jaringan
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 14
+  pustaka: Wireshark Network Analysis, Nmap Network Scanning
+  sub_cpmk: Mahasiswa mampu menganalisis penyebab permasalahan keamanan jaringan serta melakukan
+    troubleshooting dan penanganan awal insiden keamanan jaringan.
+- bentuk_penilaian: Project Based Assessment (produk, presentasi, demonstrasi, laporan proyek, penilaian
+    proses/kerja sama tim)
+  bobot: 15
+  cpl:
+  - CPL02
+  - CPL05
+  - CPL08
+  cpmk:
+  - 5
+  indikator:
+  - Merancang solusi keamanan jaringan sesuai kebutuhan studi kasus.
+  - Mengimplementasikan konfigurasi keamanan jaringan.
+  - Menguji fungsi dan efektivitas solusi yang dibangun.
+  - Menyusun dokumentasi teknis secara sistematis.
+  - Mempresentasikan hasil proyek secara kolaboratif dan argumentatif.
+  kriteria: Ketepatan desain solusi, ketepatan implementasi, keberhasilan pengujian, kualitas dokumentasi,
+    kualitas presentasi dan kerja sama tim
+  materi: Mini Project
+  metode: Tatap Muka, diskusi, praktikum, Project Based Learning
+  minggu: 15
+  pustaka: Seluruh pustaka mata kuliah
+  sub_cpmk: Mahasiswa mampu merancang, mengimplementasikan, menguji, mendokumentasikan, dan mempresentasikan
+    solusi keamanan infrastruktur jaringan secara kolaboratif sesuai studi kasus yang diberikan.
+  tugas: Mini project
+- bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+  bobot: 25
+  cpl:
+  - CPL02
+  - CPL04
+  - CPL05
+  - CPL08
+  deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+  judul: Ujian Akhir Semester
+  kriteria: Penguasaan seluruh CPMK mata kuliah
+  metode: uji tulis, praktikum
+  minggu: 16
+  tugas: UAS
+  ujian: true

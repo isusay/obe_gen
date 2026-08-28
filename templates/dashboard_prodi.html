@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Mutu Akademik — RPS Generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Dashboard Mutu Akademik</h2>
+  <p>Status pemenuhan kurikulum OBE, kelengkapan RPS, dan hasil audit mutu akademik.</p>
+</div>
+
+<!-- Ringkasan Statistik Global -->
+<div class="grid-kartu" style="margin-bottom: 2rem;">
+  <div class="kartu" style="border-left: 4px solid var(--ok);">
+    <h3 style="color: var(--ok); font-size: 2.2rem; margin: 0 0 .2rem;">{{ global_stats.lengkap }}</h3>
+    <div style="font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;">RPS Lengkap</div>
+    <p style="margin: .3rem 0 0; font-size: .78rem; color: var(--muted);">Dokumen siap pakai tanpa TODO.</p>
+  </div>
+  <div class="kartu" style="border-left: 4px solid #e28743;">
+    <h3 style="color: #e28743; font-size: 2.2rem; margin: 0 0 .2rem;">{{ global_stats.draft }}</h3>
+    <div style="font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;">RPS Draf (TODO)</div>
+    <p style="margin: .3rem 0 0; font-size: .78rem; color: var(--muted);">Kerangka RPS memiliki penanda TODO.</p>
+  </div>
+  <div class="kartu" style="border-left: 4px solid var(--err);">
+    <h3 style="color: var(--err); font-size: 2.2rem; margin: 0 0 .2rem;">{{ global_stats.belum }}</h3>
+    <div style="font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;">RPS Belum Dibuat</div>
+    <p style="margin: .3rem 0 0; font-size: .78rem; color: var(--muted);">Mata kuliah belum memiliki file spesifikasi.</p>
+  </div>
+  <div class="kartu" style="border-left: 4px solid var(--icon-fg);">
+    <h3 style="color: var(--icon-fg); font-size: 2.2rem; margin: 0 0 .2rem;">{{ global_stats.tot_mk }}</h3>
+    <div style="font-size: .85rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;">Total Mata Kuliah</div>
+    <p style="margin: .3rem 0 0; font-size: .78rem; color: var(--muted);">Terdaftar dalam kurikulum aktif.</p>
+  </div>
+</div>
+
+<!-- Ringkasan Per Program Studi -->
+<h3 style="margin-top:0; margin-bottom:1rem; font-size:1.3rem;">Status Kelengkapan Dokumen Per Program Studi</h3>
+<div style="display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 2.5rem;">
+  {% for p in prodi_stats %}
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem;">
+      <div>
+        <h4 style="margin: 0; font-size: 1.15rem; font-family: Georgia, serif;">{{ p.nama }} <span class="kode" style="font-size: .9rem; color: var(--muted);">({{ p.kode | upper }})</span></h4>
+        <div style="font-size: .82rem; color: var(--muted); margin-top: .2rem;">
+          {{ p.jumlah_cpl }} CPL &bull; {{ p.jumlah_bk }} Bahan Kajian &bull; {{ p.tot_mk }} Mata Kuliah
+        </div>
+      </div>
+      <div>
+        <a class="btn" href="{{ url_for('prodi_detail', kode=p.kode) }}">Kelola Kurikulum</a>
+      </div>
+    </div>
+    
+    <!-- Progress Bar -->
+    <div>
+      <div style="display: flex; justify-content: space-between; font-size: .82rem; font-weight: 600; margin-bottom: .4rem;">
+        <span>Progress Kelengkapan RPS</span>
+        <span>{{ "%.1f" | format(p.persen_lengkap) }}%</span>
+      </div>
+      <div style="width: 100%; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; display: flex;">
+        <div style="width: {{ p.persen_lengkap }}%; height: 100%; background: var(--ok);" title="Lengkap ({{ p.lengkap }} MK)"></div>
+        <div style="width: {{ p.persen_draft }}%; height: 100%; background: #e28743;" title="Draf ({{ p.draft }} MK)"></div>
+        <div style="width: {{ p.persen_belum }}%; height: 100%; background: var(--err);" title="Belum Dibuat ({{ p.belum }} MK)"></div>
+      </div>
+    </div>
+    
+    <!-- Angka Detail -->
+    <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .85rem;">
+      <span style="display: flex; align-items: center; gap: .3rem;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok);"></span> Lengkap: <strong>{{ p.lengkap }} MK</strong></span>
+      <span style="display: flex; align-items: center; gap: .3rem;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e28743;"></span> Draf (TODO): <strong>{{ p.draft }} MK</strong></span>
+      <span style="display: flex; align-items: center; gap: .3rem;"><span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--err);"></span> Belum Dibuat: <strong>{{ p.belum }} MK</strong></span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Laporan Kualitas Akademik Terkini dari AI Assistant -->
+<h3 style="margin-top:0; margin-bottom:1rem; font-size:1.3rem;">Log Audit AI Academic Quality Assistant</h3>
+{% if ai_logs %}
+<table>
+  <thead>
+    <tr>
+      <th style="width: 10rem;">Waktu Audit</th>
+      <th>Mata Kuliah</th>
+      <th style="width: 7rem;">Skor Keselarasan</th>
+      <th style="width: 7rem;">Skor Bloom</th>
+      <th>Catatan Utama</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for log in ai_logs %}
+    <tr>
+      <td><span style="font-size: .8rem; color: var(--muted);">{{ log.tanggal | replace('T', ' ') | slice(0, 19) }}</span></td>
+      <td>
+        <span class="kode">{{ log.kode_mk }}</span><br>
+        <span style="font-size: .8rem; font-weight: 500;">{{ log.nama_mk }}</span>
+      </td>
+      <td>
+        {% if log.score_alignment is not none %}
+          <span class="badge {% if log.score_alignment >= 80 %}ok{% else %}gagal{% endif %}" style="background-color: {% if log.score_alignment >= 80 %}rgba(26,127,55,.1){% else %}rgba(198,40,40,.1){% endif %}; color: {% if log.score_alignment >= 80 %}var(--ok){% else %}var(--err){% endif %};">
+            {{ log.score_alignment }}/100
+          </span>
+        {% else %}
+          <span style="color: var(--muted); font-size: .8rem;">-</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if log.score_bloom is not none %}
+          <span class="badge {% if log.score_bloom >= 80 %}ok{% else %}gagal{% endif %}" style="background-color: {% if log.score_bloom >= 80 %}rgba(26,127,55,.1){% else %}rgba(198,40,40,.1){% endif %}; color: {% if log.score_bloom >= 80 %}var(--ok){% else %}var(--err){% endif %};">
+            {{ log.score_bloom }}/100
+          </span>
+        {% else %}
+          <span style="color: var(--muted); font-size: .8rem;">-</span>
+        {% endif %}
+      </td>
+      <td>
+        <span style="font-size: .82rem;">{{ log.detail.catatan_utama or 'Audit kualitas berhasil diselesaikan.' }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="kosong">Belum ada data audit mutu akademik yang dilakukan oleh AI Assistant. Anda dapat memulai audit kualitas lewat halaman edit masing-masing RPS.</p>
+{% endif %}
+{% endblock %}

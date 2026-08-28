@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Kelola Dosen — RPS Generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Kelola Dosen</h2>
+  <p>Daftar dosen pengampu Program Studi dan pengelolaan akun akademik.</p>
+</div>
+
+<div class="toolbar" style="margin-bottom: 1.5rem;">
+  <button class="btn primary" onclick="document.getElementById('form-tambah-dosen').style.display = document.getElementById('form-tambah-dosen').style.display === 'none' ? 'block' : 'none'">+ Tambah Dosen Baru</button>
+</div>
+
+<div id="form-tambah-dosen" style="display:none; padding:1.2rem; border:1px solid var(--border); border-radius:8px; background:var(--card); margin-bottom:1.5rem;">
+  <h4 style="margin-top:0; margin-bottom:1rem;">Tambah Dosen Baru</h4>
+  <form method="post" action="{{ url_for('dosen_tambah') }}">
+    <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+      <div class="field">
+        <label for="username">Username (untuk login) *</label>
+        <input type="text" id="username" name="username" placeholder="mis. budi_ti" required style="text-transform:lowercase;">
+      </div>
+      <div class="field">
+        <label for="nama">Nama Lengkap & Gelar *</label>
+        <input type="text" id="nama" name="nama" placeholder="mis. Budi Santoso, M.Kom." required>
+      </div>
+      <div class="field">
+        <label for="nip_nidn">NIP / NIDN</label>
+        <input type="text" id="nip_nidn" name="nip_nidn" placeholder="mis. 0623049101">
+      </div>
+      <div class="field">
+        <label for="email">Alamat Email</label>
+        <input type="email" id="email" name="email" placeholder="mis. budi@uby.ac.id">
+      </div>
+      <div class="field">
+        <label for="role">Hak Akses / Peran *</label>
+        <select id="role" name="role" required style="width:100%; padding:.5rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--fg);">
+          <option value="dosen" selected>Dosen Pengampu</option>
+          <option value="admin">Administrator / Kaprodi</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:1.2rem; display:flex; gap:.5rem;">
+      <button class="btn primary" type="submit">Simpan Data</button>
+      <button class="btn" type="button" onclick="document.getElementById('form-tambah-dosen').style.display='none'">Batal</button>
+    </div>
+  </form>
+</div>
+
+{% if daftar %}
+<table>
+  <thead>
+    <tr>
+      <th>Nama Lengkap</th>
+      <th>Username</th>
+      <th>Peran</th>
+      <th>NIP/NIDN</th>
+      <th>Email</th>
+      <th style="width:12rem;">Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in daftar %}
+    <tr>
+      <td><strong>{{ d.nama }}</strong></td>
+      <td class="kode">{{ d.username }}</td>
+      <td>
+        <span class="badge {% if d.role == 'admin' %}ok{% else %}gagal{% endif %}" style="background-color: {% if d.role == 'admin' %}rgba(26,127,55,.1){% else %}rgba(107,114,128,.1){% endif %}; color: {% if d.role == 'admin' %}var(--ok){% else %}var(--muted){% endif %};">
+          {{ d.role }}
+        </span>
+      </td>
+      <td>{{ d.nip_nidn or '-' }}</td>
+      <td>{{ d.email or '-' }}</td>
+      <td>
+        <div style="display:flex; gap:.3rem;">
+          <button class="btn" type="button" onclick="document.getElementById('edit-dosen-{{ loop.index }}').style.display = document.getElementById('edit-dosen-{{ loop.index }}').style.display === 'none' ? 'table-row' : 'none'">Edit</button>
+          
+          {% if d.username != user_login.username %}
+          <form class="inline" method="post" action="{{ url_for('dosen_hapus', username=d.username) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus dosen {{ d.nama }}? Seluruh riwayat login dan penugasannya juga akan terhapus.');">
+            <button class="btn danger" type="submit">Hapus</button>
+          </form>
+          {% endif %}
+        </div>
+      </td>
+    </tr>
+    
+    <tr id="edit-dosen-{{ loop.index }}" style="display:none; background:var(--card);">
+      <td colspan="6" style="padding:1.2rem; border-top:1px dashed var(--border);">
+        <form method="post" action="{{ url_for('dosen_edit', username=d.username) }}">
+          <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+            <div class="field">
+              <label>Nama Lengkap & Gelar</label>
+              <input type="text" name="nama" value="{{ d.nama }}" required>
+            </div>
+            <div class="field">
+              <label>NIP / NIDN</label>
+              <input type="text" name="nip_nidn" value="{{ d.nip_nidn or '' }}">
+            </div>
+            <div class="field">
+              <label>Alamat Email</label>
+              <input type="email" name="email" value="{{ d.email or '' }}">
+            </div>
+            <div class="field">
+              <label>Peran</label>
+              <select name="role" required style="width:100%; padding:.5rem; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--fg);">
+                <option value="dosen" {% if d.role == 'dosen' %}selected{% endif %}>Dosen Pengampu</option>
+                <option value="admin" {% if d.role == 'admin' %}selected{% endif %}>Administrator / Kaprodi</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:1rem; display:flex; gap:.5rem;">
+            <button class="btn primary" type="submit">Simpan Pembaruan</button>
+            <button class="btn" type="button" onclick="document.getElementById('edit-dosen-{{ loop.index }}').style.display='none'">Batal</button>
+          </div>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="kosong">Belum ada dosen yang terdaftar di sistem.</p>
+{% endif %}
+{% endblock %}

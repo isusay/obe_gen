@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <h2>{{ 'Daftar RPS' if user_login.role == 'admin' else 'RPS Saya' }}</h2>
+  <p>{{ 'Kelola & buat Rencana Pembelajaran Semester untuk seluruh dosen' if user_login.role == 'admin'
+        else 'Rencana Pembelajaran Semester yang Anda buat' }}</p>
+</div>
+
+<div class="toolbar">
+  <span>{{ daftar|length }} mata kuliah — {{ daftar|selectattr('status','equalto','OK')|list|length }} valid</span>
+  {% if daftar %}
+  <form class="inline" method="post" action="{{ url_for('hasilkan_semua') }}"
+        onsubmit="return confirm('Hasilkan dokumen untuk seluruh MK yang valid?');">
+    <button class="btn" type="submit">Hasilkan Semua</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if not daftar %}
+<div class="kosong">
+  Belum ada RPS. <a class="plain" href="{{ url_for('baru_form') }}">Buat RPS baru</a> untuk memulai.
+</div>
+{% else %}
+<div class="filter-bar">
+  <input type="search" id="cari" placeholder="Cari kode, nama MK, atau dosen..." aria-label="Cari RPS">
+  <select id="filter-prodi" aria-label="Filter prodi">
+    <option value="">Semua prodi</option>
+    {% for p in daftar_prodi %}
+      <option value="{{ p.nama|lower }}">{{ p.nama }}</option>
+    {% endfor %}
+  </select>
+  <select id="filter-status" aria-label="Filter status">
+    <option value="">Semua status</option>
+    <option value="OK">Valid</option>
+    <option value="GAGAL">Gagal</option>
+  </select>
+  <select id="filter-semester" aria-label="Filter semester">
+    <option value="">Semua semester</option>
+    {% for sem in daftar|map(attribute='semester')|select|unique|sort %}
+      <option value="{{ sem }}">Semester {{ sem }}</option>
+    {% endfor %}
+  </select>
+</div>
+<p id="jumlah-hasil" class="hasil-info"></p>
+<div class="grid-kartu" id="grid-kartu">
+{% for mk in daftar %}
+  <div class="kartu" data-kode="{{ mk.kode|lower }}" data-nama="{{ (mk.nama or '')|lower }}"
+       data-dosen="{{ (mk.dosen or '')|lower }}" data-status="{{ mk.status }}"
+       data-semester="{{ mk.semester }}" data-prodi="{{ mk.kode_prodi|lower }}">
+    <h3>{{ mk.nama or mk.kode }}</h3>
+    <div class="baris">
+      <span class="item"><span class="icon-kode">&#9632;</span> {{ mk.kode }}</span>
+      {% if mk.semester %}<span class="item">&#127891; Sem {{ mk.semester }}</span>{% endif %}
+      {% if mk.sks %}<span class="item">&#9201; {{ mk.sks }} SKS</span>{% endif %}
+    </div>
+    {% if mk.dosen %}<div class="baris"><span class="item">&#128100; {{ mk.dosen }}</span></div>{% endif %}
+    {% if mk.prodi %}<div class="baris"><span class="item">&#127970; {{ mk.prodi }}</span></div>{% endif %}
+    {% if user_login.role == 'admin' %}
+      <div class="baris"><span class="item">&#128273; {{ mk.dibuat_oleh or '(belum ada pemilik)' }}</span></div>
+    {% endif %}
+
+    <div class="status-baris">
+      {% if mk.status == 'OK' %}
+        <span class="badge ok">valid</span>
+      {% else %}
+        <span class="badge gagal">gagal</span>
+      {% endif %}
+    </div>
+    {% if mk.status != 'OK' %}<div class="pesan-galat">{{ mk.pesan }}</div>{% endif %}
+
+    <div class="aksi">
+      {% if mk.docx %}
+        <a class="btn" href="{{ url_for('pratinjau', nama_berkas=mk.docx) }}" target="_blank">Pratinjau</a>
+      {% else %}
+        <span class="btn disabled" title="Hasilkan dokumen dulu">Pratinjau</span>
+      {% endif %}
+      <a class="btn" href="{{ url_for('edit', kode=mk.kode) }}">Edit</a>
+      <a class="btn" href="{{ url_for('materi_daftar', kode=mk.kode) }}">Materi</a>
+      <form class="inline" method="post" action="{{ url_for('hapus', kode=mk.kode) }}"
+            onsubmit="return confirm('Hapus {{ mk.kode }}.yaml beserta dokumen hasilnya?');" style="margin-left:auto;">
+        <button class="btn danger" type="submit">Hapus</button>
+      </form>
+    </div>
+    <div class="aksi">
+      <form class="inline" method="post" action="{{ url_for('periksa_satu', kode=mk.kode) }}">
+        <button class="btn" type="submit">Periksa</button>
+      </form>
+      <form class="inline" method="post" action="{{ url_for('hasilkan_satu', kode=mk.kode) }}">
+        <button class="btn" type="submit">Hasilkan</button>
+      </form>
+      {% if mk.docx %}
+        <a class="btn" href="{{ url_for('unduh', nama_berkas=mk.docx) }}">Unduh</a>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+</div>
+<div class="kosong" id="tanpa-hasil" style="display:none;">Tidak ada RPS yang cocok dengan pencarian/filter.</div>
+<script>
+(function () {
+  var cari = document.getElementById('cari');
+  var fProdi = document.getElementById('filter-prodi');
+  var fStatus = document.getElementById('filter-status');
+  var fSemester = document.getElementById('filter-semester');
+  var kartu = Array.prototype.slice.call(document.querySelectorAll('#grid-kartu .kartu'));
+  var jumlahEl = document.getElementById('jumlah-hasil');
+  var tanpaHasil = document.getElementById('tanpa-hasil');
+
+  function terapkan() {
+    var q = cari.value.trim().toLowerCase();
+    var pr = fProdi.value.toLowerCase();
+    var st = fStatus.value;
+    var sem = fSemester.value;
+    var tampil = 0;
+    kartu.forEach(function (k) {
+      var cocok = (!q || k.dataset.kode.includes(q) || k.dataset.nama.includes(q) || k.dataset.dosen.includes(q))
+        && (!pr || k.dataset.prodi === pr)
+        && (!st || k.dataset.status === st)
+        && (!sem || k.dataset.semester === sem);
+      k.style.display = cocok ? '' : 'none';
+      if (cocok) tampil++;
+    });
+    var aktif = q || pr || st || sem;
+    jumlahEl.textContent = aktif ? tampil + ' dari ' + kartu.length + ' RPS ditemukan' : '';
+    tanpaHasil.style.display = tampil === 0 ? '' : 'none';
+  }
+
+  cari.addEventListener('input', terapkan);
+  fProdi.addEventListener('change', terapkan);
+  fStatus.addEventListener('change', terapkan);
+  fSemester.addEventListener('change', terapkan);
+})();
+</script>
+{% endif %}
+{% endblock %}

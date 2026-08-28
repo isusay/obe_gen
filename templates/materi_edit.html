@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Materi Minggu {{ nomor }} &mdash; {{ kode }}{% endblock %}
+{% block content %}
+{% macro daftar_sederhana(items, numbered=false) -%}
+  {% if items is sequence and items is not string and items %}
+  <{{ 'ol' if numbered else 'ul' }}>
+    {% for item in items %}<li>{{ item }}</li>{% endfor %}
+  </{{ 'ol' if numbered else 'ul' }}>
+  {% else %}<p class="kosong-ringkas">Belum diisi.</p>{% endif %}
+{%- endmacro %}
+<style>
+  .materi-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1rem; }
+  .materi-head h2 { margin:.2rem 0; }
+  .materi-info { display:flex; gap:.4rem; flex-wrap:wrap; color:var(--muted); font-size:.8rem; }
+  .editor-materi { min-height:68vh; }
+  .aksi-draf { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem; margin-top:.8rem; }
+  .materi-preview { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.2rem; }
+  .materi-preview h3 { font-size:1.05rem; margin:1.2rem 0 .45rem; }
+  .materi-preview h4 { margin:.9rem 0 .3rem; }
+  .isi-teks { white-space:pre-wrap; line-height:1.6; }
+  .kosong-ringkas { color:var(--muted); font-size:.82rem; font-style:italic; }
+  .editor-lanjutan { margin-top:1rem; border:1px solid var(--border); border-radius:8px; padding:.7rem .9rem; }
+  .editor-lanjutan summary { cursor:pointer; font-weight:650; }
+</style>
+
+<div class="materi-head">
+  <div>
+    <a class="plain" href="{{ url_for('materi_daftar', kode=kode) }}">&larr; Daftar Materi</a>
+    <h2>{{ materi.get('judul', 'Materi Pertemuan ' ~ nomor) }}</h2>
+    <div class="materi-info">
+      <span class="badge ok">{{ materi.get('jenis','') }}</span>
+      <span>{{ kode }}</span><span>&bull;</span><span>Pertemuan {{ nomor }}</span>
+      {% if materi.get('sub_cpmk') %}<span>&bull;</span><span>{{ materi.get('sub_cpmk') }}</span>{% endif %}
+    </div>
+  </div>
+  {% if docx_ada %}
+  <div>
+    <a class="btn" target="_blank" href="{{ url_for('materi_pratinjau', kode=kode, nomor=nomor) }}">Pratinjau DOCX</a>
+    <a class="btn" href="{{ url_for('materi_unduh', kode=kode, nomor=nomor) }}">Unduh</a>
+  </div>
+  {% endif %}
+</div>
+
+<div class="materi-preview">
+  <h3>Tujuan Pembelajaran</h3>
+  {{ daftar_sederhana(materi.get('tujuan', [])) }}
+
+  {% if materi.get('jenis') == 'teori' %}
+    <h3>Pendahuluan</h3><div class="isi-teks">{{ materi.get('pendahuluan','') }}</div>
+    <h3>Materi Pembelajaran</h3>
+    {% for bagian in materi.get('pokok_bahasan', []) %}
+      {% if bagian is mapping %}
+        <h4>{{ bagian.get('judul','Pokok Bahasan') }}</h4>
+        <div class="isi-teks">{{ bagian.get('uraian','') }}</div>
+        {% if bagian.get('contoh') %}<strong>Contoh dan studi kasus</strong>{{ daftar_sederhana(bagian.get('contoh')) }}{% endif %}
+      {% else %}<div class="isi-teks">{{ bagian }}</div>{% endif %}
+    {% endfor %}
+    <h3>Aktivitas Pembelajaran</h3>{{ daftar_sederhana(materi.get('aktivitas_pembelajaran', [])) }}
+    <h3>Latihan</h3>
+    {% for latihan in materi.get('latihan', []) %}
+      {% if latihan is mapping %}<p><strong>{{ loop.index }}. {{ latihan.get('pertanyaan','') }}</strong><br>Petunjuk: {{ latihan.get('petunjuk_jawaban','') }}</p>
+      {% else %}<p>{{ loop.index }}. {{ latihan }}</p>{% endif %}
+    {% endfor %}
+    <h3>Rangkuman</h3>{{ daftar_sederhana(materi.get('rangkuman', [])) }}
+  {% elif materi.get('jenis') == 'praktikum' %}
+    <h3>Prasyarat</h3>{{ daftar_sederhana(materi.get('prasyarat', [])) }}
+    <h3>Alat dan Bahan</h3>{{ daftar_sederhana(materi.get('alat_bahan', [])) }}
+    <h3>Keselamatan dan Keamanan</h3>{{ daftar_sederhana(materi.get('keselamatan', [])) }}
+    <h3>Dasar Teori</h3><div class="isi-teks">{{ materi.get('dasar_teori','') }}</div>
+    <h3>Langkah Kerja</h3>
+    {% for langkah in materi.get('langkah_kerja', []) %}
+      {% if langkah is mapping %}<p><strong>Langkah {{ langkah.get('langkah', loop.index) }}</strong>: {{ langkah.get('instruksi','') }}<br><em>Hasil yang diharapkan: {{ langkah.get('hasil_diharapkan','') }}</em></p>
+      {% else %}<p>{{ loop.index }}. {{ langkah }}</p>{% endif %}
+    {% endfor %}
+    <h3>Hasil Akhir</h3>{{ daftar_sederhana(materi.get('hasil_akhir', [])) }}
+    <h3>Pertanyaan Evaluasi</h3>{{ daftar_sederhana(materi.get('pertanyaan_evaluasi', []), true) }}
+    <h3>Tugas</h3><div class="isi-teks">{{ materi.get('tugas','') }}</div>
+  {% else %}
+    <h3>Ruang Lingkup</h3>{{ daftar_sederhana(materi.get('ruang_lingkup', [])) }}
+    <h3>Kisi-kisi</h3>
+    {% for kisi in materi.get('kisi_kisi', []) %}
+      {% if kisi is mapping %}<p><strong>{{ kisi.get('indikator','') }}</strong><br>{{ kisi.get('bentuk_soal','') }} &mdash; {{ kisi.get('level_kognitif','') }}</p>{% endif %}
+    {% endfor %}
+    <h3>Petunjuk Pelaksanaan</h3>{{ daftar_sederhana(materi.get('petunjuk_pelaksanaan', [])) }}
+    <h3>Contoh Soal</h3>{{ daftar_sederhana(materi.get('contoh_soal', []), true) }}
+  {% endif %}
+
+  {% if materi.get('rubrik') %}
+    <h3>Rubrik Penilaian</h3>
+    <table><thead><tr><th>Kriteria</th><th>Bobot</th><th>Deskripsi</th></tr></thead><tbody>
+    {% for item in materi.get('rubrik', []) %}
+      <tr><td>{{ item.get('kriteria','') if item is mapping else item }}</td><td>{{ item.get('bobot','') if item is mapping else '' }}</td><td>{{ item.get('deskripsi','') if item is mapping else '' }}</td></tr>
+    {% endfor %}
+    </tbody></table>
+  {% endif %}
+  <h3>Referensi</h3>{{ daftar_sederhana(materi.get('referensi', []), true) }}
+  {% if materi.get('catatan_verifikasi') %}<h3>Catatan untuk Ditinjau Dosen</h3>{{ daftar_sederhana(materi.get('catatan_verifikasi')) }}{% endif %}
+</div>
+
+<details class="editor-lanjutan">
+  <summary>Edit Draf YAML (Lanjutan)</summary>
+  <p class="helper">Draf ini terpisah dari RPS. Jenis, metode, Sub-CPMK, indikator, dan materi RPS akan disinkronkan otomatis saat disimpan.</p>
+  <form method="post" action="{{ url_for('materi_simpan', kode=kode, nomor=nomor) }}">
+    <textarea class="editor-materi" name="isi" spellcheck="false">{{ isi }}</textarea>
+    <div class="aksi-draf">
+      <button class="btn primary" type="submit">Simpan Draf</button>
+      <button class="btn" type="submit" formaction="{{ url_for('materi_hasilkan_docx', kode=kode, nomor=nomor) }}">Simpan &amp; Hasilkan DOCX</button>
+    </div>
+  </form>
+</details>
+
+<form method="post" action="{{ url_for('materi_hasilkan_docx', kode=kode, nomor=nomor) }}" style="margin-top:1rem;">
+  <button class="btn primary" type="submit">Hasilkan DOCX dari Draf Tersimpan</button>
+</form>
+{% endblock %}

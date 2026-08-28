@@ -1,0 +1,2516 @@
+kode_mk: TI60101
+
+
+
+
+
+
+
+nama_mk: Logika Informatika
+
+
+
+
+
+
+
+semester: 1
+
+
+
+
+
+
+
+sks_teori: 3
+
+
+
+
+
+
+
+sks_praktikum: 0
+
+
+
+
+
+
+
+program_studi: Teknik Informatika
+
+
+
+
+
+
+
+dosen_pengampu: Taman Ginting S.Komp., M.Eng
+
+
+
+
+
+
+
+bentuk_pembelajaran: Kuliah
+
+
+
+
+
+
+
+periode: Ganjil 2025/2026
+
+
+
+
+
+
+
+pengesahan:
+
+
+
+
+
+
+
+  - Taman Ginting S.Komp., M.Eng.
+
+
+
+
+
+
+
+  - Taufik Nurhidayat, S.Kom., M.Kom
+
+
+
+
+
+
+
+  - Yusuf Eko Rohmadi, S.Kom., M.Eng
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+cpl: [CPL03, CPL07]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bahan_kajian: [BK12, BK20, BK28, BK29, BK30, BK31, BK32, BK33, BK34, BK35]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+cpmk:
+
+
+
+
+
+
+
+  - id: CPMK1
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bloom: [C3]
+
+
+
+
+
+
+
+    deskripsi: Mampu menerapkan konsep logika proposisi, predikat, dan himpunan dalam representasi permasalahan komputasi
+
+
+
+
+
+
+
+  - id: CPMK2
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bloom: [C3]
+
+
+
+
+
+
+
+    deskripsi: Mampu menerapkan metode pembuktian matematis dan teknik penalaran logis untuk menyelesaikan persoalan computing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sub_cpmk:
+
+
+
+
+
+
+
+  - id: Sub-CPMK1
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menjelaskan konsep dasar logika proposisi dan operasi logika
+
+
+
+
+
+
+
+  - id: Sub-CPMK2
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menyusun tabel kebenaran dan mengevaluasi ekspresi logika proposisi
+
+
+
+
+
+
+
+  - id: Sub-CPMK3
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan hukum-hukum logika untuk menyederhanakan ekspresi logika
+
+
+
+
+
+
+
+  - id: Sub-CPMK4
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menganalisis argumen logika menggunakan inferensi dan ekuivalensi logika
+
+
+
+
+
+
+
+  - id: Sub-CPMK5
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu merepresentasikan pernyataan menggunakan logika predikat dan kuantor
+
+
+
+
+
+
+
+  - id: Sub-CPMK6
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan operasi himpunan dalam penyelesaian masalah
+
+
+
+
+
+
+
+  - id: Sub-CPMK7
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan metode pembuktian langsung dan tidak langsung
+
+
+
+
+
+
+
+  - id: Sub-CPMK8
+
+
+
+
+
+
+
+    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+
+
+
+
+
+
+
+  - id: Sub-CPMK9
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan metode pembuktian induksi matematis
+
+
+
+
+
+
+
+  - id: Sub-CPMK10
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menganalisis relasi dan sifat-sifatnya dalam konteks komputasi
+
+
+
+
+
+
+
+  - id: Sub-CPMK11
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan konsep fungsi dan komposisi fungsi
+
+
+
+
+
+
+
+  - id: Sub-CPMK12
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menganalisis graf dan representasinya dalam pemecahan masalah
+
+
+
+
+
+
+
+  - id: Sub-CPMK13
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menerapkan algoritma penelusuran graf untuk menyelesaikan persoalan computing
+
+
+
+
+
+
+
+  - id: Sub-CPMK14
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu menganalisis pohon dan aplikasinya dalam struktur data
+
+
+
+
+
+
+
+  - id: Sub-CPMK15
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    deskripsi: Mahasiswa mampu mengintegrasikan konsep logika informatika dalam penyelesaian studi kasus komputasi
+
+
+
+
+
+
+
+  - id: Sub-CPMK16
+
+
+
+
+
+
+
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+materi_kajian:
+
+
+
+
+
+
+
+  - Konsep dasar logika proposisi dan operasi logika
+
+
+
+
+
+
+
+  - Tabel kebenaran dan evaluasi ekspresi logika
+
+
+
+
+
+
+
+  - Hukum-hukum logika dan penyederhanaan ekspresi
+
+
+
+
+
+
+
+  - Inferensi dan ekuivalensi logika
+
+
+
+
+
+
+
+  - Logika predikat dan kuantor
+
+
+
+
+
+
+
+  - Teori himpunan dan operasi himpunan
+
+
+
+
+
+
+
+  - Metode pembuktian langsung dan tidak langsung
+
+
+
+
+
+
+
+  - Induksi matematis
+
+
+
+
+
+
+
+  - Relasi dan sifat-sifatnya
+
+
+
+
+
+
+
+  - Fungsi dan komposisi fungsi
+
+
+
+
+
+
+
+  - Teori graf dan representasinya
+
+
+
+
+
+
+
+  - Algoritma penelusuran graf
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+deskripsi_singkat: >-
+
+
+
+
+
+
+
+  Mata kuliah ini membahas konsep-konsep fundamental logika matematika dan diskrit yang menjadi dasar berpikir komputasional. Materi mencakup logika proposisi dan predikat, teori himpunan, metode pembuktian matematis, relasi dan fungsi, serta teori graf. Mahasiswa dilatih untuk merepresentasikan masalah komputasi secara formal, melakukan penalaran logis, dan menerapkan teknik pembuktian dalam konteks ilmu komputer.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pustaka:
+
+
+
+
+
+
+
+  - Rosen, K.H. (2019). Discrete Mathematics and Its Applications (8th ed.). McGraw-Hill Education.
+
+
+
+
+
+
+
+  - Munir, R. (2016). Matematika Diskrit (Edisi 5). Informatika Bandung.
+
+
+
+
+
+
+
+  - Lipschutz, S., & Lipson, M. (2007). Schaum's Outline of Discrete Mathematics (3rd ed.). McGraw-Hill Education.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mingguan:
+
+
+
+
+
+
+
+  - minggu: 1
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menjelaskan konsep dasar logika proposisi dan operasi logika
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan pengertian proposisi dan nilai kebenaran
+
+
+
+
+
+
+
+      - Mengidentifikasi proposisi atomik dan majemuk
+
+
+
+
+
+
+
+      - Menerapkan operasi logika dasar (konjungsi, disjungsi, negasi, implikasi, biimplikasi)
+
+
+
+
+
+
+
+    kriteria: Ketepatan definisi, kebenaran identifikasi proposisi, ketepatan penerapan operasi logika
+
+
+
+
+
+
+
+    bentuk_penilaian: Tes tertulis, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Konsep dasar logika proposisi dan operasi logika
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.1-1.2, Munir (2016) Bab 2
+
+
+
+
+
+
+
+  - minggu: 2
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menyusun tabel kebenaran dan mengevaluasi ekspresi logika proposisi
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menyusun tabel kebenaran untuk ekspresi logika sederhana
+
+
+
+
+
+
+
+      - Menyusun tabel kebenaran untuk ekspresi logika kompleks
+
+
+
+
+
+
+
+      - Mengevaluasi nilai kebenaran ekspresi logika
+
+
+
+
+
+
+
+    kriteria: Ketepatan penyusunan tabel, kebenaran evaluasi, kelengkapan analisis
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Tabel kebenaran dan evaluasi ekspresi logika
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.2-1.3, Munir (2016) Bab 2
+
+
+
+
+
+
+
+  - minggu: 3
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan hukum-hukum logika untuk menyederhanakan ekspresi logika
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Mengidentifikasi hukum-hukum logika (identitas, dominasi, idempoten, komutatif, asosiatif, distributif, De Morgan)
+
+
+
+
+
+
+
+      - Menerapkan hukum-hukum logika untuk menyederhanakan ekspresi
+
+
+
+
+
+
+
+      - Membuktikan ekuivalensi logika menggunakan hukum-hukum logika
+
+
+
+
+
+
+
+    kriteria: Ketepatan identifikasi hukum, kebenaran penyederhanaan, validitas pembuktian
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Hukum-hukum logika dan penyederhanaan ekspresi
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.3, Munir (2016) Bab 2
+
+
+
+
+
+
+
+  - minggu: 4
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menganalisis argumen logika menggunakan inferensi dan ekuivalensi logika
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Mengidentifikasi aturan inferensi (modus ponens, modus tollens, silogisme)
+
+
+
+
+
+
+
+      - Menerapkan aturan inferensi untuk memvalidasi argumen
+
+
+
+
+
+
+
+      - Menganalisis validitas argumen logika
+
+
+
+
+
+
+
+    kriteria: Ketepatan identifikasi aturan, kebenaran penerapan, validitas analisis argumen
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Inferensi dan ekuivalensi logika
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.6, Munir (2016) Bab 2
+
+
+
+
+
+
+
+  - minggu: 5
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu merepresentasikan pernyataan menggunakan logika predikat dan kuantor
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep predikat dan variabel
+
+
+
+
+
+
+
+      - Menerapkan kuantor universal dan eksistensial
+
+
+
+
+
+
+
+      - Merepresentasikan pernyataan bahasa natural ke dalam logika predikat
+
+
+
+
+
+
+
+    kriteria: Ketepatan definisi predikat, kebenaran penggunaan kuantor, ketepatan representasi
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Logika predikat dan kuantor
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.4-1.5, Munir (2016) Bab 2
+
+
+
+
+
+
+
+  - minggu: 6
+
+
+
+
+
+
+
+    cpmk: [1]
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan operasi himpunan dalam penyelesaian masalah
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep himpunan dan representasinya
+
+
+
+
+
+
+
+      - Menerapkan operasi himpunan (union, intersection, difference, complement)
+
+
+
+
+
+
+
+      - Menyelesaikan masalah menggunakan diagram Venn
+
+
+
+
+
+
+
+    kriteria: Ketepatan definisi, kebenaran operasi himpunan, ketepatan penyelesaian masalah
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Teori himpunan dan operasi himpunan
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 2.1-2.2, Munir (2016) Bab 3
+
+
+
+
+
+
+
+  - minggu: 7
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan metode pembuktian langsung dan tidak langsung
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan metode pembuktian langsung
+
+
+
+
+
+
+
+      - Menerapkan metode pembuktian tidak langsung (kontradiksi dan kontraposisi)
+
+
+
+
+
+
+
+      - Menyusun pembuktian matematis sederhana
+
+
+
+
+
+
+
+    kriteria: Ketepatan metode, validitas langkah pembuktian, kelengkapan argumen
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Metode pembuktian langsung dan tidak langsung
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 1.7, Munir (2016) Bab 4
+
+
+
+
+
+
+
+  - minggu: 8
+
+
+
+
+
+
+
+    ujian: true
+
+
+
+
+
+
+
+    judul: Ujian Tengah Semester
+
+
+
+
+
+
+
+    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+
+
+
+
+
+
+
+    cpl: [CPL03]
+
+
+
+
+
+
+
+    bobot: 20
+
+
+
+
+
+
+
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+
+
+
+
+
+
+
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+
+
+
+
+
+
+
+    metode: uji tulis
+
+
+
+
+
+
+
+    tugas: UTS
+
+
+
+
+
+
+
+  - minggu: 9
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan metode pembuktian induksi matematis
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan prinsip induksi matematis
+
+
+
+
+
+
+
+      - Menerapkan induksi matematis sederhana
+
+
+
+
+
+
+
+      - Menerapkan induksi matematis kuat
+
+
+
+
+
+
+
+    kriteria: Ketepatan basis induksi, validitas langkah induksi, kebenaran kesimpulan
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Induksi matematis
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 5.1, Munir (2016) Bab 4
+
+
+
+
+
+
+
+  - minggu: 10
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menganalisis relasi dan sifat-sifatnya dalam konteks komputasi
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep relasi biner
+
+
+
+
+
+
+
+      - Mengidentifikasi sifat relasi (refleksif, simetris, transitif, antisimetris)
+
+
+
+
+
+
+
+      - Menganalisis relasi ekuivalensi dan relasi order
+
+
+
+
+
+
+
+    kriteria: Ketepatan definisi, kebenaran identifikasi sifat, ketepatan analisis relasi
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Relasi dan sifat-sifatnya
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 9.1, Munir (2016) Bab 5
+
+
+
+
+
+
+
+  - minggu: 11
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan konsep fungsi dan komposisi fungsi
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep fungsi dan jenisnya (injektif, surjektif, bijektif)
+
+
+
+
+
+
+
+      - Menerapkan operasi komposisi fungsi
+
+
+
+
+
+
+
+      - Menentukan fungsi invers
+
+
+
+
+
+
+
+    kriteria: Ketepatan klasifikasi fungsi, kebenaran komposisi, ketepatan penentuan invers
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Fungsi dan komposisi fungsi
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 2.3, Munir (2016) Bab 5
+
+
+
+
+
+
+
+  - minggu: 12
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menganalisis graf dan representasinya dalam pemecahan masalah
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep dasar graf (vertex, edge, degree)
+
+
+
+
+
+
+
+      - Mengidentifikasi jenis-jenis graf (directed, undirected, weighted)
+
+
+
+
+
+
+
+      - Merepresentasikan graf menggunakan matriks adjacency dan adjacency list
+
+
+
+
+
+
+
+    kriteria: Ketepatan terminologi, kebenaran identifikasi jenis graf, ketepatan representasi
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Teori graf dan representasinya
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 10.1-10.2, Munir (2016) Bab 11
+
+
+
+
+
+
+
+  - minggu: 13
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menerapkan algoritma penelusuran graf untuk menyelesaikan persoalan computing
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menerapkan algoritma Depth-First Search (DFS)
+
+
+
+
+
+
+
+      - Menerapkan algoritma Breadth-First Search (BFS)
+
+
+
+
+
+
+
+      - Menganalisis kompleksitas algoritma penelusuran graf
+
+
+
+
+
+
+
+    kriteria: Ketepatan implementasi algoritma, kebenaran hasil penelusuran, ketepatan analisis kompleksitas
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, tes tertulis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Algoritma penelusuran graf
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 10.4, Munir (2016) Bab 11
+
+
+
+
+
+
+
+  - minggu: 14
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 3.9
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu menganalisis pohon dan aplikasinya dalam struktur data
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menjelaskan konsep pohon dan terminologinya
+
+
+
+
+
+
+
+      - Mengidentifikasi jenis-jenis pohon (binary tree, binary search tree)
+
+
+
+
+
+
+
+      - Menganalisis aplikasi pohon dalam struktur data
+
+
+
+
+
+
+
+    kriteria: Ketepatan definisi, kebenaran identifikasi jenis pohon, ketepatan analisis aplikasi
+
+
+
+
+
+
+
+    bentuk_penilaian: Tugas terstruktur, kuis
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Pohon dan aplikasinya dalam struktur data
+
+
+
+
+
+
+
+    pustaka: Rosen (2019) Bab 11.1, Munir (2016) Bab 12
+
+
+
+
+
+
+
+  - minggu: 15
+
+
+
+
+
+
+
+    cpmk: [2]
+
+
+
+
+
+
+
+    cpl: [CPL07]
+
+
+
+
+
+
+
+    bobot: 4.3
+
+
+
+
+
+
+
+    sub_cpmk: Mahasiswa mampu mengintegrasikan konsep logika informatika dalam penyelesaian studi kasus komputasi
+
+
+
+
+
+
+
+    indikator:
+
+
+
+
+
+
+
+      - Menganalisis studi kasus komputasi menggunakan logika proposisi dan predikat
+
+
+
+
+
+
+
+      - Menerapkan metode pembuktian untuk validasi solusi
+
+
+
+
+
+
+
+      - Merepresentasikan solusi menggunakan graf atau struktur diskrit lainnya
+
+
+
+
+
+
+
+    kriteria: Ketepatan analisis masalah, validitas solusi, kelengkapan representasi
+
+
+
+
+
+
+
+    bentuk_penilaian: Presentasi, laporan studi kasus
+
+
+
+
+
+
+
+    metode: Tatap Muka, ceramah, diskusi
+
+
+
+
+
+
+
+    materi: Studi kasus integrasi konsep logika informatika
+
+
+
+
+
+
+
+    pustaka: Rosen (2019), Munir (2016), Lipschutz & Lipson (2007)
+
+
+
+
+
+
+
+  - minggu: 16
+
+
+
+
+
+
+
+    ujian: true
+
+
+
+
+
+
+
+    judul: Ujian Akhir Semester
+
+
+
+
+
+
+
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+
+
+
+
+
+
+    cpl: [CPL03, CPL07]
+
+
+
+
+
+
+
+    bobot: 25
+
+
+
+
+
+
+
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+
+
+
+
+
+
+
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+
+
+
+
+
+
+
+    metode: uji tulis
+
+
+
+
+
+
+
+    tugas: UAS
+
+
+

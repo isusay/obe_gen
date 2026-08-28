@@ -1,0 +1,726 @@
+kode_mk: TI60106
+
+nama_mk: Sistem Operasi
+
+semester: 3
+
+sks_teori: 2
+
+sks_praktikum: 1
+
+program_studi: Teknik Informatika
+
+dosen_pengampu: Taman Ginting, S.Kom. M.Eng
+
+bentuk_pembelajaran: Kuliah, Praktikum
+
+periode: Ganjil 2025/2026
+
+pengesahan:
+
+  - Taufik Nurhidayat, S.Kom., M.Kom
+
+  - Topan Setiawan, S.Sos., M.I.Kom
+
+  - Taman Ginting, S.Kom. M.Eng
+
+
+
+# CPL prodi yang dibebankan. Urutan menentukan penomoran lokal:
+
+# yang pertama menjadi CPL01 pada dokumen RPS.
+
+cpl: [CPL03, CPL04]
+
+
+
+bahan_kajian: [BK07, BK11, BK15]
+
+
+
+# ---- BAGIAN YANG PERLU DIISI ----------------------------------
+
+# Jumlah CPMK bebas. Setiap CPL di atas wajib dirujuk minimal satu CPMK.
+
+cpmk:
+
+  - id: CPMK1
+
+    cpl: [CPL03]
+
+    bloom: [C3]
+
+    deskripsi: >-
+
+      Mampu menerapkan konsep dan mekanisme kerja komponen inti sistem
+
+      operasi (proses, thread, penjadwalan CPU, sinkronisasi, dan
+
+      deadlock) untuk memecahkan permasalahan pengelolaan sumber daya
+
+      komputer
+
+  - id: CPMK2
+
+    cpl: [CPL04]
+
+    bloom: [C4]
+
+    deskripsi: >-
+
+      Mampu menganalisis dan mensimulasikan pengelolaan memori, sistem
+
+      berkas, perangkat I/O, serta keamanan pada sistem operasi
+
+      multi-platform sesuai kebutuhan industri
+
+
+
+# Wajib 16 butir: 14 pertemuan materi + UTS (ke-8) + UAS (ke-16).
+
+sub_cpmk:
+
+  - id: Sub-CPMK1
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menjelaskan konsep dasar, fungsi, dan sejarah
+
+      perkembangan sistem operasi
+
+  - id: Sub-CPMK2
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menjelaskan struktur dan arsitektur sistem operasi
+
+      (kernel, system call, mode operasi)
+
+  - id: Sub-CPMK3
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menerapkan konsep proses dan siklus hidup proses
+
+      dalam sistem operasi
+
+  - id: Sub-CPMK4
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menerapkan konsep thread dan pemrograman konkuren
+
+  - id: Sub-CPMK5
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menerapkan algoritma penjadwalan CPU untuk optimasi
+
+      kinerja sistem
+
+  - id: Sub-CPMK6
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menerapkan mekanisme sinkronisasi proses untuk
+
+      mengatasi race condition
+
+  - id: Sub-CPMK7
+
+    cpmk: [1]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis kondisi deadlock serta menerapkan
+
+      strategi pencegahan dan penanganannya
+
+  - id: Sub-CPMK8
+
+    deskripsi: UTS - Evaluasi capaian CPMK1
+
+  - id: Sub-CPMK9
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis strategi manajemen memori pada sistem
+
+      operasi
+
+  - id: Sub-CPMK10
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis mekanisme memori virtual dan algoritma
+
+      penggantian halaman
+
+  - id: Sub-CPMK11
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis dan mensimulasikan struktur sistem
+
+      berkas pada sistem operasi
+
+  - id: Sub-CPMK12
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis mekanisme manajemen perangkat I/O dan
+
+      penjadwalan disk
+
+  - id: Sub-CPMK13
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis mekanisme keamanan dan proteksi pada
+
+      sistem operasi
+
+  - id: Sub-CPMK14
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu menganalisis dan membandingkan karakteristik sistem
+
+      operasi multi-platform
+
+  - id: Sub-CPMK15
+
+    cpmk: [2]
+
+    deskripsi: >-
+
+      Mahasiswa mampu mensimulasikan konfigurasi dan optimasi sistem
+
+      operasi pada studi kasus nyata
+
+  - id: Sub-CPMK16
+
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+
+
+materi_kajian:
+
+  - Konsep dasar dan sejarah sistem operasi
+
+  - Struktur dan arsitektur sistem operasi
+
+  - Proses dan manajemen proses
+
+  - Thread dan konkurensi
+
+  - Penjadwalan CPU (CPU scheduling)
+
+  - Sinkronisasi proses
+
+  - Deadlock
+
+  - Manajemen memori
+
+  - Memori virtual
+
+  - Sistem berkas (file system)
+
+  - Manajemen perangkat I/O
+
+  - Keamanan dan proteksi sistem operasi
+
+  - Sistem operasi multi-platform (Linux, Windows, mobile)
+
+  - Studi kasus dan simulasi konfigurasi sistem operasi
+
+
+
+deskripsi_singkat: >-
+
+  Mata kuliah ini membahas konsep, struktur, dan mekanisme kerja sistem
+
+  operasi meliputi manajemen proses, thread, penjadwalan CPU, sinkronisasi,
+
+  deadlock, manajemen memori dan memori virtual, sistem berkas, manajemen
+
+  perangkat I/O, hingga keamanan sistem operasi. Mahasiswa mempraktikkan
+
+  konsep tersebut melalui praktikum laboratorium pada sistem operasi
+
+  nyata serta membandingkan karakteristik sistem operasi multi-platform
+
+  sesuai kebutuhan industri.
+
+
+
+pustaka:
+
+  - Silberschatz, A., Galvin, P. B., & Gagne, G. (2018). Operating System Concepts (10th ed.). Wiley.
+
+  - Stallings, W. (2018). Operating Systems: Internals and Design Principles (9th ed.). Pearson.
+
+  - Tanenbaum, A. S., & Bos, H. (2015). Modern Operating Systems (4th ed.). Pearson.
+
+
+
+# Total bobot seluruh minggu WAJIB 100%.
+
+mingguan:
+
+  - minggu: 1
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK1
+
+    indikator:
+
+      - Menjelaskan definisi dan fungsi utama sistem operasi
+
+      - Mengidentifikasi jenis-jenis sistem operasi (batch, time-sharing, real-time, distributed)
+
+      - Menjelaskan evolusi perkembangan sistem operasi
+
+    kriteria: Ketepatan definisi, kelengkapan jenis sistem operasi, relevansi contoh
+
+    bentuk_penilaian: Tes tertulis
+
+    metode: Tatap Muka, ceramah, diskusi, praktikum instalasi OS
+
+    materi: Konsep dasar dan sejarah sistem operasi
+
+    pustaka: "[1]"
+
+  - minggu: 2
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK2
+
+    indikator:
+
+      - Menjelaskan struktur monolitik, microkernel, dan layered
+
+      - Menjelaskan mekanisme system call
+
+      - Mempraktikkan eksplorasi kernel dan command line sistem operasi Linux
+
+    kriteria: Ketepatan penjelasan arsitektur, ketepatan identifikasi system call
+
+    bentuk_penilaian: Tes tertulis, praktik laboratorium
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Struktur dan arsitektur sistem operasi
+
+    pustaka: "[1][2]"
+
+  - minggu: 3
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK3
+
+    indikator:
+
+      - Menjelaskan process control block dan state proses
+
+      - Mempraktikkan pengelolaan proses (ps, top, task manager) di laboratorium
+
+      - Menganalisis hubungan proses parent-child
+
+    kriteria: Ketepatan identifikasi state proses, ketepatan praktik pengelolaan proses
+
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Proses dan manajemen proses
+
+    pustaka: "[1]"
+
+  - minggu: 4
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK4
+
+    indikator:
+
+      - Menjelaskan perbedaan proses dan thread
+
+      - Mengimplementasikan program multithreading sederhana
+
+      - Menganalisis manfaat dan tantangan pemrograman konkuren
+
+    kriteria: Ketepatan implementasi thread, ketepatan analisis konkurensi
+
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Thread dan konkurensi
+
+    pustaka: "[2]"
+
+  - minggu: 5
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK5
+
+    indikator:
+
+      - Menjelaskan algoritma penjadwalan FCFS, SJF, Priority, dan Round Robin
+
+      - Menghitung waktu tunggu dan turnaround time tiap algoritma
+
+      - Mensimulasikan algoritma penjadwalan pada studi kasus
+
+    kriteria: Ketepatan perhitungan, ketepatan pemilihan algoritma sesuai kasus
+
+    bentuk_penilaian: Praktik laboratorium, tes tertulis
+
+    metode: Tatap Muka, ceramah, praktikum, studi kasus
+
+    materi: Penjadwalan CPU (CPU scheduling)
+
+    pustaka: "[1][2]"
+
+  - minggu: 6
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK6
+
+    indikator:
+
+      - Menjelaskan critical section problem
+
+      - Menerapkan mutex dan semaphore dalam simulasi program
+
+      - Menganalisis kasus race condition dan solusinya
+
+    kriteria: Ketepatan penerapan mekanisme sinkronisasi, ketepatan analisis race condition
+
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Sinkronisasi proses
+
+    pustaka: "[1][3]"
+
+  - minggu: 7
+
+    cpmk: [1]
+
+    cpl: [CPL03]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK7
+
+    indikator:
+
+      - Menjelaskan empat kondisi penyebab deadlock
+
+      - Menerapkan strategi pencegahan, penghindaran, dan deteksi deadlock
+
+      - Menganalisis studi kasus deadlock pada sistem
+
+    kriteria: Ketepatan analisis kondisi deadlock, ketepatan strategi penanganan
+
+    bentuk_penilaian: Tes tertulis, studi kasus
+
+    metode: Tatap Muka, ceramah, diskusi, studi kasus
+
+    materi: Deadlock
+
+    pustaka: "[1]"
+
+  - minggu: 8
+
+    ujian: true
+
+    judul: Ujian Tengah Semester
+
+    deskripsi: Evaluasi capaian CPMK1
+
+    cpl: [CPL03]
+
+    bobot: 20
+
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+
+    metode: uji tulis, praktikum
+
+    tugas: UTS
+
+  - minggu: 9
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK9
+
+    indikator:
+
+      - Menjelaskan strategi partitioning, paging, dan segmentation
+
+      - Menghitung alokasi memori pada studi kasus
+
+      - Menganalisis kelebihan dan kekurangan tiap strategi manajemen memori
+
+    kriteria: Ketepatan perhitungan alokasi, ketepatan analisis strategi
+
+    bentuk_penilaian: Tes tertulis, praktik laboratorium
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Manajemen memori
+
+    pustaka: "[2]"
+
+  - minggu: 10
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK10
+
+    indikator:
+
+      - Menjelaskan konsep demand paging
+
+      - Menerapkan algoritma page replacement (FIFO, LRU, Optimal)
+
+      - Menganalisis fenomena thrashing pada memori virtual
+
+    kriteria: Ketepatan penerapan algoritma, ketepatan analisis thrashing
+
+    bentuk_penilaian: Praktik laboratorium, tes tertulis
+
+    metode: Tatap Muka, ceramah, praktikum, studi kasus
+
+    materi: Memori virtual
+
+    pustaka: "[2][3]"
+
+  - minggu: 11
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK11
+
+    indikator:
+
+      - Menjelaskan struktur direktori dan metode alokasi berkas
+
+      - Mempraktikkan pengelolaan berkas dan hak akses di sistem operasi Linux
+
+      - Menganalisis kinerja tiap metode alokasi berkas
+
+    kriteria: Ketepatan praktik pengelolaan berkas, ketepatan analisis metode alokasi
+
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Sistem berkas (file system)
+
+    pustaka: "[1]"
+
+  - minggu: 12
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK12
+
+    indikator:
+
+      - Menjelaskan komponen dan mekanisme kerja I/O
+
+      - Menerapkan algoritma penjadwalan disk (FCFS, SSTF, SCAN)
+
+      - Menganalisis kinerja buffering dan caching pada operasi I/O
+
+    kriteria: Ketepatan penerapan algoritma penjadwalan disk, ketepatan analisis kinerja I/O
+
+    bentuk_penilaian: Praktik laboratorium, tes tertulis
+
+    metode: Tatap Muka, ceramah, praktikum
+
+    materi: Manajemen perangkat I/O
+
+    pustaka: "[2]"
+
+  - minggu: 13
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK13
+
+    indikator:
+
+      - Menjelaskan konsep autentikasi, otorisasi, dan access control
+
+      - Menerapkan konfigurasi hak akses dan firewall dasar pada sistem operasi
+
+      - Menganalisis potensi ancaman keamanan sistem operasi
+
+    kriteria: Ketepatan konfigurasi keamanan, ketepatan analisis ancaman
+
+    bentuk_penilaian: Praktik laboratorium, studi kasus
+
+    metode: Tatap Muka, ceramah, praktikum, studi kasus
+
+    materi: Keamanan dan proteksi sistem operasi
+
+    pustaka: "[1][3]"
+
+  - minggu: 14
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 3.9
+
+    sub_cpmk: Sub-CPMK14
+
+    indikator:
+
+      - Membandingkan arsitektur sistem operasi Linux, Windows, dan mobile (Android/iOS)
+
+      - Menganalisis kesesuaian sistem operasi dengan kebutuhan industri
+
+      - Mempresentasikan hasil perbandingan sistem operasi
+
+    kriteria: Ketepatan perbandingan, relevansi dengan kebutuhan industri
+
+    bentuk_penilaian: Presentasi, makalah
+
+    metode: Tatap Muka, diskusi, presentasi kelompok
+
+    materi: Sistem operasi multi-platform (Linux, Windows, mobile)
+
+    pustaka: "[3]"
+
+  - minggu: 15
+
+    cpmk: [2]
+
+    cpl: [CPL04]
+
+    bobot: 4.3
+
+    sub_cpmk: Sub-CPMK15
+
+    indikator:
+
+      - Merancang skenario konfigurasi sistem operasi sesuai kebutuhan
+
+      - Mengimplementasikan simulasi konfigurasi pada mesin virtual/laboratorium
+
+      - Mengevaluasi hasil simulasi konfigurasi sistem operasi
+
+    kriteria: Kesesuaian rancangan skenario, ketepatan implementasi, kualitas evaluasi
+
+    bentuk_penilaian: Proyek mini (praktik laboratorium), laporan praktikum
+
+    metode: Tatap Muka, praktikum, presentasi hasil
+
+    materi: Studi kasus dan simulasi konfigurasi sistem operasi
+
+    pustaka: "[1][2][3]"
+
+  - minggu: 16
+
+    ujian: true
+
+    judul: Ujian Akhir Semester
+
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+    cpl: [CPL03, CPL04]
+
+    bobot: 25
+
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+
+    metode: uji tulis, praktikum
+
+    tugas: UAS
+

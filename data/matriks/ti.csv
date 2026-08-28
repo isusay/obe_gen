@@ -1,0 +1,52 @@
+no,kode_mk,nama_mk,semester,sks_teori,sks_praktikum,sks_total,prasyarat,cpl,bk,alasan
+1,MWK60101,Pendidikan Agama,1,2,0,2,,CPL01; CPL02,BK01; BK26,MK wajib SN-Dikti; pembentukan sikap religius dan etika bermasyarakat
+2,MWK60102,Pendidikan Pancasila,1,2,0,2,,CPL01; CPL02,BK01; BK26,MK wajib SN-Dikti; nilai kebangsaan dan tanggung jawab sosial
+3,MWK60103,Kewarganegaraan,1,2,0,2,,CPL01; CPL02,BK01; BK26,MK wajib SN-Dikti; kesadaran hukum dan kewarganegaraan
+4,MWK60104,Bahasa Indonesia,1,2,0,2,,CPL05; CPL06,BK26; BK27,Bahasa Indonesia keilmuan; dasar penulisan karya tulis ilmiah
+5,TI60101,Logika Informatika,1,3,0,3,,CPL03; CPL07,BK12; BK20,Logika proposisi/predikat sebagai dasar penalaran algoritmik
+6,TI60102,Pengenalan Pemrograman,1,1,2,3,,CPL03; CPL07,BK14; BK22,"Programming Fundamentals; sintaks, tipe data, kontrol alur"
+7,TI60103,Algoritma Pemrograman,1,2,2,4,,CPL03; CPL07,BK12; BK14; BK22,Desain algoritma dan analisis kompleksitas dasar
+8,UBY60102,Pengantar Teknologi Informasi dan Komunikasi,1,2,0,2,,CPL02; CPL03,BK01; BK15,Pengantar sistem komputasi dan isu sosial teknologi
+9,TI60203,Sistem Basis Data,1,2,2,4,,CPL03; CPL04; CPL07,BK06; BK25,Data & Information Management; pemodelan ER dan SQL
+10,TI60201,Struktur Data,2,2,2,4,Pengenalan Pemrograman; Algoritma Pemrograman,CPL03; CPL07,BK12; BK14,Struktur data linier/non-linier dan analisis efisiensi
+11,TI60202,Organisasi dan Arsitektur Komputer,2,3,0,3,Pengantar Teknologi Informasi dan Komunikasi,CPL03,BK15; BK16,Architecture & Organization; cara kerja sistem komputer
+12,TI60204,Statistika,2,3,0,3,,CPL03; CPL08,BK06; BK20,Metode statistik untuk analisis data computing
+13,TI60205,Kalkulus,2,3,0,3,,CPL03,BK20,Dasar matematis untuk pemodelan komputasi
+14,UBY60201,Bahasa Inggris,2,2,0,2,,CPL02; CPL05,BK26,Komunikasi lisan/tulis dan pembelajaran sepanjang hayat
+15,UBY60103,Kewirausahaan,2,2,0,2,,CPL02; CPL05,BK01; BK26,Internalisasi semangat kewirausahaan
+16,TI60206,Rekayasa Perangkat Lunak,2,3,0,3,Sistem Basis Data; Logika Informatika,CPL04; CPL05; CPL08; CPL10,BK10; BK24; BK25,"SDLC, pemodelan, desain, dan penjaminan mutu perangkat lunak"
+17,TI60104,Jaringan Komputer,3,2,2,4,,CPL03; CPL04; CPL07,BK07; BK08,"Computer Networks; model OSI/TCP-IP, routing, switching"
+18,TI60105,Matematika Diskrit,3,3,0,3,Kalkulus,CPL03,BK12; BK20,Struktur diskrit sebagai fondasi algoritma dan graf
+19,TI60106,Sistem Operasi,3,2,1,3,Organisasi dan Arsitektur Komputer,CPL03; CPL04,BK07; BK11; BK15,"Operating Systems; proses, memori, konkurensi"
+20,TI60107,Proyek Inovasi,3,1,2,3,,CPL02; CPL05; CPL08,BK01; BK03; BK26,Project/case based learning; kerja tim dan inovasi
+21,TI60109,Keamanan Data dan Informasi,3,2,1,3,,CPL03; CPL04; CPL10,BK02; BK05; BK06,"Prinsip keamanan informasi, kriptografi, kebijakan keamanan"
+22,TI60110,Aljabar Linier,3,3,0,3,Statistika,CPL03,BK20,Aljabar matriks untuk komputasi numerik dan ML
+23,TI60113,Pemrograman Berbasis Platform,3,2,2,4,Struktur Data; Rekayasa Perangkat Lunak,CPL04; CPL07; CPL09; CPL10,BK13; BK19; BK22,Platform-based Development; aplikasi multi-platform
+24,TI60207,Kecerdasan Buatan,4,2,1,3,Aljabar Linier; Pemrograman Berbasis Platform,CPL03; CPL04; CPL07,BK12; BK18; BK20,"Intelligent Systems; searching, reasoning, machine learning"
+25,TI60208,Pemrograman Berorientasi Objek,4,1,2,3,Pemrograman Berbasis Platform,CPL04; CPL07; CPL10,BK10; BK13; BK22,Paradigma OOP dan prinsip desain berorientasi objek
+26,TI60209,Keamanan Jaringan Komputer,4,1,2,3,Jaringan Komputer,CPL02; CPL04; CPL05; CPL08,BK05; BK08; BK09,REFERENSI - sudah terkonfirmasi dari RPS existing
+27,TI60210,Interaksi Manusia dan Komputer,4,3,0,3,,CPL04; CPL09,BK04; BK21,Human-Computer Interaction dan User Experience Design
+28,TI60211,Teknologi Multimedia,4,2,1,3,,CPL04; CPL09,BK04; BK17,Graphics & Visualization; pengolahan aset multimedia
+29,TI60212,Cloud Computing,4,2,1,3,Sistem Operasi,CPL03; CPL04; CPL07,BK07; BK11; BK23,Virtual Systems and Services; virtualisasi dan layanan awan
+30,FKTI60201,Komunikasi Interpersonal,4,3,0,3,,CPL02; CPL05,BK01; BK26,MK fakultas; komunikasi interpersonal dan kerja tim
+31,TI60111,Manajemen Proyek Teknologi Informasi,5,3,0,3,Pemrograman Berbasis Platform,CPL02; CPL05; CPL08,BK01; BK03,Project Management; perencanaan dan pengendalian proyek TI
+32,TI60112,Internet of Things,5,2,1,3,Jaringan Komputer; Cloud Computing,CPL04; CPL07,BK08; BK15; BK23,Sistem tersemat terhubung jaringan dan layanan IoT
+33,TI60114,Riset Teknologi Informasi,5,3,0,3,Proyek Inovasi,CPL06; CPL08,BK01; BK27,Metodologi Penelitian; penyusunan deskripsi saintifik
+34,TI60115,Data Mining,5,2,1,3,,CPL03; CPL07; CPL08,BK06; BK18; BK20,"Knowledge discovery, klasifikasi, klastering"
+35,TI60116,Network Penetration Testing,5,1,2,3,Jaringan Komputer,CPL02; CPL08; CPL10,BK05; BK08; BK09,Pengujian penetrasi; menuntut etika profesi dan legalitas
+36,TI60117,Pengolahan Citra Digital,5,2,1,3,,CPL04; CPL07,BK17; BK18; BK20,Graphics & Visualization; computer vision dasar
+37,TI60213,Proyek Teknologi Informasi,6,0,3,3,Proyek Inovasi,CPL05; CPL07; CPL08; CPL10,BK03; BK10; BK22,Capstone project; integrasi keahlian dan kerja tim
+38,TI60214,Etika Profesi,6,2,0,2,,CPL01; CPL02,BK01; BK26,Social Issues and Professional Practice; kode etik profesi
+39,TI60215,Penjaminan Kualitas Perangkat Lunak,6,3,0,3,Riset Teknologi Informasi,CPL04; CPL08; CPL10,BK10; BK24; BK25,"Software Quality, Verification and Validation"
+40,TI60216,Hukum dan Kebijakan Teknologi Informasi,6,2,0,2,,CPL01; CPL02,BK01; BK02,"Aspek legal, regulasi, dan kebijakan keamanan TI"
+41,TI60217,Teaching Industry,6,2,2,4,Telah menempuh minimal 100 SKS,CPL02; CPL05; CPL08,BK01; BK03; BK26,Pembelajaran berbasis industri; profesionalisme dan kolaborasi
+42,TI60218,Pemrograman Client Server,6,1,2,3,Pemrograman Berorientasi Objek,CPL04; CPL07; CPL10,BK07; BK08; BK19,Arsitektur terdistribusi client-server dan layanan web
+43,TI60108,Analisis Keamanan Siber,6,2,1,3,,CPL02; CPL08; CPL10,BK02; BK05; BK09,Analisis ancaman siber dan manajemen kebijakan keamanan
+44,TI60118,Big Data,7,2,1,3,Data Mining,CPL03; CPL07; CPL08,BK06; BK07; BK20,Pemrosesan data skala besar dan komputasi terdistribusi
+45,TI60119,Seminar Proposal,7,0,2,2,Riset Teknologi Informasi; Telah menempuh minimal 120 SKS,CPL05; CPL06,BK26; BK27,Penyusunan dan presentasi proposal penelitian
+46,TI60120,Digital Forensic,7,2,1,3,Analisis Keamanan Siber,CPL02; CPL08; CPL10,BK02; BK05; BK09,Akuisisi dan analisis bukti digital; rantai kustodi
+47,TI60121,Ethical Hacking,7,2,1,3,,CPL01; CPL02; CPL08; CPL10,BK02; BK05; BK09,Pengujian keamanan legal dan beretika; taat hukum mutlak
+48,TI60122,Pemrosesan Bahasa Alami,7,1,2,3,Data Mining,CPL04; CPL07,BK12; BK18,Intelligent Systems; pemrosesan teks dan bahasa
+49,TI60123,Game Development,7,1,2,3,,CPL04; CPL07; CPL09,BK04; BK17; BK19,"Game engine, grafika interaktif, desain pengalaman pemain"
+50,UBY60104,Kuliah Kerja Nyata,7,0,3,3,Telah menempuh minimal 100 SKS,CPL01; CPL02; CPL05,BK01; BK26,Pengabdian masyarakat; kepekaan sosial dan kerja tim
+51,TI60219,Tugas Akhir,8,0,4,4,Seminar Proposal; Telah menempuh minimal 140 SKS,CPL06; CPL07; CPL08; CPL10,BK26; BK27,Tugas akhir; deskripsi saintifik dan solusi computing

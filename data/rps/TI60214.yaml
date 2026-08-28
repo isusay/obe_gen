@@ -1,0 +1,293 @@
+kode_mk: TI60214
+nama_mk: Etika Profesi
+semester: 6
+sks_teori: 2
+sks_praktikum: 0
+program_studi: Teknik Informatika
+dosen_pengampu: TODO
+bentuk_pembelajaran: Kuliah
+periode: Genap 2025/2026
+pengesahan:
+  - Taufik Nurhidayat, S.Kom., M.Kom
+  - Topan Setiawan, S.Sos., M.I.Kom
+  - Yusuf Eko Rohmadi, S.Kom., M.Eng
+
+# CPL prodi yang dibebankan. Urutan menentukan penomoran lokal:
+# yang pertama menjadi CPL01 pada dokumen RPS.
+cpl: [CPL01, CPL02]
+
+bahan_kajian: [BK01, BK26]
+
+# ---- BAGIAN YANG PERLU DIISI ----------------------------------
+# Jumlah CPMK bebas. Setiap CPL di atas wajib dirujuk minimal satu CPMK.
+cpmk:
+  - id: CPMK1
+    cpl: [CPL01]
+    bloom: [C3]
+    deskripsi: TODO
+  - id: CPMK2
+    cpl: [CPL02]
+    bloom: [C3]
+    deskripsi: TODO
+
+# Wajib 16 butir: 14 pertemuan materi + UTS (ke-8) + UAS (ke-16).
+sub_cpmk:
+  - id: Sub-CPMK1
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK2
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK3
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK4
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK5
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK6
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK7
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK8
+    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+  - id: Sub-CPMK9
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK10
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK11
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK12
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK13
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK14
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK15
+    cpmk: [1]
+    deskripsi: TODO
+  - id: Sub-CPMK16
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+materi_kajian:
+  - TODO materi 1
+  - TODO materi 2
+  - TODO materi 3
+  - TODO materi 4
+  - TODO materi 5
+  - TODO materi 6
+  - TODO materi 7
+  - TODO materi 8
+  - TODO materi 9
+  - TODO materi 10
+  - TODO materi 11
+  - TODO materi 12
+
+deskripsi_singkat: >-
+  TODO
+
+pustaka:
+  - TODO pustaka 1
+  - TODO pustaka 2
+  - TODO pustaka 3
+
+# Total bobot seluruh minggu WAJIB 100%.
+mingguan:
+  - minggu: 1
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 2
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 3
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 4
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 5
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 6
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 7
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 8
+    ujian: true
+    judul: Ujian Tengah Semester
+    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+    cpl: [CPL01]
+    bobot: 20
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+    metode: uji tulis
+    tugas: UTS
+  - minggu: 9
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 10
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 11
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 12
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 13
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 14
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 3.9
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 15
+    cpmk: [1]
+    cpl: [CPL01]
+    bobot: 4.3
+    sub_cpmk: TODO
+    indikator:
+      - TODO
+    kriteria: TODO
+    bentuk_penilaian: TODO
+    metode: Tatap Muka, ceramah, diskusi
+    materi: TODO
+    pustaka: TODO
+  - minggu: 16
+    ujian: true
+    judul: Ujian Akhir Semester
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+    cpl: [CPL01, CPL02]
+    bobot: 25
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+    metode: uji tulis
+    tugas: UAS

@@ -1,0 +1,363 @@
+kode_mk: FKTI60201
+nama_mk: Komunikasi Interpersonal
+semester: 4
+sks_teori: 3
+sks_praktikum: 0
+program_studi: Teknik Informatika
+dosen_pengampu: TODO
+bentuk_pembelajaran: Kuliah
+periode: Genap 2025/2026
+pengesahan:
+  - Taufik Nurhidayat, S.Kom., M.Kom
+  - Topan Setiawan, S.Sos., M.I.Kom
+  - Yusuf Eko Rohmadi, S.Kom., M.Eng
+
+# CPL prodi yang dibebankan. Urutan menentukan penomoran lokal:
+# yang pertama menjadi CPL01 pada dokumen RPS.
+cpl: [CPL02, CPL05]
+
+bahan_kajian: [BK01, BK26]
+
+# ---- BAGIAN YANG PERLU DIISI ----------------------------------
+# Jumlah CPMK bebas. Setiap CPL di atas wajib dirujuk minimal satu CPMK.
+cpmk:
+  - id: CPMK1
+    cpl: [CPL02]
+    bloom: [C3]
+    deskripsi: >-
+      Mampu menerapkan etika profesi dan prinsip komunikasi interpersonal
+      yang efektif dalam bekerja sama pada tim multidisiplin serta
+      merespons isu sosial dan perkembangan teknologi secara profesional
+  - id: CPMK2
+    cpl: [CPL05]
+    bloom: [C4]
+    deskripsi: >-
+      Mampu menganalisis kebutuhan komunikasi dalam konteks manajerial dan
+      merancang strategi komunikasi lisan, tertulis, serta presentasi yang
+      efektif untuk mendukung kerja tim dan pengelolaan diri
+
+# Wajib 16 butir: 14 pertemuan materi + UTS (ke-8) + UAS (ke-16).
+sub_cpmk:
+  - id: Sub-CPMK1
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu menjelaskan definisi, unsur, dan peran komunikasi
+      interpersonal dalam kehidupan profesional
+  - id: Sub-CPMK2
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu mengidentifikasi faktor persepsi diri dan orang lain
+      yang memengaruhi proses komunikasi interpersonal
+  - id: Sub-CPMK3
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu menerapkan komunikasi verbal dan nonverbal secara
+      efektif dalam interaksi profesional
+  - id: Sub-CPMK4
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu mempraktikkan teknik mendengar aktif dan empati
+      dalam berkomunikasi
+  - id: Sub-CPMK5
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu menerapkan prinsip etika profesi dalam berkomunikasi
+      pada berbagai situasi kerja
+  - id: Sub-CPMK6
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu berkomunikasi secara efektif dan etis dalam tim
+      kerja multidisiplin
+  - id: Sub-CPMK7
+    cpmk: [1]
+    deskripsi: >-
+      Mahasiswa mampu menerapkan strategi manajemen konflik interpersonal
+      dalam tim
+  - id: Sub-CPMK8
+    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+  - id: Sub-CPMK9
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu menganalisis peran kecerdasan emosional dalam
+      komunikasi interpersonal
+  - id: Sub-CPMK10
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu menyusun komunikasi tertulis profesional (email,
+      memo, laporan) sesuai kaidah yang berlaku
+  - id: Sub-CPMK11
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu merancang materi presentasi profesional yang
+      sistematis dan sesuai audiens
+  - id: Sub-CPMK12
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu melakukan presentasi profesional dengan alat bantu
+      visual secara percaya diri
+  - id: Sub-CPMK13
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu menganalisis pola komunikasi dalam kepemimpinan dan
+      pengelolaan tim
+  - id: Sub-CPMK14
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu menerapkan manajemen diri dan pengelolaan waktu
+      dalam kerja tim
+  - id: Sub-CPMK15
+    cpmk: [2]
+    deskripsi: >-
+      Mahasiswa mampu merancang strategi pengembangan diri dan personal
+      branding melalui simulasi presentasi profesional
+  - id: Sub-CPMK16
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+materi_kajian:
+  - Konsep dasar komunikasi interpersonal
+  - Persepsi diri dan orang lain dalam komunikasi
+  - Komunikasi verbal dan nonverbal
+  - Mendengar aktif dan empati
+  - Etika profesi dalam komunikasi
+  - Komunikasi dalam tim kerja multidisiplin
+  - Manajemen konflik interpersonal
+  - Kecerdasan emosional dalam komunikasi
+  - Komunikasi tertulis profesional
+  - Teknik presentasi dan public speaking
+  - Komunikasi dalam kepemimpinan dan pengelolaan tim
+  - Pengembangan diri dan personal branding
+
+deskripsi_singkat: >-
+  Mata kuliah ini membahas konsep dan praktik komunikasi interpersonal
+  dalam konteks profesional, meliputi persepsi diri dan orang lain,
+  komunikasi verbal-nonverbal, mendengar aktif, etika profesi, kerja sama
+  tim multidisiplin, manajemen konflik, kecerdasan emosional, komunikasi
+  tertulis, teknik presentasi, kepemimpinan, manajemen diri, hingga
+  pengembangan personal branding. Mahasiswa dilatih menerapkan
+  keterampilan komunikasi tersebut melalui simulasi, studi kasus, dan
+  praktik presentasi agar mampu berkomunikasi secara efektif dan etis
+  dalam lingkungan kerja multidisiplin.
+
+pustaka:
+  - DeVito, J. A. (2016). The Interpersonal Communication Book (14th ed.). Pearson.
+  - Rakhmat, J. (2018). Psikologi Komunikasi. Remaja Rosdakarya.
+  - Cangara, H. (2016). Pengantar Ilmu Komunikasi (Edisi Revisi). RajaGrafindo Persada.
+
+# Total bobot seluruh minggu WAJIB 100%.
+mingguan:
+  - minggu: 1
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK1
+    indikator:
+      - Menjelaskan definisi dan unsur-unsur komunikasi interpersonal
+      - Mengidentifikasi model-model komunikasi interpersonal
+      - Menjelaskan peran komunikasi interpersonal dalam dunia kerja
+    kriteria: Ketepatan definisi, kelengkapan unsur komunikasi, relevansi contoh kasus
+    bentuk_penilaian: Tes tertulis
+    metode: Tatap Muka, ceramah, diskusi, tanya jawab
+    materi: Konsep dasar komunikasi interpersonal
+    pustaka: "[1]"
+  - minggu: 2
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK2
+    indikator:
+      - Menjelaskan konsep persepsi diri (self-concept) dan persepsi sosial
+      - Mengidentifikasi faktor yang memengaruhi persepsi dalam komunikasi
+      - Menganalisis dampak persepsi keliru terhadap komunikasi interpersonal
+    kriteria: Ketepatan analisis faktor persepsi, relevansi contoh, kedalaman argumentasi
+    bentuk_penilaian: Tes tertulis, diskusi kelompok
+    metode: Tatap Muka, ceramah, diskusi kelompok
+    materi: Persepsi diri dan orang lain dalam komunikasi
+    pustaka: "[1][2]"
+  - minggu: 3
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK3
+    indikator:
+      - Membedakan karakteristik komunikasi verbal dan nonverbal
+      - Mendemonstrasikan penggunaan bahasa tubuh yang sesuai konteks profesional
+      - Mengidentifikasi hambatan komunikasi verbal dan nonverbal
+    kriteria: Ketepatan identifikasi jenis komunikasi, kesesuaian demonstrasi dengan konteks
+    bentuk_penilaian: Unjuk kerja, tes tertulis
+    metode: Tatap Muka, ceramah, simulasi, diskusi
+    materi: Komunikasi verbal dan nonverbal
+    pustaka: "[1]"
+  - minggu: 4
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK4
+    indikator:
+      - Menjelaskan prinsip mendengar aktif (active listening)
+      - Mempraktikkan teknik mendengar aktif dalam simulasi percakapan
+      - Menunjukkan sikap empati dalam merespons lawan bicara
+    kriteria: Ketepatan penerapan teknik mendengar aktif, kesesuaian respons empatik
+    bentuk_penilaian: Unjuk kerja (simulasi)
+    metode: Tatap Muka, role play, diskusi
+    materi: Mendengar aktif dan empati
+    pustaka: "[2]"
+  - minggu: 5
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK5
+    indikator:
+      - Menjelaskan prinsip etika profesi dalam berkomunikasi
+      - Mengidentifikasi pelanggaran etika komunikasi dalam studi kasus dunia kerja
+      - Menyusun sikap profesional dalam merespons situasi komunikasi yang etis
+    kriteria: Ketepatan identifikasi pelanggaran etika, relevansi solusi yang diusulkan
+    bentuk_penilaian: Studi kasus, tes tertulis
+    metode: Tatap Muka, ceramah, studi kasus, diskusi
+    materi: Etika profesi dalam komunikasi
+    pustaka: "[1][3]"
+  - minggu: 6
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK6
+    indikator:
+      - Menjelaskan karakteristik komunikasi dalam tim multidisiplin
+      - Mempraktikkan komunikasi efektif dalam simulasi kerja tim
+      - Mengidentifikasi hambatan komunikasi lintas disiplin ilmu
+    kriteria: Kejelasan penyampaian, kesesuaian peran dalam simulasi tim, kerja sama
+    bentuk_penilaian: Unjuk kerja (simulasi tim), presentasi kelompok
+    metode: Tatap Muka, diskusi kelompok, simulasi
+    materi: Komunikasi dalam tim kerja multidisiplin
+    pustaka: "[2][3]"
+  - minggu: 7
+    cpmk: [1]
+    cpl: [CPL02]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK7
+    indikator:
+      - Menjelaskan sumber dan jenis konflik interpersonal dalam tim
+      - Menerapkan strategi resolusi konflik dalam simulasi kasus
+      - Mengevaluasi efektivitas strategi resolusi konflik yang diterapkan
+    kriteria: Ketepatan strategi resolusi, kejelasan evaluasi, relevansi dengan kasus
+    bentuk_penilaian: Studi kasus, unjuk kerja
+    metode: Tatap Muka, studi kasus, role play, diskusi
+    materi: Manajemen konflik interpersonal
+    pustaka: "[1][2]"
+  - minggu: 8
+    ujian: true
+    judul: Ujian Tengah Semester
+    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+    cpl: [CPL02]
+    bobot: 20
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+    metode: uji tulis
+    tugas: UTS
+  - minggu: 9
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK9
+    indikator:
+      - Menjelaskan komponen kecerdasan emosional (self-awareness, self-regulation, empati)
+      - Menganalisis pengaruh kecerdasan emosional terhadap efektivitas komunikasi
+      - Mengidentifikasi cara meningkatkan kecerdasan emosional dalam komunikasi profesional
+    kriteria: Ketepatan analisis komponen, relevansi contoh penerapan
+    bentuk_penilaian: Tes tertulis, makalah
+    metode: Tatap Muka, ceramah, diskusi
+    materi: Kecerdasan emosional dalam komunikasi
+    pustaka: "[2]"
+  - minggu: 10
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK10
+    indikator:
+      - Menjelaskan kaidah penulisan email dan korespondensi profesional
+      - Menyusun email, memo, dan laporan singkat sesuai kaidah profesional
+      - Mengevaluasi kejelasan dan kesantunan bahasa dalam komunikasi tertulis
+    kriteria: Kesesuaian format, kejelasan isi, kesantunan bahasa
+    bentuk_penilaian: Makalah/tugas tertulis
+    metode: Tatap Muka, ceramah, latihan menulis, diskusi
+    materi: Komunikasi tertulis profesional
+    pustaka: "[3]"
+  - minggu: 11
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK11
+    indikator:
+      - Menjelaskan prinsip penyusunan materi presentasi yang efektif
+      - Merancang struktur dan visual materi presentasi profesional
+      - Mengevaluasi kesesuaian materi presentasi dengan audiens dan tujuan
+    kriteria: Kejelasan struktur, kesesuaian visual, ketepatan sasaran audiens
+    bentuk_penilaian: Tugas rancangan presentasi
+    metode: Tatap Muka, ceramah, latihan, diskusi
+    materi: Teknik presentasi dan public speaking
+    pustaka: "[2][3]"
+  - minggu: 12
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK12
+    indikator:
+      - Melakukan presentasi profesional menggunakan alat bantu visual
+      - Menerapkan teknik public speaking (intonasi, bahasa tubuh, kontak mata)
+      - Merespons pertanyaan audiens secara percaya diri dan sistematis
+    kriteria: Kepercayaan diri, kejelasan penyampaian, ketepatan respons terhadap pertanyaan
+    bentuk_penilaian: Unjuk kerja (presentasi individu/kelompok)
+    metode: Tatap Muka, praktik presentasi, umpan balik
+    materi: Teknik presentasi dan public speaking
+    pustaka: "[2]"
+  - minggu: 13
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK13
+    indikator:
+      - Menjelaskan pola komunikasi pemimpin dalam pengelolaan tim
+      - Menganalisis studi kasus komunikasi kepemimpinan yang efektif dan tidak efektif
+      - Mengidentifikasi keterampilan komunikasi yang dibutuhkan seorang pemimpin tim
+    kriteria: Ketepatan analisis kasus, relevansi keterampilan yang diidentifikasi
+    bentuk_penilaian: Studi kasus, tes tertulis
+    metode: Tatap Muka, studi kasus, diskusi
+    materi: Komunikasi dalam kepemimpinan dan pengelolaan tim
+    pustaka: "[1][3]"
+  - minggu: 14
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 3.9
+    sub_cpmk: Sub-CPMK14
+    indikator:
+      - Menjelaskan konsep manajemen diri dalam konteks kerja tim
+      - Menyusun rencana pengelolaan waktu dan prioritas kerja pribadi
+      - Mengevaluasi efektivitas rencana pengelolaan diri yang disusun
+    kriteria: Kejelasan rencana, keterukuran target, relevansi dengan konteks kerja tim
+    bentuk_penilaian: Tugas mandiri
+    metode: Tatap Muka, ceramah, latihan, diskusi
+    materi: Manajemen diri dan pengelolaan waktu dalam kerja tim
+    pustaka: "[2]"
+  - minggu: 15
+    cpmk: [2]
+    cpl: [CPL05]
+    bobot: 4.3
+    sub_cpmk: Sub-CPMK15
+    indikator:
+      - Menjelaskan konsep pengembangan diri dan personal branding
+      - Merancang strategi personal branding untuk konteks profesional
+      - Mensimulasikan presentasi diri (self-presentation) secara profesional
+    kriteria: Kejelasan strategi, relevansi dengan tujuan karier, kepercayaan diri dalam simulasi
+    bentuk_penilaian: Proyek mini (rancangan personal branding), unjuk kerja
+    metode: Tatap Muka, praktik, umpan balik
+    materi: Pengembangan diri dan personal branding
+    pustaka: "[2][3]"
+  - minggu: 16
+    ujian: true
+    judul: Ujian Akhir Semester
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+    cpl: [CPL02, CPL05]
+    bobot: 25
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+    metode: uji tulis
+    tugas: UAS

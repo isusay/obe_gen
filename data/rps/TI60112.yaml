@@ -1,0 +1,315 @@
+kode_mk: TI60112
+nama_mk: Internet of Things
+semester: 5
+sks_teori: 2
+sks_praktikum: 1
+program_studi: Teknik Informatika
+dosen_pengampu: Sudarno, S.T.,M.Eng
+bentuk_pembelajaran: Kuliah, Praktikum
+periode: Ganjil 2025/2026
+pengesahan:
+  - Taufik Nurhidayat, S.Kom., M.Kom
+  - Topan Setiawan, S.Sos., M.I.Kom
+  - Sudarno, S.T.,M.Eng
+
+cpl: [CPL04, CPL07]
+
+bahan_kajian: [BK08, BK15, BK23]
+
+cpmk:
+  - id: CPMK1
+    cpl: [CPL04]
+    bloom: [C3]
+    deskripsi: Mampu menerapkan konsep dasar IoT, arsitektur sistem IoT, dan protokol komunikasi untuk merancang solusi IoT sederhana
+  - id: CPMK2
+    cpl: [CPL07]
+    bloom: [C3]
+    deskripsi: Mampu mengimplementasikan sistem IoT menggunakan mikrokontroler, sensor, aktuator, dan platform cloud untuk menyelesaikan permasalahan nyata
+
+sub_cpmk:
+  - id: Sub-CPMK1
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu menjelaskan konsep dasar Internet of Things, komponen sistem IoT, dan perkembangan teknologi IoT
+  - id: Sub-CPMK2
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mengidentifikasi arsitektur sistem IoT dan layer-layer pada ekosistem IoT
+  - id: Sub-CPMK3
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu menerapkan protokol komunikasi IoT seperti MQTT, CoAP, dan HTTP untuk pertukaran data
+  - id: Sub-CPMK4
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengoperasikan mikrokontroler ESP32/Arduino untuk aplikasi IoT dasar
+  - id: Sub-CPMK5
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengintegrasikan berbagai jenis sensor (suhu, kelembaban, gerak) dengan mikrokontroler
+  - id: Sub-CPMK6
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengendalikan aktuator (relay, motor, LED) melalui sistem IoT
+  - id: Sub-CPMK7
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu menghubungkan perangkat IoT ke jaringan WiFi dan melakukan komunikasi data
+  - id: Sub-CPMK8
+    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+  - id: Sub-CPMK9
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengimplementasikan protokol MQTT untuk komunikasi antar perangkat IoT
+  - id: Sub-CPMK10
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengintegrasikan sistem IoT dengan platform cloud (ThingSpeak, Blynk, atau Firebase)
+  - id: Sub-CPMK11
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu membangun dashboard monitoring dan kontrol untuk sistem IoT
+  - id: Sub-CPMK12
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu menerapkan konsep keamanan dasar pada sistem IoT
+  - id: Sub-CPMK13
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu menganalisis dan mengatasi permasalahan pada implementasi sistem IoT
+  - id: Sub-CPMK14
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu merancang sistem IoT untuk aplikasi smart home atau smart agriculture
+  - id: Sub-CPMK15
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengimplementasikan proyek IoT lengkap dengan integrasi sensor, aktuator, dan cloud platform
+  - id: Sub-CPMK16
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+materi_kajian:
+  - Pengenalan Internet of Things dan ekosistem IoT
+  - Arsitektur sistem IoT dan layer komunikasi
+  - Protokol komunikasi IoT (MQTT, CoAP, HTTP)
+  - Pemrograman mikrokontroler ESP32/Arduino untuk IoT
+  - Interfacing sensor dan aktuator
+  - Konektivitas jaringan dan komunikasi wireless
+  - Platform cloud IoT dan integrasi data
+  - Keamanan sistem IoT
+  - Dashboard monitoring dan kontrol
+  - Aplikasi IoT dalam smart home dan smart agriculture
+  - Troubleshooting dan optimasi sistem IoT
+  - Proyek implementasi sistem IoT end-to-end
+
+deskripsi_singkat: >-
+  Mata kuliah ini membahas konsep, arsitektur, dan implementasi Internet of Things (IoT). Mahasiswa akan mempelajari komponen sistem IoT, protokol komunikasi, pemrograman mikrokontroler, integrasi sensor dan aktuator, serta koneksi ke platform cloud. Melalui praktikum, mahasiswa akan mengimplementasikan sistem IoT untuk aplikasi monitoring dan kontrol jarak jauh, serta membangun proyek IoT yang terintegrasi dengan cloud platform.
+
+pustaka:
+  - Bahga, A., & Madisetti, V. (2014). Internet of Things: A Hands-On Approach. Universities Press.
+  - McEwen, A., & Cassimally, H. (2013). Designing the Internet of Things. Wiley.
+  - Schwartz, M. (2016). Internet of Things with ESP8266. Packt Publishing.
+
+mingguan:
+  - minggu: 1
+    cpmk: [1]
+    cpl: [CPL04]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menjelaskan konsep dasar Internet of Things, komponen sistem IoT, dan perkembangan teknologi IoT
+    indikator:
+      - Menjelaskan definisi dan karakteristik IoT
+      - Mengidentifikasi komponen utama sistem IoT
+      - Menjelaskan aplikasi IoT dalam berbagai domain
+    kriteria: Ketepatan penjelasan konsep, kelengkapan identifikasi komponen, relevansi contoh aplikasi
+    bentuk_penilaian: Tes tertulis, diskusi kelas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Pengenalan Internet of Things dan ekosistem IoT
+    pustaka: Bahga & Madisetti (2014) Bab 1
+  - minggu: 2
+    cpmk: [1]
+    cpl: [CPL04]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengidentifikasi arsitektur sistem IoT dan layer-layer pada ekosistem IoT
+    indikator:
+      - Menggambarkan arsitektur layer IoT (perception, network, application)
+      - Menjelaskan fungsi setiap layer dalam sistem IoT
+      - Mengidentifikasi teknologi pada setiap layer
+    kriteria: Ketepatan penggambaran arsitektur, kejelasan penjelasan fungsi layer, kelengkapan identifikasi teknologi
+    bentuk_penilaian: Tugas diagram arsitektur, presentasi
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Arsitektur sistem IoT dan layer komunikasi
+    pustaka: Bahga & Madisetti (2014) Bab 2
+  - minggu: 3
+    cpmk: [1]
+    cpl: [CPL04]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menerapkan protokol komunikasi IoT seperti MQTT, CoAP, dan HTTP untuk pertukaran data
+    indikator:
+      - Menjelaskan karakteristik protokol MQTT, CoAP, dan HTTP
+      - Membandingkan kelebihan dan kekurangan setiap protokol
+      - Menentukan protokol yang sesuai untuk skenario tertentu
+    kriteria: Ketepatan penjelasan protokol, keakuratan perbandingan, kesesuaian pemilihan protokol dengan skenario
+    bentuk_penilaian: Tes tertulis, studi kasus
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Protokol komunikasi IoT (MQTT, CoAP, HTTP)
+    pustaka: McEwen & Cassimally (2013) Bab 4
+  - minggu: 4
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengoperasikan mikrokontroler ESP32/Arduino untuk aplikasi IoT dasar
+    indikator:
+      - Menginstal dan mengkonfigurasi IDE Arduino untuk ESP32
+      - Menulis program dasar untuk kontrol GPIO
+      - Menguji program pada perangkat keras
+    kriteria: Keberhasilan instalasi dan konfigurasi, ketepatan sintaks program, fungsionalitas program pada hardware
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Pemrograman mikrokontroler ESP32/Arduino untuk IoT
+    pustaka: Schwartz (2016) Bab 2-3
+  - minggu: 5
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengintegrasikan berbagai jenis sensor (suhu, kelembaban, gerak) dengan mikrokontroler
+    indikator:
+      - Menghubungkan sensor DHT22, PIR, dan ultrasonic ke mikrokontroler
+      - Membaca data dari sensor menggunakan library yang sesuai
+      - Menampilkan data sensor pada serial monitor
+    kriteria: Ketepatan koneksi hardware, keakuratan pembacaan data sensor, keberhasilan menampilkan data
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Interfacing sensor dan aktuator
+    pustaka: Schwartz (2016) Bab 4
+  - minggu: 6
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengendalikan aktuator (relay, motor, LED) melalui sistem IoT
+    indikator:
+      - Menghubungkan relay, motor DC, dan LED ke mikrokontroler
+      - Menulis program untuk mengendalikan aktuator
+      - Mengintegrasikan kontrol aktuator dengan input sensor
+    kriteria: Ketepatan koneksi hardware, fungsionalitas program kontrol, keberhasilan integrasi sensor-aktuator
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Interfacing sensor dan aktuator
+    pustaka: Schwartz (2016) Bab 5
+  - minggu: 7
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menghubungkan perangkat IoT ke jaringan WiFi dan melakukan komunikasi data
+    indikator:
+      - Mengkonfigurasi koneksi WiFi pada ESP32
+      - Mengirim data ke web server menggunakan HTTP
+      - Menerima data dari web server
+    kriteria: Keberhasilan koneksi WiFi, ketepatan pengiriman data, keberhasilan penerimaan data
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Konektivitas jaringan dan komunikasi wireless
+    pustaka: Schwartz (2016) Bab 6
+  - minggu: 8
+    ujian: true
+    judul: Ujian Tengah Semester
+    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+    cpl: [CPL04, CPL07]
+    bobot: 20
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+    metode: uji tulis, praktikum
+    tugas: UTS
+  - minggu: 9
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan protokol MQTT untuk komunikasi antar perangkat IoT
+    indikator:
+      - Menginstal dan mengkonfigurasi MQTT broker
+      - Membuat publisher dan subscriber menggunakan ESP32
+      - Mengirim dan menerima pesan melalui MQTT
+    kriteria: Keberhasilan instalasi broker, ketepatan implementasi pub/sub, keberhasilan komunikasi data
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Platform cloud IoT dan integrasi data
+    pustaka: McEwen & Cassimally (2013) Bab 5
+  - minggu: 10
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengintegrasikan sistem IoT dengan platform cloud (ThingSpeak, Blynk, atau Firebase)
+    indikator:
+      - Membuat akun dan konfigurasi channel pada platform cloud
+      - Mengirim data sensor ke platform cloud
+      - Membaca data dari platform cloud
+    kriteria: Keberhasilan konfigurasi platform, ketepatan pengiriman data, keakuratan pembacaan data
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Platform cloud IoT dan integrasi data
+    pustaka: Schwartz (2016) Bab 7
+  - minggu: 11
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu membangun dashboard monitoring dan kontrol untuk sistem IoT
+    indikator:
+      - Merancang layout dashboard untuk monitoring data
+      - Membuat widget kontrol untuk aktuator
+      - Menguji fungsionalitas dashboard secara real-time
+    kriteria: Kesesuaian desain dashboard, fungsionalitas widget kontrol, responsivitas sistem real-time
+    bentuk_penilaian: Praktik laboratorium, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Dashboard monitoring dan kontrol
+    pustaka: Schwartz (2016) Bab 8
+  - minggu: 12
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menerapkan konsep keamanan dasar pada sistem IoT
+    indikator:
+      - Mengimplementasikan autentikasi pada koneksi IoT
+      - Menerapkan enkripsi data menggunakan SSL/TLS
+      - Mengidentifikasi potensi ancaman keamanan pada sistem IoT
+    kriteria: Keberhasilan implementasi autentikasi, ketepatan penerapan enkripsi, kelengkapan identifikasi ancaman
+    bentuk_penilaian: Praktik laboratorium, studi kasus
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Keamanan sistem IoT
+    pustaka: Bahga & Madisetti (2014) Bab 9
+  - minggu: 13
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menganalisis dan mengatasi permasalahan pada implementasi sistem IoT
+    indikator:
+      - Mengidentifikasi masalah konektivitas dan komunikasi data
+      - Melakukan debugging program dan hardware
+      - Menerapkan solusi untuk optimasi sistem
+    kriteria: Ketepatan identifikasi masalah, efektivitas debugging, kesesuaian solusi optimasi
+    bentuk_penilaian: Praktik laboratorium, laporan troubleshooting
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Troubleshooting dan optimasi sistem IoT
+    pustaka: Schwartz (2016) Bab 9
+  - minggu: 14
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu merancang sistem IoT untuk aplikasi smart home atau smart agriculture
+    indikator:
+      - Menganalisis kebutuhan sistem untuk aplikasi spesifik
+      - Merancang arsitektur sistem IoT yang sesuai
+      - Membuat diagram blok dan spesifikasi komponen
+    kriteria: Ketepatan analisis kebutuhan, kesesuaian desain arsitektur, kelengkapan spesifikasi komponen
+    bentuk_penilaian: Tugas perancangan, presentasi
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Aplikasi IoT dalam smart home dan smart agriculture
+    pustaka: Bahga & Madisetti (2014) Bab 10-11
+  - minggu: 15
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 4.3
+    sub_cpmk: Mahasiswa mampu mengimplementasikan proyek IoT lengkap dengan integrasi sensor, aktuator, dan cloud platform
+    indikator:
+      - Membangun sistem IoT end-to-end sesuai rancangan
+      - Mengintegrasikan seluruh komponen (sensor, aktuator, cloud, dashboard)
+      - Mendemonstrasikan dan mengevaluasi kinerja sistem
+    kriteria: Kelengkapan implementasi sistem, keberhasilan integrasi komponen, kualitas demonstrasi dan evaluasi
+    bentuk_penilaian: Proyek akhir, presentasi, demonstrasi
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Proyek implementasi sistem IoT end-to-end
+    pustaka: Bahga & Madisetti (2014) Bab 12
+  - minggu: 16
+    ujian: true
+    judul: Ujian Akhir Semester
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+    cpl: [CPL04, CPL07]
+    bobot: 25
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+    metode: uji tulis, praktikum
+    tugas: UAS

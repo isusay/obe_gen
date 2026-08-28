@@ -1,0 +1,43 @@
+# Docker Compose override untuk PRODUCTION
+# Digunakan bersama docker-compose.yml:
+# docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+
+name: rps-generator-production
+
+services:
+  app:
+    container_name: rps-generator-production
+    image: rps-generator:production
+    build:
+      args:
+        APP_ENV: production
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - FLASK_PORT=5000
+      - APP_ENV=production
+    x-casaos:
+      envs:
+        - container: RPS_AI_PROVIDER
+          description: Provider AI (anthropic / openai)
+        - container: RPS_AI_API_KEY
+          description: API Key untuk Provider AI
+        - container: RPS_AI_MODEL
+          description: Nama model AI
+        - container: RPS_AI_BASE_URL
+          description: Base URL opsional (mis. Groq/Ollama)
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: app
+  author: FTI UBY
+  category: Utilities
+  description:
+    en_us: Generator Dokumen RPS (Rencana Pembelajaran Semester) FTI Universitas Boyolali - PRODUCTION.
+  icon: https://cdn-icons-png.flaticon.com/512/2991/2991108.png
+  port_map: "5000"
+  title:
+    en_us: RPS Generator (Production)

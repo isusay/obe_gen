@@ -1,0 +1,134 @@
+jenis: praktikum
+judul: Eksplorasi Arsitektur Sistem IoT dan Layer Komunikasi
+tujuan:
+- Mahasiswa mampu menggambarkan arsitektur layer IoT (perception, network, application) dalam bentuk diagram yang terstruktur
+- Mahasiswa mampu menjelaskan fungsi dan interaksi antar layer dalam sistem IoT secara komprehensif
+- Mahasiswa mampu mengidentifikasi dan mengklasifikasikan teknologi yang digunakan pada setiap layer IoT
+- Mahasiswa mampu menganalisis studi kasus sistem IoT nyata berdasarkan arsitektur layer yang dipelajari
+prasyarat:
+- Pemahaman konsep dasar Internet of Things dari pertemuan minggu 1
+- Pengetahuan dasar tentang jaringan komputer dan protokol komunikasi
+- Kemampuan membuat diagram teknis menggunakan tools digital
+- Akses internet untuk riset teknologi IoT terkini
+alat_bahan:
+- Komputer/laptop dengan koneksi internet
+- Software diagram (draw.io, Lucidchart, Microsoft Visio, atau sejenisnya)
+- Kertas dan alat tulis untuk sketsa awal
+- Template diagram arsitektur IoT (disediakan instruktur)
+- Akses ke dokumentasi online berbagai platform IoT
+- Bahan presentasi (PowerPoint/Google Slides)
+keselamatan: []
+dasar_teori: 'Arsitektur sistem Internet of Things (IoT) umumnya terdiri dari tiga layer utama yang bekerja secara terintegrasi untuk memungkinkan pengumpulan, transmisi, dan pemrosesan data dari perangkat fisik ke aplikasi digital.
+
+
+  **Layer Perception (Physical/Device Layer)**
+
+  Layer paling bawah ini merupakan lapisan persepsi yang berfungsi sebagai interface antara dunia fisik dengan sistem digital. Layer ini mencakup berbagai sensor untuk mengumpulkan data dari lingkungan (suhu, kelembaban, cahaya, gerakan, dll.) dan aktuator untuk melakukan aksi fisik berdasarkan perintah sistem. Komponen utama meliputi mikrokontroler (Arduino, ESP32, Raspberry Pi), sensor analog/digital, aktuator (motor, relay, LED), dan RFID/NFC untuk identifikasi objek. Layer ini bertanggung jawab untuk konversi fenomena fisik menjadi sinyal digital yang dapat diproses sistem.
+
+
+  **Layer Network (Communication/Transport Layer)**
+
+  Layer jaringan berfungsi sebagai jembatan komunikasi yang mentransmisikan data dari layer perception ke layer application. Layer ini menangani konektivitas, routing, dan protokol komunikasi. Teknologi yang digunakan sangat beragam tergantung jarak dan kebutuhan: untuk jarak dekat menggunakan Bluetooth, Zigbee, atau NFC; untuk jarak menengah menggunakan Wi-Fi atau LoRa; dan untuk jarak jauh menggunakan jaringan seluler (3G/4G/5G) atau satelit. Layer ini juga mengimplementasikan protokol komunikasi IoT seperti MQTT (Message Queuing Telemetry Transport) untuk komunikasi ringan berbasis publish-subscribe, CoAP (Constrained Application Protocol) untuk perangkat dengan resource terbatas, dan HTTP/HTTPS untuk integrasi web. Gateway IoT berperan penting di layer ini sebagai agregator dan translator protokol.
+
+
+  **Layer Application (Service/Business Layer)**
+
+  Layer teratas ini merupakan lapisan aplikasi yang menyediakan layanan dan interface kepada pengguna akhir. Layer ini mencakup platform cloud IoT (AWS IoT, Google Cloud IoT, Azure IoT Hub) untuk penyimpanan dan pemrosesan data berskala besar, aplikasi analytics dan machine learning untuk mengekstrak insight dari data, dashboard monitoring dan kontrol untuk visualisasi real-time, serta API dan web services untuk integrasi dengan sistem lain. Layer ini juga menangani business logic, manajemen perangkat, keamanan aplikasi, dan penyajian informasi dalam format yang mudah dipahami pengguna.
+
+
+  **Interaksi Antar Layer**
+
+  Ketiga layer ini bekerja secara sinergis dalam aliran data bidirectional. Data sensor dari layer perception dikirim melalui layer network ke layer application untuk diproses dan divisualisasikan. Sebaliknya, perintah kontrol dari layer application dikirim melalui layer network ke aktuator di layer perception. Setiap layer memiliki tantangan tersendiri: layer perception menghadapi keterbatasan daya dan komputasi, layer network menghadapi isu latency dan reliability, sedangkan layer application menghadapi tantangan skalabilitas dan keamanan data.
+
+
+  Pemahaman mendalam tentang arsitektur layer ini penting untuk merancang sistem IoT yang efisien, scalable, dan reliable. Setiap layer dapat dioptimasi secara independen namun tetap mempertimbangkan dampaknya terhadap layer lain untuk mencapai performa sistem yang optimal secara keseluruhan.
+
+  '
+langkah_kerja:
+- langkah: 1
+  instruksi: 'Lakukan studi literatur tentang arsitektur IoT dari berbagai sumber. Baca materi dari McEwen & Cassimally (2013) dan sumber online terpercaya tentang arsitektur layer IoT. Buat catatan tentang karakteristik, fungsi, dan teknologi pada setiap layer (perception, network, application). Identifikasi minimal 5 teknologi berbeda untuk setiap layer beserta spesifikasi teknisnya.
+
+    '
+  hasil_diharapkan: Dokumen catatan terstruktur berisi daftar teknologi pada setiap layer dengan deskripsi singkat fungsi dan karakteristiknya, disertai sumber referensi yang valid.
+- langkah: 2
+  instruksi: 'Buat sketsa kasar arsitektur 3-layer IoT di kertas. Gambarkan ketiga layer secara vertikal dengan perception layer di bawah, network layer di tengah, dan application layer di atas. Tambahkan panah untuk menunjukkan aliran data dan kontrol antar layer. Identifikasi komponen utama yang akan dimasukkan dalam setiap layer berdasarkan hasil studi literatur.
+
+    '
+  hasil_diharapkan: Sketsa manual arsitektur IoT yang menunjukkan struktur 3-layer dengan komponen utama dan aliran data yang jelas.
+- langkah: 3
+  instruksi: 'Gunakan software diagram pilihan untuk membuat diagram arsitektur IoT secara digital. Buat tiga kotak besar mewakili setiap layer. Dalam setiap layer, tambahkan sub-komponen spesifik dengan ikon atau simbol yang sesuai. Untuk layer perception, masukkan berbagai jenis sensor (DHT22, PIR, LDR) dan aktuator (relay, servo motor). Untuk layer network, masukkan protokol komunikasi (MQTT, CoAP, HTTP) dan teknologi konektivitas (Wi-Fi, LoRa, 4G). Untuk layer application, masukkan cloud platform, database, analytics engine, dan user interface. Gunakan warna berbeda untuk setiap layer agar mudah dibedakan.
+
+    '
+  hasil_diharapkan: Diagram digital arsitektur IoT yang profesional, terstruktur, dengan komponen lengkap pada setiap layer, menggunakan warna dan simbol yang konsisten.
+- langkah: 4
+  instruksi: 'Tambahkan keterangan detail pada diagram. Untuk setiap komponen teknologi, buat callout atau text box yang menjelaskan fungsi spesifik, spesifikasi teknis (jika relevan), dan alasan pemilihan teknologi tersebut. Tambahkan nomor atau label pada setiap komponen untuk memudahkan referensi. Gambarkan aliran data dengan panah tebal berwarna (misalnya hijau untuk data sensor, biru untuk perintah kontrol) dan beri label pada setiap aliran data menjelaskan jenis data yang ditransmisikan.
+
+    '
+  hasil_diharapkan: Diagram arsitektur IoT yang komprehensif dengan anotasi lengkap, aliran data yang jelas, dan penjelasan fungsi setiap komponen.
+- langkah: 5
+  instruksi: 'Pilih satu studi kasus sistem IoT nyata (contoh: smart home temperature monitoring, smart agriculture irrigation system, atau smart parking system). Analisis sistem tersebut dan petakan komponen-komponennya ke dalam arsitektur 3-layer yang telah dibuat. Identifikasi teknologi spesifik yang digunakan pada setiap layer dalam studi kasus tersebut. Buat diagram arsitektur khusus untuk studi kasus ini dengan menunjukkan komponen konkret yang digunakan.
+
+    '
+  hasil_diharapkan: Diagram arsitektur IoT untuk studi kasus spesifik dengan komponen nyata yang digunakan, disertai penjelasan singkat tentang sistem tersebut.
+- langkah: 6
+  instruksi: 'Buat tabel perbandingan teknologi untuk setiap layer. Tabel harus mencakup kolom: nama teknologi, layer, fungsi utama, kelebihan, kekurangan, dan use case yang sesuai. Isi tabel dengan minimal 3 teknologi alternatif untuk setiap layer. Analisis trade-off antara berbagai pilihan teknologi (misalnya: Wi-Fi vs LoRa untuk layer network, atau AWS IoT vs Google Cloud IoT untuk layer application).
+
+    '
+  hasil_diharapkan: Tabel perbandingan teknologi yang komprehensif dengan analisis kelebihan-kekurangan setiap teknologi pada masing-masing layer.
+- langkah: 7
+  instruksi: 'Siapkan presentasi hasil praktikum. Buat slide presentasi yang mencakup: (1) penjelasan konsep arsitektur 3-layer IoT, (2) diagram arsitektur umum yang telah dibuat, (3) penjelasan fungsi dan teknologi pada setiap layer, (4) studi kasus sistem IoT dengan diagram arsitekturnya, (5) tabel perbandingan teknologi, dan (6) kesimpulan tentang pentingnya pemahaman arsitektur dalam desain sistem IoT. Siapkan penjelasan verbal untuk setiap slide dengan durasi total 10-15 menit.
+
+    '
+  hasil_diharapkan: Slide presentasi yang terstruktur dengan visualisasi yang jelas dan narasi yang siap disampaikan.
+hasil_akhir:
+- Diagram arsitektur sistem IoT 3-layer yang komprehensif dalam format digital (PDF/PNG)
+- Diagram arsitektur untuk studi kasus spesifik dengan komponen nyata
+- Tabel perbandingan teknologi IoT pada setiap layer dalam format spreadsheet atau dokumen
+- Slide presentasi (PowerPoint/PDF) berisi penjelasan lengkap arsitektur dan analisis
+- Dokumen laporan praktikum (2-3 halaman) berisi penjelasan arsitektur, analisis studi kasus, dan refleksi pembelajaran
+pertanyaan_evaluasi:
+- Jelaskan perbedaan fundamental antara layer perception, network, dan application dalam arsitektur IoT. Mengapa pemisahan layer ini penting dalam desain sistem IoT?
+- Sebutkan dan jelaskan minimal 3 teknologi yang dapat digunakan pada layer network. Dalam kondisi apa masing-masing teknologi tersebut paling sesuai digunakan?
+- Mengapa protokol MQTT sering dipilih untuk komunikasi IoT dibandingkan HTTP? Jelaskan karakteristik MQTT yang membuatnya cocok untuk aplikasi IoT.
+- Dalam studi kasus yang Anda analisis, komponen apa saja yang termasuk dalam layer perception? Jelaskan fungsi masing-masing komponen tersebut.
+- Apa peran gateway dalam arsitektur IoT? Pada layer mana gateway berada dan mengapa posisinya penting?
+- Jelaskan aliran data dari sensor di layer perception hingga ditampilkan di dashboard pada layer application. Transformasi apa saja yang terjadi pada data tersebut?
+- Bagaimana layer application mengirimkan perintah kontrol ke aktuator di layer perception? Jelaskan prosesnya melalui layer network.
+- Sebutkan 3 tantangan utama pada setiap layer IoT dan bagaimana cara mengatasinya berdasarkan pemahaman Anda.
+tugas: "**Tugas Individu: Diagram Arsitektur IoT dan Analisis Studi Kasus**\n\nSetelah menyelesaikan praktikum, setiap mahasiswa wajib mengumpulkan:\n\n1. **Diagram Arsitektur IoT Umum** (30%)\n   - Buat diagram arsitektur 3-layer IoT yang komprehensif menggunakan software diagram profesional\n   - Sertakan minimal 5 komponen teknologi pada setiap layer dengan penjelasan fungsinya\n   - Tunjukkan aliran data bidirectional dengan jelas menggunakan panah dan label\n   - Gunakan warna, ikon, dan layout yang konsisten dan profesional\n\n2. **Analisis Studi Kasus** (40%)\n   - Pilih satu sistem IoT nyata yang berbeda dari contoh yang diberikan di kelas\n   - Buat diagram arsitektur spesifik untuk sistem tersebut dengan komponen konkret\n   - Tulis analisis 1-2 halaman yang mencakup:\n     * Deskripsi sistem dan tujuan implementasinya\n     * Identifikasi komponen pada setiap layer dengan justifikasi pemilihan teknologi\n     * Analisis aliran data dan proses kontrol dalam sistem\n     * Evaluasi\
+  \ kelebihan dan potensi improvement dari arsitektur yang digunakan\n\n3. **Tabel Perbandingan Teknologi** (20%)\n   - Buat tabel perbandingan minimal 3 teknologi alternatif untuk setiap layer\n   - Sertakan analisis trade-off dan rekomendasi penggunaan untuk use case berbeda\n\n4. **Presentasi** (10%)\n   - Siapkan slide presentasi 10-15 slide\n   - Presentasikan hasil kerja di kelas pada pertemuan berikutnya (5-7 menit per mahasiswa)\n   - Siap menjawab pertanyaan dari dosen dan mahasiswa lain\n\n**Format Pengumpulan:**\n- File diagram dalam format PDF dan source file (draw.io/vsdx)\n- Dokumen analisis dalam format PDF\n- Tabel perbandingan dalam format Excel/Google Sheets\n- Slide presentasi dalam format PDF/PPTX\n- Kompres semua file dalam satu folder ZIP dengan nama: NIM_Nama_Praktikum2_IoT.zip\n- Upload ke LMS sebelum pertemuan minggu ke-3\n\n**Catatan:**\n- Pastikan semua diagram dapat dibaca dengan jelas dan memiliki resolusi yang baik\n- Cantumkan sumber referensi untuk setiap\
+  \ teknologi yang disebutkan\n- Hindari plagiarisme; gunakan kata-kata sendiri dalam analisis\n- Kreativitas dalam pemilihan studi kasus dan visualisasi akan mendapat nilai tambahan\n"
+rubrik:
+- kriteria: Ketepatan dan Kelengkapan Diagram Arsitektur
+  bobot: 30
+  deskripsi: Diagram menunjukkan 3 layer dengan jelas (10%), komponen teknologi lengkap dan akurat pada setiap layer (10%), aliran data dan kontrol tergambar dengan benar (5%), penggunaan simbol dan notasi yang tepat (5%)
+- kriteria: Kejelasan Penjelasan Fungsi Layer
+  bobot: 25
+  deskripsi: Penjelasan fungsi setiap layer komprehensif dan akurat (10%), deskripsi interaksi antar layer jelas dan logis (8%), penggunaan terminologi teknis yang tepat (7%)
+- kriteria: Kelengkapan Identifikasi Teknologi
+  bobot: 20
+  deskripsi: Identifikasi minimal 5 teknologi per layer dengan spesifikasi yang akurat (10%), tabel perbandingan teknologi lengkap dengan analisis trade-off (10%)
+- kriteria: Kualitas Analisis Studi Kasus
+  bobot: 15
+  deskripsi: Pemilihan studi kasus relevan dan menarik (5%), pemetaan komponen ke arsitektur tepat dan terperinci (5%), analisis kelebihan dan improvement konstruktif (5%)
+- kriteria: Kualitas Presentasi dan Visualisasi
+  bobot: 10
+  deskripsi: Slide presentasi terstruktur dan mudah dipahami (4%), kemampuan menjelaskan konsep dengan jelas (3%), penggunaan warna, layout, dan desain yang profesional (3%)
+referensi:
+- McEwen, A., & Cassimally, H. (2013). Designing the Internet of Things. Wiley.
+- Bahga, A., & Madisetti, V. (2014). Internet of Things - A Hands-On Approach. Chapter 2.
+catatan_verifikasi:
+- Perlu verifikasi ketersediaan akses ke software diagram (draw.io, Lucidchart, atau alternatif gratis) untuk seluruh mahasiswa
+- Perlu konfirmasi ketersediaan template diagram arsitektur IoT yang akan disediakan instruktur
+- Perlu verifikasi jadwal presentasi pada pertemuan minggu ke-3 untuk memastikan alokasi waktu yang cukup
+kode_mk: TI60112
+nama_mk: Internet of Things
+minggu: 2
+status: draf
+sub_cpmk: Mahasiswa mampu mengidentifikasi arsitektur sistem IoT dan layer-layer pada ekosistem IoT
+indikator_rps:
+- Menggambarkan arsitektur layer IoT (perception, network, application)
+- Menjelaskan fungsi setiap layer dalam sistem IoT
+- Mengidentifikasi teknologi pada setiap layer
+metode_rps: Tatap Muka, ceramah, diskusi, praktikum
+materi_rps: Arsitektur sistem IoT dan layer komunikasi

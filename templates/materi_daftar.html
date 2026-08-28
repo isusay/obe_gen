@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Materi {{ kode }} &mdash; Generator RPS{% endblock %}
+{% block content %}
+<style>
+  .jenis { display:inline-block; padding:.15rem .5rem; border-radius:999px; font-size:.72rem; font-weight:700; }
+  .jenis.teori { background:rgba(37,99,235,.12); color:#2563eb; }
+  .jenis.praktikum { background:rgba(180,83,9,.12); color:#b45309; }
+  .jenis.evaluasi { background:rgba(124,58,237,.12); color:#7c3aed; }
+  .materi-meta { color:var(--muted); font-size:.77rem; margin-top:.2rem; }
+  .aksi-materi { display:flex; flex-wrap:wrap; gap:.25rem; min-width:220px; }
+  .buku-panel { display:flex; justify-content:space-between; align-items:center; gap:1rem;
+    margin:0 0 1rem; padding:.9rem 1rem; background:var(--card); border:1px solid var(--border);
+    border-radius:10px; }
+  .buku-panel strong { display:block; margin-bottom:.2rem; }
+  .buku-panel .keterangan { color:var(--muted); font-size:.82rem; }
+  .buku-panel .aksi-buku { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; }
+  .buku-panel .aksi-buku .btn { margin-right:0; }
+  @media (max-width:760px) { .tabel-scroll { overflow-x:auto; } }
+  @media (max-width:640px) { .buku-panel { align-items:flex-start; flex-direction:column; } }
+</style>
+
+<div class="page-head">
+  <h2>Materi Perkuliahan &mdash; {{ rps.get('nama_mk', kode) }}</h2>
+  <p><a class="plain" href="{{ url_for('edit', kode=kode) }}">&larr; Kembali ke RPS {{ kode }}</a></p>
+</div>
+
+<div class="toolbar">
+  <span>Materi dibuat dari Sub-CPMK, indikator, metode, dan pustaka setiap pertemuan.</span>
+  {% if ai_aktif %}
+  <form class="inline" method="post" action="{{ url_for('materi_buat_semua', kode=kode) }}"
+        onsubmit="return confirm('Buat semua materi yang belum tersedia? Proses ini melakukan beberapa panggilan AI dan dapat memerlukan waktu.');">
+    <button class="btn primary" type="submit">Buat Semua yang Belum Ada</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if not ai_aktif %}
+<div class="flash error">AI belum dikonfigurasi. Atur provider AI di berkas .env untuk membuat draf materi.</div>
+{% endif %}
+
+<div class="buku-panel">
+  <div>
+    <strong>Buku Ajar</strong>
+    <div class="keterangan">
+      {{ jumlah_docx }} dari {{ total_pertemuan }} dokumen pertemuan siap.
+      {% if buku_ada %}
+        <span class="badge ok">buku siap</span>
+      {% elif buku_perlu_diperbarui %}
+        <span class="badge gagal">perlu dibuat ulang</span>
+      {% elif semua_docx %}
+        Semua materi lengkap dan siap digabungkan.
+      {% else %}
+        Tombol aktif setelah semua pertemuan berstatus DOCX siap.
+      {% endif %}
+    </div>
+  </div>
+  <div class="aksi-buku">
+    {% if buku_ada %}
+      <a class="btn" target="_blank" href="{{ url_for('materi_pratinjau_buku_ajar', kode=kode) }}">Pratinjau Buku</a>
+      <a class="btn" href="{{ url_for('materi_unduh_buku_ajar', kode=kode) }}">Unduh Buku</a>
+    {% endif %}
+    <form class="inline" method="post" action="{{ url_for('materi_buat_buku_ajar', kode=kode) }}"
+          {% if buku_ada or buku_perlu_diperbarui %}onsubmit="return confirm('Buat ulang buku ajar dari seluruh materi terbaru?');"{% endif %}>
+      <button class="btn primary" type="submit" {% if not semua_docx %}disabled{% endif %}>
+        {{ 'Buat Ulang Buku Ajar' if buku_ada or buku_perlu_diperbarui else 'Gabungkan Buku Ajar' }}
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="tabel-scroll">
+<table>
+  <thead><tr><th>Minggu</th><th>Rencana RPS</th><th>Jenis</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+  {% for item in daftar %}
+    <tr>
+      <td><strong>{{ item.minggu }}</strong></td>
+      <td>
+        <strong>{{ item.judul_rps }}</strong>
+        <div class="materi-meta">{{ item.sub_cpmk }}</div>
+        <div class="materi-meta">{{ item.metode }}</div>
+      </td>
+      <td><span class="jenis {{ item.jenis }}">{{ item.jenis }}</span></td>
+      <td>
+        {% if item.docx %}<span class="badge ok">DOCX siap</span>
+        {% elif item.draf %}<span class="badge gagal">draf belum DOCX</span>
+        {% else %}<span class="badge gagal">belum dibuat</span>{% endif %}
+      </td>
+      <td>
+        <div class="aksi-materi">
+          {% if item.draf %}
+            <a class="btn" href="{{ url_for('materi_edit', kode=kode, nomor=item.minggu) }}">Tinjau / Edit</a>
+            {% if item.docx %}
+              <a class="btn" target="_blank" href="{{ url_for('materi_pratinjau', kode=kode, nomor=item.minggu) }}">Pratinjau</a>
+              <a class="btn" href="{{ url_for('materi_unduh', kode=kode, nomor=item.minggu) }}">Unduh</a>
+            {% endif %}
+          {% endif %}
+          {% if ai_aktif %}
+            <form class="inline" method="post" action="{{ url_for('materi_buat', kode=kode, nomor=item.minggu) }}"
+                  {% if item.draf %}onsubmit="return confirm('Buat ulang draf minggu {{ item.minggu }}? Draf saat ini akan diganti.');"{% endif %}>
+              <button class="btn" type="submit">{{ 'Buat Ulang AI' if item.draf else 'Buat Materi AI' }}</button>
+            </form>
+          {% endif %}
+        </div>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

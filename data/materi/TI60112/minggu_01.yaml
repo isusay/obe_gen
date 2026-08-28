@@ -1,0 +1,166 @@
+jenis: praktikum
+judul: Pengenalan Ekosistem IoT dan Eksplorasi Komponen Dasar
+tujuan:
+- Mahasiswa mampu mengidentifikasi dan menjelaskan komponen utama dalam sistem IoT (sensor, mikrokontroler, konektivitas, cloud)
+- Mahasiswa mampu melakukan instalasi dan konfigurasi dasar Arduino IDE untuk pemrograman mikrokontroler
+- Mahasiswa mampu menjalankan program sederhana untuk menguji konektivitas perangkat IoT
+- Mahasiswa mampu mendokumentasikan arsitektur sistem IoT sederhana
+prasyarat:
+- Pemahaman dasar tentang konsep Internet of Things dari materi kuliah minggu 1
+- Kemampuan dasar penggunaan komputer dan instalasi perangkat lunak
+- Pemahaman konsep dasar pemrograman (variabel, fungsi, loop)
+alat_bahan:
+- Komputer/laptop dengan sistem operasi Windows/Linux/MacOS
+- Arduino IDE (versi 1.8.x atau 2.x)
+- Board mikrokontroler Arduino Uno atau ESP32 (1 unit per kelompok)
+- Kabel USB untuk koneksi board ke komputer
+- LED (2 buah)
+- Resistor 220Ω (2 buah)
+- Breadboard
+- Kabel jumper secukupnya
+- Koneksi internet untuk download library dan dokumentasi
+keselamatan:
+- Pastikan board mikrokontroler tidak terhubung ke sumber daya saat melakukan pemasangan komponen
+- Periksa polaritas LED sebelum memasang ke breadboard
+- Gunakan resistor yang sesuai untuk melindungi LED dari arus berlebih
+- Hindari menyentuh komponen elektronik saat board sedang aktif
+- Pastikan kabel USB dalam kondisi baik tanpa kerusakan isolasi
+dasar_teori: 'Internet of Things (IoT) adalah konsep di mana objek fisik dapat terhubung ke internet dan saling berkomunikasi untuk mengumpulkan, bertukar, dan memproses data. Menurut Bahga & Madisetti (2014), sistem IoT terdiri dari beberapa komponen utama yang membentuk ekosistem terintegrasi.
+
+
+  Komponen Utama Sistem IoT:
+
+
+  1. Sensing Layer (Lapisan Penginderaan)
+
+  Lapisan ini terdiri dari sensor dan aktuator yang berinteraksi dengan lingkungan fisik. Sensor mengumpulkan data dari lingkungan (suhu, kelembaban, cahaya, gerakan, dll), sedangkan aktuator melakukan tindakan fisik berdasarkan perintah (menyalakan lampu, menggerakkan motor, dll). Dalam praktikum ini, LED berfungsi sebagai aktuator sederhana yang dapat dikontrol.
+
+
+  2. Network Layer (Lapisan Jaringan)
+
+  Lapisan ini menangani komunikasi dan transfer data antara perangkat IoT dengan sistem lain. Protokol komunikasi seperti WiFi, Bluetooth, Zigbee, atau LoRa digunakan untuk menghubungkan perangkat ke gateway atau langsung ke internet. Pada praktikum ini, koneksi USB mewakili jalur komunikasi dasar antara mikrokontroler dan komputer.
+
+
+  3. Processing Layer (Lapisan Pemrosesan)
+
+  Mikrokontroler seperti Arduino atau ESP32 berfungsi sebagai otak sistem IoT yang memproses data dari sensor dan mengambil keputusan untuk mengontrol aktuator. Mikrokontroler ini dapat diprogram menggunakan bahasa pemrograman berbasis C/C++ melalui Arduino IDE.
+
+
+  4. Application Layer (Lapisan Aplikasi)
+
+  Lapisan ini mencakup antarmuka pengguna, dashboard monitoring, dan logika bisnis yang memungkinkan pengguna berinteraksi dengan sistem IoT. Pada tahap lanjut, lapisan ini terintegrasi dengan platform cloud untuk penyimpanan dan analisis data.
+
+
+  Arsitektur Dasar IoT:
+
+  Bahga & Madisetti (2014) menjelaskan bahwa arsitektur IoT umumnya mengikuti model berlapis yang memungkinkan modularitas dan skalabilitas. Setiap lapisan memiliki fungsi spesifik dan berkomunikasi dengan lapisan di atas dan di bawahnya melalui interface yang terdefinisi.
+
+
+  Arduino sebagai Platform IoT:
+
+  Arduino adalah platform open-source yang populer untuk prototyping sistem IoT karena kemudahan penggunaan, komunitas yang besar, dan ketersediaan library yang melimpah. Arduino IDE menyediakan lingkungan pengembangan terintegrasi untuk menulis, mengompilasi, dan mengunggah program ke board mikrokontroler.
+
+
+  Program Arduino terdiri dari dua fungsi utama:
+
+  - setup(): dijalankan sekali saat board dinyalakan, digunakan untuk inisialisasi
+
+  - loop(): dijalankan berulang-ulang, berisi logika utama program
+
+
+  Dalam praktikum ini, mahasiswa akan membangun pemahaman hands-on tentang komponen-komponen dasar ini dengan mengimplementasikan sistem IoT sederhana yang dapat dikembangkan lebih lanjut pada pertemuan berikutnya.
+
+  '
+langkah_kerja:
+- langkah: 1
+  instruksi: 'Instalasi Arduino IDE:
+
+    - Download Arduino IDE dari situs resmi arduino.cc sesuai sistem operasi
+
+    - Jalankan installer dan ikuti wizard instalasi dengan pengaturan default
+
+    - Buka Arduino IDE setelah instalasi selesai
+
+    - Verifikasi instalasi dengan memeriksa menu Tools > Board untuk memastikan daftar board tersedia
+
+    '
+  hasil_diharapkan: Arduino IDE terbuka dengan sukses dan menampilkan editor kode dengan template program default (setup dan loop function)
+- langkah: 2
+  instruksi: 'Konfigurasi Board dan Port:
+
+    - Hubungkan board Arduino/ESP32 ke komputer menggunakan kabel USB
+
+    - Pada Arduino IDE, pilih menu Tools > Board dan pilih jenis board yang digunakan (Arduino Uno atau ESP32 Dev Module)
+
+    - Pilih menu Tools > Port dan pilih port COM yang sesuai (Windows) atau /dev/ttyUSB (Linux) atau /dev/cu.usbserial (Mac)
+
+    - Jika ESP32 tidak muncul di daftar board, install ESP32 board support melalui File > Preferences > Additional Board Manager URLs, tambahkan: https://dl.espressif.com/dl/package_esp32_index.json, lalu install melalui Tools > Board > Boards Manager
+
+    '
+  hasil_diharapkan: Board dan port terkonfigurasi dengan benar, ditandai dengan checkmark pada menu yang dipilih dan tidak ada error message
+- langkah: 3
+  instruksi: 'Identifikasi Komponen Sistem IoT:
+
+    - Amati board mikrokontroler yang digunakan dan identifikasi komponen utamanya (chip mikrokontroler, pin digital, pin analog, pin power, LED onboard)
+
+    - Catat spesifikasi board (jumlah pin I/O, tegangan operasi, memori)
+
+    - Identifikasi pin yang akan digunakan untuk LED eksternal (gunakan pin digital 8 dan 9 untuk Arduino Uno, atau GPIO 2 dan 4 untuk ESP32)
+
+    - Dokumentasikan dengan foto atau sketsa diagram komponen board
+
+    '
+  hasil_diharapkan: Mahasiswa dapat mengidentifikasi minimal 5 komponen utama board dan memahami fungsi masing-masing pin yang akan digunakan
+- langkah: 4
+  instruksi: 'Upload Program Test Konektivitas (Blink):
+
+    - Buka contoh program Blink melalui File > Examples > 01.Basics > Blink
+
+    - Pahami struktur program: fungsi setup() untuk inisialisasi dan loop() untuk eksekusi berulang
+
+    - Klik tombol Upload (ikon panah ke kanan) untuk mengompilasi dan mengunggah program ke board
+
+    - Amati LED onboard pada board yang seharusnya berkedip dengan interval 1 detik
+
+    - Modifikasi nilai delay dari 1000 menjadi 500 untuk mempercepat kedipan, kemudian upload ulang
+
+    '
+  hasil_diharapkan: LED onboard berkedip sesuai program yang diunggah, menunjukkan konektivitas dan komunikasi antara komputer dan board berfungsi dengan baik
+- langkah: 5
+  instruksi: 'Rangkai Sirkuit LED Eksternal:
+
+    - Matikan board dengan mencabut kabel USB
+
+    - Pada breadboard, pasang LED pertama dengan kaki positif (lebih panjang) terhubung ke baris tertentu
+
+    - Pasang resistor 220Ω dari kaki positif LED ke baris lain di breadboard
+
+    - Hubungkan ujung resistor ke pin digital 8 (Arduino) atau GPIO 2 (ESP32) menggunakan kabel jumper
+
+    - Hubungkan kaki negatif LED (lebih pendek) ke pin GND pada board
+
+    - Ulangi langkah yang sama untuk LED kedua, hubungkan ke pin digital 9 (Arduino) atau GPIO 4 (ESP32)
+
+    - Periksa kembali semua koneksi sebelum menghubungkan board ke komputer
+
+    '
+  hasil_diharapkan: Sirkuit LED terpasang dengan benar sesuai diagram, semua koneksi kuat dan tidak ada short circuit
+- langkah: 6
+  instruksi: 'Buat Program Kontrol LED Bergantian:
+
+    - Buat sketch baru di Arduino IDE
+
+    - Tulis program berikut (sesuaikan nomor pin dengan board yang digunakan):
+
+    '
+kode_mk: TI60112
+nama_mk: Internet of Things
+minggu: 1
+status: draf
+sub_cpmk: Mahasiswa mampu menjelaskan konsep dasar Internet of Things, komponen sistem IoT, dan perkembangan teknologi IoT
+indikator_rps:
+- Menjelaskan definisi dan karakteristik IoT
+- Mengidentifikasi komponen utama sistem IoT
+- Menjelaskan aplikasi IoT dalam berbagai domain
+metode_rps: Tatap Muka, ceramah, diskusi, praktikum
+materi_rps: Pengenalan Internet of Things dan ekosistem IoT

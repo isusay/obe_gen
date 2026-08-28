@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Kelola Prodi — RPS Generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Kelola Prodi</h2>
+  <p>Data dasar tiap program studi: CPL, bahan kajian, dan daftar pengesah — dibutuhkan sebelum membuat RPS untuk prodi tersebut.</p>
+</div>
+
+<div class="toolbar">
+  <span>{{ daftar|length }} prodi terdaftar</span>
+  {% if user_login.role == 'admin' %}
+  <a class="btn primary" href="{{ url_for('prodi_baru_form') }}">+ Prodi Baru</a>
+  {% endif %}
+</div>
+
+{% if not daftar %}
+<div class="kosong">
+  Belum ada prodi.
+  {% if user_login.role == 'admin' %}<a class="plain" href="{{ url_for('prodi_baru_form') }}">Tambah prodi</a> untuk memulai.{% endif %}
+</div>
+{% else %}
+<div class="grid-kartu">
+{% for p in daftar %}
+  <div class="kartu">
+    <h3>{{ p.nama }}</h3>
+    <div class="baris">
+      <span class="item"><span class="icon-kode">&#9632;</span> {{ p.kode }}</span>
+      <span class="item">&#128203; {{ p.jumlah_cpl }} CPL</span>
+      <span class="item">&#128218; {{ p.jumlah_bk }} BK</span>
+      <span class="item">&#128221; {{ p.jumlah_mk }} MK</span>
+    </div>
+    <div class="aksi">
+      <a class="btn" href="{{ url_for('prodi_detail', kode=p.kode) }}">{{ 'Kelola' if user_login.role == 'admin' else 'Lihat' }}</a>
+      {% if user_login.role == 'admin' %}
+      <form class="inline" method="post" action="{{ url_for('prodi_hapus', kode=p.kode) }}"
+            onsubmit="return confirm('Hapus prodi {{ p.nama }} beserta seluruh data CPL/BK-nya?');" style="margin-left:auto;">
+        <button class="btn danger" type="submit">Hapus</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

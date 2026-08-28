@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Masuk — RPS Generator{% endblock %}
+{% block content %}
+<div class="kartu kartu-sempit">
+  <h2 style="margin:0 0 .3rem;">Masuk</h2>
+  <p style="margin:0 0 1rem; color:var(--muted); font-size:.88rem;">Masuk untuk mengelola RPS.</p>
+  <form method="post" action="{{ url_for('login_kirim') }}{% if request.args.get('next') %}?next={{ request.args.get('next') }}{% endif %}">
+    <div class="field" style="margin-bottom:.8rem;">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required autofocus>
+    </div>
+    <div class="field" style="margin-bottom:1rem;">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+    </div>
+    <button class="btn primary" type="submit" style="width:100%;">Masuk</button>
+  </form>
+</div>
+{% endblock %}

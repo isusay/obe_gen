@@ -1,0 +1,329 @@
+kode_mk: TI60102
+nama_mk: Pengenalan Pemrograman
+semester: 1
+sks_teori: 1
+sks_praktikum: 2
+program_studi: Teknik Informatika
+dosen_pengampu: Tim Dosen Pemrograman
+bentuk_pembelajaran: Kuliah, Praktikum
+periode: Ganjil 2025/2026
+pengesahan:
+  - Taufik Nurhidayat, S.Kom., M.Kom
+  - Topan Setiawan, S.Sos., M.I.Kom
+  - Yusuf Eko Rohmadi, S.Kom., M.Eng
+
+cpl: [CPL03, CPL07]
+
+bahan_kajian: [BK14, BK22]
+
+cpmk:
+  - id: CPMK1
+    cpl: [CPL03]
+    bloom: [C3]
+    deskripsi: Mampu menerapkan konsep dasar pemrograman meliputi algoritma, tipe data, operator, struktur kontrol, fungsi, dan array dalam menyelesaikan permasalahan komputasi sederhana
+  - id: CPMK2
+    cpl: [CPL07]
+    bloom: [C3]
+    deskripsi: Mampu mengimplementasikan solusi pemrograman dengan bahasa pemrograman tertentu untuk memecahkan persoalan computing tingkat dasar
+
+sub_cpmk:
+  - id: Sub-CPMK1
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu menjelaskan konsep dasar pemrograman, algoritma, dan flowchart serta menerapkannya dalam penyelesaian masalah sederhana
+  - id: Sub-CPMK2
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mengidentifikasi dan menggunakan tipe data primitif, variabel, dan konstanta dalam program
+  - id: Sub-CPMK3
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu menerapkan operator aritmatika, relasional, dan logika dalam ekspresi pemrograman
+  - id: Sub-CPMK4
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mengimplementasikan struktur kontrol percabangan (if, if-else, switch-case) untuk menyelesaikan permasalahan dengan kondisi tertentu
+  - id: Sub-CPMK5
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mengimplementasikan struktur kontrol perulangan (for, while, do-while) untuk menyelesaikan permasalahan berulang
+  - id: Sub-CPMK6
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu menggunakan nested loop dan kombinasi struktur kontrol untuk menyelesaikan permasalahan kompleks
+  - id: Sub-CPMK7
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu merancang dan mengimplementasikan fungsi dengan parameter dan return value untuk modularisasi program
+  - id: Sub-CPMK8
+    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
+  - id: Sub-CPMK9
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu menggunakan fungsi rekursif untuk menyelesaikan permasalahan yang bersifat rekursif
+  - id: Sub-CPMK10
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mendeklarasikan dan memanipulasi array satu dimensi untuk menyimpan dan mengolah data koleksi
+  - id: Sub-CPMK11
+    cpmk: [1]
+    deskripsi: Mahasiswa mampu mengimplementasikan array multidimensi untuk representasi data matriks
+  - id: Sub-CPMK12
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu menerapkan operasi string dan manipulasi karakter dalam pemrograman
+  - id: Sub-CPMK13
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengimplementasikan algoritma pencarian (searching) pada array
+  - id: Sub-CPMK14
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengimplementasikan algoritma pengurutan (sorting) pada array
+  - id: Sub-CPMK15
+    cpmk: [2]
+    deskripsi: Mahasiswa mampu mengintegrasikan seluruh konsep pemrograman dalam menyelesaikan studi kasus aplikatif
+  - id: Sub-CPMK16
+    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+
+materi_kajian:
+  - Konsep dasar pemrograman, algoritma, dan flowchart
+  - Tipe data, variabel, konstanta, dan input/output
+  - Operator aritmatika, relasional, dan logika
+  - Struktur kontrol percabangan (if, if-else, switch-case)
+  - Struktur kontrol perulangan (for, while, do-while)
+  - Nested loop dan kombinasi struktur kontrol
+  - Fungsi, parameter, dan return value
+  - Rekursi dan aplikasinya
+  - Array satu dimensi
+  - Array multidimensi
+  - String dan manipulasi karakter
+  - Algoritma pencarian (searching)
+
+deskripsi_singkat: >-
+  Mata kuliah ini memperkenalkan konsep fundamental pemrograman komputer yang mencakup algoritma, tipe data, operator, struktur kontrol (percabangan dan perulangan), fungsi, array, dan string. Mahasiswa akan mempelajari cara berpikir komputasional dan menerjemahkan solusi permasalahan ke dalam bentuk program menggunakan bahasa pemrograman tertentu. Mata kuliah ini menekankan pada praktik pemrograman melalui latihan dan tugas untuk membangun kemampuan problem solving dan coding.
+
+pustaka:
+  - Deitel, P., & Deitel, H. (2017). C How to Program (8th ed.). Pearson.
+  - Kadir, A. (2015). Pemrograman C++. Yogyakarta: Andi Offset.
+  - Munir, R. (2016). Algoritma dan Pemrograman dalam Bahasa Pascal, C, dan C++ (Edisi Revisi). Bandung: Informatika.
+
+mingguan:
+  - minggu: 1
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menjelaskan konsep dasar pemrograman, algoritma, dan flowchart serta menerapkannya dalam penyelesaian masalah sederhana
+    indikator:
+      - Menjelaskan pengertian dan ruang lingkup pemrograman
+      - Membedakan algoritma, pseudocode, dan flowchart
+      - Membuat flowchart untuk permasalahan sederhana
+      - Menuliskan pseudocode dari flowchart yang dibuat
+    kriteria: Ketepatan konsep, kelengkapan flowchart, logika algoritma
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Konsep dasar pemrograman, algoritma, dan flowchart
+    pustaka: Munir (2016) Bab 1-2
+  - minggu: 2
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengidentifikasi dan menggunakan tipe data primitif, variabel, dan konstanta dalam program
+    indikator:
+      - Mengidentifikasi berbagai tipe data primitif (integer, float, char, boolean)
+      - Mendeklarasikan variabel dengan tipe data yang sesuai
+      - Menggunakan konstanta dalam program
+      - Melakukan operasi input dan output data
+    kriteria: Ketepatan pemilihan tipe data, sintaks deklarasi, penggunaan input/output
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Tipe data, variabel, konstanta, dan input/output
+    pustaka: Deitel & Deitel (2017) Bab 2
+  - minggu: 3
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menerapkan operator aritmatika, relasional, dan logika dalam ekspresi pemrograman
+    indikator:
+      - Menggunakan operator aritmatika dalam perhitungan
+      - Menerapkan operator relasional untuk perbandingan
+      - Menggunakan operator logika untuk ekspresi boolean
+      - Memahami prioritas operator dalam ekspresi kompleks
+    kriteria: Ketepatan penggunaan operator, logika ekspresi, hasil perhitungan
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Operator aritmatika, relasional, dan logika
+    pustaka: Deitel & Deitel (2017) Bab 2-3
+  - minggu: 4
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan struktur kontrol percabangan (if, if-else, switch-case) untuk menyelesaikan permasalahan dengan kondisi tertentu
+    indikator:
+      - Mengimplementasikan percabangan if dan if-else
+      - Menggunakan nested if untuk kondisi bertingkat
+      - Menerapkan switch-case untuk multiple selection
+      - Menyelesaikan studi kasus dengan percabangan
+    kriteria: Ketepatan logika percabangan, sintaks, penyelesaian masalah
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Struktur kontrol percabangan (if, if-else, switch-case)
+    pustaka: Kadir (2015) Bab 4
+  - minggu: 5
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan struktur kontrol perulangan (for, while, do-while) untuk menyelesaikan permasalahan berulang
+    indikator:
+      - Mengimplementasikan perulangan for dengan counter
+      - Menggunakan while loop untuk kondisi tertentu
+      - Menerapkan do-while loop
+      - Membandingkan penggunaan ketiga jenis loop
+    kriteria: Ketepatan pemilihan jenis loop, logika perulangan, efisiensi
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Struktur kontrol perulangan (for, while, do-while)
+    pustaka: Kadir (2015) Bab 5
+  - minggu: 6
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menggunakan nested loop dan kombinasi struktur kontrol untuk menyelesaikan permasalahan kompleks
+    indikator:
+      - Mengimplementasikan nested loop untuk pola output
+      - Mengkombinasikan percabangan dan perulangan
+      - Menggunakan break dan continue dalam loop
+      - Menyelesaikan permasalahan dengan nested loop
+    kriteria: Ketepatan logika nested loop, kompleksitas penyelesaian, output program
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Nested loop dan kombinasi struktur kontrol
+    pustaka: Munir (2016) Bab 5-6
+  - minggu: 7
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu merancang dan mengimplementasikan fungsi dengan parameter dan return value untuk modularisasi program
+    indikator:
+      - Mendeklarasikan dan mendefinisikan fungsi
+      - Menggunakan parameter dalam fungsi
+      - Mengembalikan nilai dengan return value
+      - Menerapkan konsep modularisasi program dengan fungsi
+    kriteria: Ketepatan deklarasi fungsi, penggunaan parameter, modularitas kode
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Fungsi, parameter, dan return value
+    pustaka: Deitel & Deitel (2017) Bab 5
+  - minggu: 8
+    ujian: true
+    judul: Ujian Tengah Semester
+    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+    cpl: [CPL03]
+    bobot: 20
+    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+    metode: uji tulis, praktikum
+    tugas: UTS
+  - minggu: 9
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menggunakan fungsi rekursif untuk menyelesaikan permasalahan yang bersifat rekursif
+    indikator:
+      - Menjelaskan konsep rekursi
+      - Mengimplementasikan fungsi rekursif sederhana
+      - Membandingkan solusi iteratif dan rekursif
+      - Menyelesaikan permasalahan dengan rekursi (faktorial, fibonacci)
+    kriteria: Ketepatan implementasi rekursi, base case, logika rekursif
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Rekursi dan aplikasinya
+    pustaka: Deitel & Deitel (2017) Bab 5
+  - minggu: 10
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mendeklarasikan dan memanipulasi array satu dimensi untuk menyimpan dan mengolah data koleksi
+    indikator:
+      - Mendeklarasikan array satu dimensi
+      - Mengakses elemen array dengan indeks
+      - Melakukan input dan output array
+      - Memanipulasi data dalam array (insert, update, delete)
+    kriteria: Ketepatan deklarasi array, penggunaan indeks, manipulasi data
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Array satu dimensi
+    pustaka: Kadir (2015) Bab 7
+  - minggu: 11
+    cpmk: [1]
+    cpl: [CPL03]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan array multidimensi untuk representasi data matriks
+    indikator:
+      - Mendeklarasikan array dua dimensi
+      - Mengakses elemen array multidimensi
+      - Melakukan operasi matriks sederhana (penjumlahan, perkalian)
+      - Menampilkan array multidimensi dalam format matriks
+    kriteria: Ketepatan deklarasi array 2D, akses elemen, operasi matriks
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Array multidimensi
+    pustaka: Kadir (2015) Bab 7
+  - minggu: 12
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu menerapkan operasi string dan manipulasi karakter dalam pemrograman
+    indikator:
+      - Mendeklarasikan dan menginisialisasi string
+      - Menggunakan fungsi-fungsi string (strlen, strcpy, strcat, strcmp)
+      - Melakukan manipulasi karakter dalam string
+      - Menyelesaikan permasalahan pengolahan teks
+    kriteria: Ketepatan penggunaan fungsi string, manipulasi karakter, penyelesaian masalah
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: String dan manipulasi karakter
+    pustaka: Deitel & Deitel (2017) Bab 8
+  - minggu: 13
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan algoritma pencarian (searching) pada array
+    indikator:
+      - Mengimplementasikan linear search
+      - Mengimplementasikan binary search
+      - Membandingkan efisiensi kedua algoritma
+      - Menerapkan searching pada studi kasus
+    kriteria: Ketepatan implementasi algoritma, efisiensi, penyelesaian masalah
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Algoritma pencarian (searching)
+    pustaka: Munir (2016) Bab 9
+  - minggu: 14
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 3.9
+    sub_cpmk: Mahasiswa mampu mengimplementasikan algoritma pengurutan (sorting) pada array
+    indikator:
+      - Mengimplementasikan bubble sort
+      - Mengimplementasikan selection sort
+      - Mengimplementasikan insertion sort
+      - Membandingkan efisiensi algoritma sorting
+    kriteria: Ketepatan implementasi algoritma, efisiensi, hasil pengurutan
+    bentuk_penilaian: Praktik laboratorium, tugas
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Algoritma pengurutan (sorting)
+    pustaka: Munir (2016) Bab 10
+  - minggu: 15
+    cpmk: [2]
+    cpl: [CPL07]
+    bobot: 4.3
+    sub_cpmk: Mahasiswa mampu mengintegrasikan seluruh konsep pemrograman dalam menyelesaikan studi kasus aplikatif
+    indikator:
+      - Menganalisis permasalahan studi kasus
+      - Merancang solusi dengan flowchart dan pseudocode
+      - Mengimplementasikan program lengkap dengan fungsi, array, dan struktur kontrol
+      - Melakukan testing dan debugging program
+    kriteria: Analisis masalah, desain solusi, implementasi lengkap, kualitas kode
+    bentuk_penilaian: Proyek akhir, laporan praktikum
+    metode: Tatap Muka, ceramah, diskusi, praktikum
+    materi: Studi kasus integratif pemrograman
+    pustaka: Deitel & Deitel (2017), Kadir (2015), Munir (2016)
+  - minggu: 16
+    ujian: true
+    judul: Ujian Akhir Semester
+    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+    cpl: [CPL03, CPL07]
+    bobot: 25
+    kriteria: Penguasaan seluruh CPMK mata kuliah
+    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+    metode: uji tulis, praktikum
+    tugas: UAS

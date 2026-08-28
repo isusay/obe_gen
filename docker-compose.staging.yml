@@ -1,0 +1,23 @@
+# Docker Compose override untuk STAGING
+# Digunakan bersama docker-compose.yml:
+# docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+
+name: rps-generator-staging
+
+services:
+  app:
+    container_name: rps-generator-staging
+    image: rps-generator:staging
+    build:
+      args:
+        APP_ENV: staging
+    ports:
+      - "5001:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_PORT=5000
+      - APP_ENV=staging
+    # Staging menggunakan data terpisah di subdirektori tersendiri
+    volumes:
+      - ./data-staging:/app/data
+      - ./out-staging:/app/out

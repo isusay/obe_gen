@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Kelola Pengguna — RPS Generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Kelola Pengguna</h2>
+  <p>Akun admin &amp; dosen yang bisa masuk ke aplikasi ini.</p>
+</div>
+
+{% if daftar %}
+<table style="margin-bottom:1.5rem;">
+  <thead><tr><th>Username</th><th>Nama</th><th style="width:6rem;">Peran</th><th style="width:12rem;"></th></tr></thead>
+  <tbody>
+  {% for u in daftar %}
+    <tr>
+      <td class="kode">{{ u.username }}</td>
+      <td>{{ u.nama }}</td>
+      <td>{{ u.role }}</td>
+      <td>
+        <form class="inline" method="post" action="{{ url_for('pengguna_reset', username=u.username) }}"
+              onsubmit="return confirm('Reset password {{ u.username }}? Password baru akan ditampilkan sekali.');">
+          <button class="btn" type="submit">Reset Password</button>
+        </form>
+        {% if u.username != user_login.username %}
+        <form class="inline" method="post" action="{{ url_for('pengguna_hapus', username=u.username) }}"
+              onsubmit="return confirm('Hapus akun {{ u.username }}?');">
+          <button class="btn danger" type="submit">Hapus</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<fieldset style="max-width:420px;">
+  <legend>Tambah pengguna</legend>
+  <form method="post" action="{{ url_for('pengguna_tambah') }}">
+    <div class="field" style="margin-bottom:.7rem;">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+    </div>
+    <div class="field" style="margin-bottom:.7rem;">
+      <label for="nama">Nama lengkap</label>
+      <input type="text" id="nama" name="nama" required>
+    </div>
+    <div class="field" style="margin-bottom:.9rem;">
+      <label for="role">Peran</label>
+      <select id="role" name="role">
+        <option value="dosen">Dosen</option>
+        <option value="admin">Admin</option>
+      </select>
+    </div>
+    <button class="btn primary" type="submit">Tambah Pengguna</button>
+    <span style="font-size:.8rem; color:var(--muted);">Password sementara dibuat otomatis dan ditampilkan sekali setelah dibuat.</span>
+  </form>
+</fieldset>
+{% endblock %}

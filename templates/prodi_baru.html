@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Prodi Baru — RPS Generator{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Prodi Baru</h2>
+  <p><a class="plain" href="{{ url_for('prodi_daftar') }}">&larr; Kelola Prodi</a></p>
+</div>
+
+<form method="post" action="{{ url_for('prodi_baru_buat') }}">
+  <div class="form-grid">
+    <div class="field">
+      <label for="kode">Kode prodi</label>
+      <input type="text" id="kode" name="kode" value="{{ f.get('kode','') }}" placeholder="mis. si, ti, mi" required>
+    </div>
+    <div class="field">
+      <label for="nama">Nama prodi</label>
+      <input type="text" id="nama" name="nama" value="{{ f.get('nama','') }}" placeholder="mis. Sistem Informasi" required>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>Daftar pengesah (dosen penyusun / ketua prodi / dekan)</legend>
+    <div class="form-grid">
+      <div class="field">
+        <label for="pengesahan1">Pengesah 1</label>
+        <input type="text" id="pengesahan1" name="pengesahan" value="{{ f.getlist('pengesahan')[0] if f.getlist('pengesahan')|length > 0 else '' }}">
+      </div>
+      <div class="field">
+        <label for="pengesahan2">Pengesah 2</label>
+        <input type="text" id="pengesahan2" name="pengesahan" value="{{ f.getlist('pengesahan')[1] if f.getlist('pengesahan')|length > 1 else '' }}">
+      </div>
+      <div class="field">
+        <label for="pengesahan3">Pengesah 3</label>
+        <input type="text" id="pengesahan3" name="pengesahan" value="{{ f.getlist('pengesahan')[2] if f.getlist('pengesahan')|length > 2 else '' }}">
+      </div>
+    </div>
+  </fieldset>
+
+  <div style="margin-top:1.2rem;">
+    <button class="btn primary" type="submit">Buat prodi</button>
+    <span style="font-size:.8rem; color:var(--muted);">Setelah dibuat, Anda akan diarahkan untuk mengisi daftar CPL dan bahan kajian.</span>
+  </div>
+</form>
+{% endblock %}

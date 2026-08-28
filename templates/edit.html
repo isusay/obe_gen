@@ -1,0 +1,503 @@
+{% extends "base.html" %}
+{% block title %}{{ kode }} &mdash; Generator RPS{% endblock %}
+{% block content %}
+<style>
+  .editor-tabs { display:flex; gap:.35rem; margin-bottom:1rem; border-bottom:1px solid var(--border); }
+  .editor-tab { border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted);
+    padding:.65rem .9rem; cursor:pointer; font-weight:600; }
+  .editor-tab.aktif { color:var(--accent); border-bottom-color:var(--accent); }
+  .editor-panel[hidden] { display:none; }
+  .edit-section { background:var(--card); margin:0 0 1rem; }
+  .edit-section legend { color:var(--fg); font-weight:700; }
+  .section-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.7rem; }
+  .section-head p, .helper { margin:0; color:var(--muted); font-size:.78rem; }
+  .rps-form textarea { min-height:78px; font-family:inherit; resize:vertical; }
+  .rps-form .field textarea, .rps-form .field input, .rps-form .field select {
+    width:100%; padding:.5rem .6rem; border-radius:6px; border:1px solid var(--border);
+    background:var(--card); color:var(--fg); font-size:.88rem;
+  }
+  .rps-form input[readonly] { color:var(--muted); background:var(--bg); }
+  .item-card { border:1px solid var(--border); border-radius:8px; padding:.8rem; margin-bottom:.65rem; background:var(--bg); }
+  .item-card-head { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.65rem; }
+  .item-card-head strong { font-size:.88rem; }
+  .check-inline { display:flex; flex-wrap:wrap; gap:.35rem .8rem; }
+  .check-inline label { display:inline-flex; align-items:center; gap:.3rem; font-size:.8rem; cursor:pointer; }
+  .two-col { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.75rem; }
+  .three-col { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.75rem; }
+  .minggu-card { border:1px solid var(--border); border-radius:8px; margin-bottom:.55rem; background:var(--card); }
+  .minggu-card summary { cursor:pointer; padding:.75rem .85rem; font-size:.86rem; font-weight:650; display:flex;
+    align-items:center; justify-content:space-between; gap:.8rem; }
+  .minggu-card summary::marker { color:var(--accent); }
+  .minggu-isi { padding:0 .85rem .85rem; }
+  .bobot-ringkas { color:var(--muted); font-size:.78rem; font-weight:500; }
+  .total-bobot { padding:.3rem .6rem; border-radius:999px; font-size:.78rem; font-weight:700;
+    background:rgba(198,40,40,.1); color:var(--err); }
+  .total-bobot.ok { background:rgba(26,127,55,.1); color:var(--ok); }
+  .aksi-editor { position:sticky; bottom:0; z-index:5; display:flex; justify-content:space-between; align-items:center;
+    gap:.7rem; flex-wrap:wrap; margin-top:1rem; padding:.8rem; border:1px solid var(--border); border-radius:9px;
+    background:color-mix(in srgb, var(--card) 94%, transparent); box-shadow:0 -4px 18px rgba(0,0,0,.06); }
+  .aksi-editor .kanan { display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; }
+  #yaml-panel textarea { min-height:68vh; }
+  .yaml-note { color:var(--muted); font-size:.78rem; margin:.5rem 0; }
+  @media (max-width:720px) {
+    .two-col, .three-col { grid-template-columns:1fr; }
+    .toolbar { align-items:flex-start; gap:.7rem; }
+  }
+</style>
+
+<div class="toolbar">
+  <span><a class="plain" href="{{ url_for('index') }}">&larr; Daftar MK</a> / <span class="kode">{{ kode }}</span></span>
+  <div>
+    <a class="btn" href="{{ url_for('materi_daftar', kode=kode) }}">Materi Kuliah</a>
+    <button class="btn" type="submit" form="form-simpan" formaction="{{ url_for('periksa_satu', kode=kode) }}">Periksa Draf</button>
+    <button class="btn" type="submit" form="form-simpan" formaction="{{ url_for('hasilkan_satu', kode=kode) }}">Simpan &amp; Hasilkan</button>
+  </div>
+</div>
+
+<form method="post" action="{{ url_for('simpan', kode=kode) }}" id="form-simpan" class="rps-form">
+  <input type="hidden" name="mode" id="editor-mode" value="form">
+  <input type="hidden" name="data_json" id="data-json">
+  <input type="hidden" name="normalize_yaml" id="normalize-yaml" value="0">
+
+  <div class="editor-tabs" role="tablist" aria-label="Mode editor">
+    <button type="button" class="editor-tab aktif" id="tab-form" role="tab" aria-selected="true">Form RPS</button>
+    <button type="button" class="editor-tab" id="tab-yaml" role="tab" aria-selected="false">YAML Lanjutan</button>
+    <button type="button" class="editor-tab" id="tab-ai" role="tab" aria-selected="false">Asisten Mutu AI</button>
+  </div>
+
+  {% if galat_yaml %}
+    <div class="flash error">Form tidak dapat dimuat karena YAML bermasalah: {{ galat_yaml }}. Perbaiki melalui tab YAML Lanjutan.</div>
+  {% endif %}
+
+  <section id="form-panel" class="editor-panel" role="tabpanel" {% if galat_yaml %}hidden{% endif %}>
+    <fieldset class="edit-section">
+      <legend>Informasi Mata Kuliah</legend>
+      <div class="form-grid">
+        <div class="field"><label for="kode_mk">Kode MK</label><input id="kode_mk" value="{{ kode }}" readonly></div>
+        <div class="field"><label for="nama_mk">Nama mata kuliah</label><input id="nama_mk" value="{{ rps.get('nama_mk','') }}" required></div>
+        <div class="field"><label for="semester">Semester</label><input type="number" id="semester" min="1" max="8" value="{{ rps.get('semester','') }}" required></div>
+        <div class="field"><label for="sks_teori">SKS teori</label><input type="number" id="sks_teori" min="0" value="{{ rps.get('sks_teori',0) }}"></div>
+        <div class="field"><label for="sks_praktikum">SKS praktikum</label><input type="number" id="sks_praktikum" min="0" value="{{ rps.get('sks_praktikum',0) }}"></div>
+        <div class="field"><label for="dosen_pengampu">Dosen pengampu</label><input id="dosen_pengampu" value="{{ rps.get('dosen_pengampu','') }}"></div>
+        <div class="field"><label>Program studi</label><input value="{{ rps.get('program_studi', prodi.nama if prodi else '') }}" readonly></div>
+        <div class="field"><label for="bentuk_pembelajaran">Bentuk pembelajaran</label><input id="bentuk_pembelajaran" value="{{ rps.get('bentuk_pembelajaran','') }}"></div>
+        <div class="field"><label for="periode">Periode</label><input id="periode" value="{{ rps.get('periode','') }}"></div>
+      </div>
+      {% set daftar_pengesahan = rps.get('pengesahan', []) %}
+      <div class="field" style="margin-top:.9rem;">
+        <label>Pengesahan &mdash; dosen penyusun, ketua program studi, dan dekan</label>
+        <div class="three-col">
+          {% for label in ['Pengesah 1', 'Pengesah 2', 'Pengesah 3'] %}
+            {% set item = daftar_pengesahan[loop.index0] if daftar_pengesahan|length > loop.index0 else '' %}
+            <input class="pengesah-input" aria-label="{{ label }}" placeholder="{{ label }}"
+                   value="{{ item.get('nama','') if item is mapping else item }}">
+          {% endfor %}
+        </div>
+        <p class="helper" style="margin-top:.35rem;">Urutan nama menentukan posisi tanda tangan pada dokumen.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>CPL yang Dibebankan{% if prodi %} &mdash; {{ prodi.nama }}{% endif %}</legend>
+      <div class="pilihan-grid" id="cpl-utama">
+        {% for k, teks in cpl_ref.items() %}
+          <label><input type="checkbox" value="{{ k }}" {% if k in rps.get('cpl',[]) %}checked{% endif %}> <span><b>{{ k }}</b> &mdash; {{ teks }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>Bahan Kajian{% if prodi %} &mdash; {{ prodi.nama }}{% endif %}</legend>
+      <div class="pilihan-grid" id="bk-utama">
+        {% for k, teks in bk_ref.items() %}
+          <label><input type="checkbox" value="{{ k }}" {% if k in rps.get('bahan_kajian',[]) %}checked{% endif %}> <span><b>{{ k }}</b> &mdash; {{ teks }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>CPMK</legend>
+      <div class="section-head"><p>Setiap CPL yang dipilih wajib dirujuk minimal oleh satu CPMK.</p><button type="button" class="btn" id="tambah-cpmk">+ Tambah CPMK</button></div>
+      <div id="cpmk-list"></div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>Sub-CPMK</legend>
+      <div class="section-head">
+        <p>Jumlah Sub-CPMK fleksibel. Satu Sub-CPMK dapat digunakan pada beberapa pertemuan.</p>
+        <button type="button" class="btn" id="tambah-subcpmk">+ Tambah Sub-CPMK</button>
+      </div>
+      <div id="subcpmk-list"></div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>Materi, Deskripsi, dan Pustaka</legend>
+      <div class="field"><label for="materi_kajian">Materi kajian &mdash; satu materi per baris</label><textarea id="materi_kajian"></textarea></div>
+      <div class="field" style="margin-top:.7rem;"><label for="deskripsi_singkat">Deskripsi singkat</label><textarea id="deskripsi_singkat"></textarea></div>
+      <div class="field" style="margin-top:.7rem;"><label for="pustaka">Pustaka &mdash; satu referensi per baris</label><textarea id="pustaka"></textarea></div>
+    </fieldset>
+
+    <fieldset class="edit-section">
+      <legend>Rencana Pembelajaran Mingguan</legend>
+      <div class="section-head"><p>Lengkapi rincian setiap pertemuan. Bobot keseluruhan wajib tepat 100%.</p><span class="total-bobot" id="total-bobot">Total 0%</span></div>
+      <div id="mingguan-list"></div>
+    </fieldset>
+  </section>
+
+  <section id="yaml-panel" class="editor-panel" role="tabpanel" {% if not galat_yaml %}hidden{% endif %}>
+    <p class="yaml-note" id="yaml-note">Mode lanjutan. Perubahan sintaks yang tidak valid tidak akan disimpan.</p>
+    <textarea name="isi" id="isi" spellcheck="false">{{ isi }}</textarea>
+  </section>
+
+  <div class="aksi-editor">
+    <button class="btn primary" type="submit">Simpan Draf</button>
+    <div class="kanan">
+      {% if ai_aktif %}
+        <button class="btn" type="submit" formaction="{{ url_for('ai_isi', kode=kode) }}" data-ai="true">Isi Otomatis (AI)</button>
+      {% else %}
+        <span class="helper">AI belum dikonfigurasi.</span>
+      {% endif %}
+      <button class="btn" type="submit" formaction="{{ url_for('periksa_satu', kode=kode) }}">Periksa Draf</button>
+      <button class="btn" type="submit" formaction="{{ url_for('hasilkan_satu', kode=kode) }}">Simpan &amp; Hasilkan</button>
+    </div>
+  </div>
+</form>
+
+<script>
+(() => {
+  "use strict";
+  let data = {{ rps | tojson }};
+  const cplRef = Object.keys({{ cpl_ref | tojson }});
+  const punyaGalatYaml = {{ galat_yaml | tojson }} !== "";
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+  const esc = (value) => String(value ?? "")
+    .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+  const list = (value) => Array.isArray(value) ? value : [];
+  const lines = (value) => String(value ?? "").split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const angka = (value, bulat=false) => {
+    const hasil = bulat ? Number.parseInt(value, 10) : Number.parseFloat(value);
+    return Number.isFinite(hasil) ? hasil : 0;
+  };
+  const refCpmk = (value) => String(value ?? "").replace(/^CPMK/i, "");
+  const nilaiRefCpmk = (value) => /^\d+$/.test(String(value)) ? Number(value) : value;
+  const terpilih = (daftar, value) => list(daftar).some(x => String(x) === String(value));
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
+  data.cpmk = list(data.cpmk);
+  data.sub_cpmk = list(data.sub_cpmk);
+  if (data.sub_cpmk.length === 0) {
+    data.sub_cpmk = [{id:"Sub-CPMK1", cpmk:[1], deskripsi:"TODO"}];
+  }
+  const mingguLama = list(data.mingguan);
+  data.mingguan = Array.from({length: Math.max(16, mingguLama.length)}, (_, i) =>
+    mingguLama.find(x => Number(x?.minggu) === i + 1) || mingguLama[i] || {minggu: i + 1, bobot: 0});
+
+  const cekCpl = (daftar, nama) => cplRef.map(k => `
+    <label><input type="checkbox" data-check="${nama}" value="${esc(k)}" ${terpilih(daftar, k) ? "checked" : ""}> ${esc(k)}</label>
+  `).join("");
+
+  const cekCpmk = (daftar, nama) => data.cpmk.map((item, i) => {
+    const nilai = String(i + 1);
+    const dipilih = list(daftar).some(x => refCpmk(x) === nilai);
+    return `<label><input type="checkbox" data-check="${nama}" value="${nilai}" ${dipilih ? "checked" : ""}> ${esc(item.id || `CPMK${nilai}`)}</label>`;
+  }).join("");
+
+  function renderCpmk() {
+    $("#cpmk-list").innerHTML = data.cpmk.map((item, i) => `
+      <details class="minggu-card cpmk-card" data-index="${i}" ${i === 0 ? "open" : ""}>
+        <summary><span>${esc(item.id || `CPMK${i + 1}`)}</span></summary>
+        <div class="minggu-isi">
+        <div style="display:flex; justify-content:flex-end; margin-bottom:.55rem;">
+          <button type="button" class="btn danger" data-remove-cpmk="${i}" ${data.cpmk.length <= 1 ? "disabled" : ""}>Hapus CPMK</button>
+        </div>
+        <div class="two-col">
+          <div class="field"><label>ID CPMK</label><input data-field="id" value="${esc(item.id || `CPMK${i + 1}`)}" readonly></div>
+          <div class="field"><label>Level Bloom &mdash; pisahkan dengan koma</label><input data-field="bloom" value="${esc(list(item.bloom).join(", "))}" placeholder="C3"></div>
+        </div>
+        <div class="field" style="margin-top:.65rem;"><label>CPL yang dirujuk</label><div class="check-inline">${cekCpl(item.cpl, "cpl")}</div></div>
+        <div class="field" style="margin-top:.65rem;"><label>Deskripsi CPMK</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
+        </div>
+      </details>`).join("");
+  }
+
+  function renderSubCpmk() {
+    $("#subcpmk-list").innerHTML = data.sub_cpmk.map((item, i) => {
+      const nomor = i + 1;
+      return `<details class="minggu-card sub-card" data-index="${i}" ${nomor === 1 ? "open" : ""}>
+        <summary><span>${esc(item.id || `Sub-CPMK${nomor}`)}</span></summary>
+        <div class="minggu-isi">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:.55rem;">
+            <button type="button" class="btn danger" data-remove-subcpmk="${i}" ${data.sub_cpmk.length <= 1 ? "disabled" : ""}>Hapus Sub-CPMK</button>
+          </div>
+          <div class="field"><label>ID Sub-CPMK</label><input data-field="id" value="${esc(item.id || `Sub-CPMK${nomor}`)}" readonly></div>
+          <div class="field" style="margin-top:.65rem;"><label>CPMK yang dirujuk</label><div class="check-inline">${cekCpmk(item.cpmk, "cpmk")}</div></div>
+          <div class="field" style="margin-top:.65rem;"><label>Deskripsi</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
+        </div>
+      </details>`;
+    }).join("");
+  }
+
+  function opsiSub(terpilihValue) {
+    const ada = data.sub_cpmk.some((item, i) =>
+      String(item.id || `Sub-CPMK${i + 1}`) === String(terpilihValue ?? ""));
+    const lama = terpilihValue && !ada
+      ? `<option value="${esc(terpilihValue)}" selected>Nilai lama: ${esc(terpilihValue)}</option>` : "";
+    return lama + data.sub_cpmk.map((item, i) => {
+      const nilai = item.id || `Sub-CPMK${i + 1}`;
+      return `<option value="${esc(nilai)}" ${String(terpilihValue ?? "") === String(nilai) ? "selected" : ""}>${esc(nilai)}</option>`;
+    }).join("");
+  }
+
+  function renderMingguan() {
+    $("#mingguan-list").innerHTML = data.mingguan.map((item, i) => {
+      const nomor = i + 1;
+      const ujian = Boolean(item.ujian) || nomor === 8 || nomor === 16;
+      const judul = item.judul || (nomor === 8 ? "Ujian Tengah Semester" : "Ujian Akhir Semester");
+      return `<details class="minggu-card minggu-item" data-index="${i}" ${nomor === 1 ? "open" : ""}>
+        <summary><span>Minggu ${nomor}${ujian ? ` &mdash; ${esc(judul)}` : ""}</span><span class="bobot-ringkas">Bobot ${esc(item.bobot ?? 0)}%</span></summary>
+        <div class="minggu-isi">
+          <div class="two-col">
+            <div class="field"><label>Bobot (%)</label><input type="number" step="0.1" min="0" data-field="bobot" value="${esc(item.bobot ?? 0)}"></div>
+            ${ujian
+              ? `<div class="field"><label>Judul ujian</label><input data-field="judul" value="${esc(judul)}"></div>`
+              : `<div class="field"><label>Sub-CPMK</label><select data-field="sub_cpmk">${opsiSub(item.sub_cpmk)}</select></div>`}
+          </div>
+          <div class="field" style="margin-top:.65rem;"><label>CPL yang dirujuk</label><div class="check-inline">${cekCpl(item.cpl, "cpl")}</div></div>
+          ${ujian ? `
+            <div class="field" style="margin-top:.65rem;"><label>Deskripsi ujian</label><textarea data-field="deskripsi">${esc(item.deskripsi)}</textarea></div>
+          ` : `
+            <div class="field" style="margin-top:.65rem;"><label>CPMK yang dirujuk</label><div class="check-inline">${cekCpmk(item.cpmk, "cpmk")}</div></div>
+            <div class="field" style="margin-top:.65rem;"><label>Indikator &mdash; satu indikator per baris</label><textarea data-field="indikator">${esc(list(item.indikator).join("\n"))}</textarea></div>
+          `}
+          <div class="field" style="margin-top:.65rem;"><label>Kriteria penilaian</label><textarea data-field="kriteria">${esc(item.kriteria)}</textarea></div>
+          <div class="two-col" style="margin-top:.65rem;">
+            <div class="field"><label>Bentuk penilaian</label><input data-field="bentuk_penilaian" value="${esc(item.bentuk_penilaian)}"></div>
+            <div class="field"><label>Metode pembelajaran</label><input data-field="metode" value="${esc(item.metode)}"></div>
+          </div>
+          ${ujian ? `
+            <div class="field" style="margin-top:.65rem;"><label>Tugas/kode ujian</label><input data-field="tugas" value="${esc(item.tugas || (nomor === 8 ? "UTS" : "UAS"))}"></div>
+          ` : `
+            <div class="two-col" style="margin-top:.65rem;">
+              <div class="field"><label>Materi</label><input data-field="materi" value="${esc(item.materi)}"></div>
+              <div class="field"><label>Referensi pustaka</label><input data-field="pustaka" value="${esc(item.pustaka)}" placeholder="[1][2]"></div>
+            </div>
+          `}
+        </div>
+      </details>`;
+    }).join("");
+    perbaruiTotal();
+  }
+
+  const nilai = (root, nama) => root.querySelector(`[data-field="${nama}"]`)?.value ?? "";
+  const cek = (root, nama) => $$(`input[data-check="${nama}"]:checked`, root).map(x => x.value);
+
+  function captureCpmk() {
+    const lama = list(data.cpmk);
+    data.cpmk = $$(".cpmk-card").map((card, i) => ({
+      ...(lama[i] || {}),
+      id: nilai(card, "id").trim() || `CPMK${i + 1}`,
+      cpl: cek(card, "cpl"),
+      bloom: nilai(card, "bloom").split(/[,;]+/).map(x => x.trim()).filter(Boolean),
+      deskripsi: nilai(card, "deskripsi").trim()
+    }));
+  }
+
+  function captureSubCpmk() {
+    const lama = list(data.sub_cpmk);
+    data.sub_cpmk = $$(".sub-card").map((card, i) => ({
+        ...(lama[i] || {}),
+        id: nilai(card, "id").trim() || `Sub-CPMK${i + 1}`,
+        cpmk: cek(card, "cpmk").map(nilaiRefCpmk),
+        deskripsi: nilai(card, "deskripsi").trim()
+      }));
+  }
+
+  function captureMingguan() {
+    const lama = list(data.mingguan);
+    data.mingguan = $$(".minggu-item").map((card, i) => {
+      const nomor = i + 1;
+      const ujian = nomor === 8 || nomor === 16;
+      const item = {
+        ...(lama[i] || {}), minggu: nomor,
+        cpl: cek(card, "cpl"), bobot: angka(nilai(card, "bobot")),
+        kriteria: nilai(card, "kriteria").trim(),
+        bentuk_penilaian: nilai(card, "bentuk_penilaian").trim(),
+        metode: nilai(card, "metode").trim()
+      };
+      if (ujian) {
+        item.ujian = true;
+        item.judul = nilai(card, "judul").trim();
+        item.deskripsi = nilai(card, "deskripsi").trim();
+        item.tugas = nilai(card, "tugas").trim();
+        delete item.cpmk; delete item.sub_cpmk; delete item.indikator;
+        delete item.materi; delete item.pustaka;
+      } else {
+        item.cpmk = cek(card, "cpmk").map(nilaiRefCpmk);
+        item.sub_cpmk = nilai(card, "sub_cpmk");
+        item.indikator = lines(nilai(card, "indikator"));
+        item.materi = nilai(card, "materi").trim();
+        item.pustaka = nilai(card, "pustaka").trim();
+        delete item.ujian; delete item.judul; delete item.deskripsi; delete item.tugas;
+      }
+      return item;
+    });
+  }
+
+  function captureAll() {
+    data.kode_mk = {{ kode | tojson }};
+    data.nama_mk = $("#nama_mk").value.trim();
+    data.semester = angka($("#semester").value, true);
+    data.sks_teori = angka($("#sks_teori").value, true);
+    data.sks_praktikum = angka($("#sks_praktikum").value, true);
+    data.dosen_pengampu = $("#dosen_pengampu").value.trim();
+    data.bentuk_pembelajaran = $("#bentuk_pembelajaran").value.trim();
+    data.periode = $("#periode").value.trim();
+    const pengesahanLama = list(data.pengesahan);
+    data.pengesahan = $$(".pengesah-input").map((input, i) => {
+      const nama = input.value.trim();
+      const lama = pengesahanLama[i];
+      return lama && typeof lama === "object" && !Array.isArray(lama) ? {...lama, nama} : nama;
+    }).filter(item => typeof item === "object" ? item.nama : item);
+    data.cpl = $$("#cpl-utama input:checked").map(x => x.value);
+    data.bahan_kajian = $$("#bk-utama input:checked").map(x => x.value);
+    data.materi_kajian = lines($("#materi_kajian").value);
+    data.deskripsi_singkat = $("#deskripsi_singkat").value.trim();
+    data.pustaka = lines($("#pustaka").value);
+    captureCpmk(); captureSubCpmk(); captureMingguan();
+  }
+
+  function perbaruiTotal() {
+    const total = $$(".minggu-item [data-field='bobot']")
+      .reduce((jumlah, input) => jumlah + angka(input.value), 0);
+    const label = $("#total-bobot");
+    label.textContent = `Total ${Math.round(total * 100) / 100}%`;
+    label.classList.toggle("ok", Math.round(total * 100) === 10000);
+    $$(".minggu-item").forEach(card => {
+      const ringkas = $(".bobot-ringkas", card);
+      if (ringkas) ringkas.textContent = `Bobot ${angka(nilai(card, "bobot"))}%`;
+    });
+  }
+
+  function renderDinamis() {
+    renderCpmk(); renderSubCpmk(); renderMingguan();
+  }
+
+  $("#materi_kajian").value = list(data.materi_kajian).join("\n");
+  $("#deskripsi_singkat").value = data.deskripsi_singkat ?? "";
+  $("#pustaka").value = list(data.pustaka).join("\n");
+  renderDinamis();
+
+  let formDirty = false;
+  let yamlDirty = false;
+  $("#form-panel").addEventListener("input", event => {
+    formDirty = true;
+    if (event.target.matches("[data-field='bobot']")) perbaruiTotal();
+  });
+  $("#form-panel").addEventListener("change", () => { formDirty = true; });
+  $("#isi").addEventListener("input", () => {
+    yamlDirty = true;
+    $("#normalize-yaml").value = "0";
+  });
+
+  $("#tambah-cpmk").addEventListener("click", () => {
+    captureAll();
+    const nomor = data.cpmk.length + 1;
+    data.cpmk.push({id:`CPMK${nomor}`, cpl:data.cpl.slice(0, 1), bloom:["C3"], deskripsi:"TODO"});
+    formDirty = true;
+    renderDinamis();
+  });
+
+  $("#cpmk-list").addEventListener("click", event => {
+    const tombol = event.target.closest("[data-remove-cpmk]");
+    if (!tombol) return;
+    captureAll();
+    const index = Number(tombol.dataset.removeCpmk);
+    const nomorHapus = index + 1;
+    data.cpmk.splice(index, 1);
+    data.cpmk.forEach((item, i) => { item.id = `CPMK${i + 1}`; });
+    const rapikan = daftar => list(daftar).map(refCpmk).filter(x => Number(x) !== nomorHapus)
+      .map(x => Number(x) > nomorHapus ? Number(x) - 1 : nilaiRefCpmk(x));
+    data.sub_cpmk.forEach(item => { if (item.cpmk) item.cpmk = rapikan(item.cpmk); });
+    data.mingguan.forEach(item => { if (item.cpmk) item.cpmk = rapikan(item.cpmk); });
+    formDirty = true;
+    renderDinamis();
+  });
+
+  $("#tambah-subcpmk").addEventListener("click", () => {
+    captureAll();
+    const nomor = data.sub_cpmk.length + 1;
+    data.sub_cpmk.push({id:`Sub-CPMK${nomor}`, cpmk:[1], deskripsi:"TODO"});
+    formDirty = true;
+    renderSubCpmk();
+    renderMingguan();
+  });
+
+  $("#subcpmk-list").addEventListener("click", event => {
+    const tombol = event.target.closest("[data-remove-subcpmk]");
+    if (!tombol) return;
+    captureAll();
+    const index = Number(tombol.dataset.removeSubcpmk);
+    const idHapus = data.sub_cpmk[index]?.id;
+    data.sub_cpmk.splice(index, 1);
+    const pemetaan = new Map();
+    data.sub_cpmk.forEach((item, i) => {
+      const idLama = item.id;
+      item.id = `Sub-CPMK${i + 1}`;
+      pemetaan.set(idLama, item.id);
+    });
+    const pengganti = data.sub_cpmk[0]?.id || "";
+    data.mingguan.forEach(item => {
+      if (!item.ujian && item.sub_cpmk === idHapus) item.sub_cpmk = pengganti;
+      else if (!item.ujian && pemetaan.has(item.sub_cpmk)) item.sub_cpmk = pemetaan.get(item.sub_cpmk);
+    });
+    formDirty = true;
+    renderSubCpmk();
+    renderMingguan();
+  });
+
+  function tampilkanTab(mode) {
+    if (mode === "form" && yamlDirty) {
+      window.alert("YAML telah diubah. Simpan draf YAML terlebih dahulu agar perubahan dapat dimuat kembali ke form.");
+      return;
+    }
+    const formAktif = mode === "form";
+    if (!formAktif && formDirty) {
+      captureAll();
+      $("#isi").value = JSON.stringify(data, null, 2);
+      $("#yaml-note").textContent = "Draf form ditampilkan sebagai JSON yang kompatibel dengan YAML. Saat disimpan, server akan merapikannya kembali menjadi YAML.";
+      $("#normalize-yaml").value = "1";
+      yamlDirty = false;
+    }
+    $("#form-panel").hidden = !formAktif;
+    $("#yaml-panel").hidden = formAktif;
+    $("#tab-form").classList.toggle("aktif", formAktif);
+    $("#tab-yaml").classList.toggle("aktif", !formAktif);
+    $("#tab-form").setAttribute("aria-selected", String(formAktif));
+    $("#tab-yaml").setAttribute("aria-selected", String(!formAktif));
+    $("#editor-mode").value = formAktif ? "form" : "yaml";
+  }
+
+  $("#tab-form").addEventListener("click", () => tampilkanTab("form"));
+  $("#tab-yaml").addEventListener("click", () => tampilkanTab("yaml"));
+
+  $("#form-simpan").addEventListener("submit", event => {
+    if (event.submitter?.dataset.ai === "true" &&
+        !window.confirm("Isi bagian TODO memakai AI? Draf hasil AI belum tersimpan sampai Anda menyimpannya.")) {
+      event.preventDefault();
+      return;
+    }
+    if (!$("#form-panel").hidden) {
+      captureAll();
+      $("#data-json").value = JSON.stringify(data);
+      $("#editor-mode").value = "form";
+    } else {
+      $("#editor-mode").value = "yaml";
+    }
+  });
+
+  if (punyaGalatYaml) tampilkanTab("yaml");
+})();
+</script>
+{% endblock %}

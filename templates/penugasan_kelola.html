@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Kelola Dosen Pengampu — {{ kode_mk }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>Kelola Dosen Pengampu</h2>
+  <p><a class="plain" href="{{ url_for('prodi_detail', kode=kode) }}">&larr; Detail Prodi {{ kode | upper }}</a> / <span class="kode">{{ kode_mk }}</span> — {{ nama_mk }}</p>
+</div>
+
+<div style="max-width:600px; margin:2rem auto 0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.8rem;">
+  <h3 style="margin-top:0; margin-bottom:.5rem; font-size:1.3rem;">Tugaskan Dosen Pengampu</h3>
+  <p style="color:var(--muted); font-size:.85rem; margin-bottom:1.5rem;">Pilih satu atau lebih dosen yang bertanggung jawab mengampu mata kuliah ini dan menyusun RPS-nya.</p>
+  
+  <form method="post" action="{{ url_for('penugasan_simpan', kode=kode, kode_mk=kode_mk) }}">
+    <div style="display:flex; flex-direction:column; gap:.8rem; margin-bottom:1.8rem;">
+      {% if dosen_list %}
+        {% for d in dosen_list %}
+        <label style="display:flex; align-items:center; gap:.7rem; padding:.7rem; border:1px solid var(--border); border-radius:8px; cursor:pointer; background:var(--bg);">
+          <input type="checkbox" name="dosen_usernames" value="{{ d.username }}" {% if d.username in dosen_assigned %}checked{% endif %} style="width:1.2rem; height:1.2rem; cursor:pointer;">
+          <div>
+            <div style="font-weight:600; font-size:.9rem;">{{ d.nama }}</div>
+            <div style="font-size:.78rem; color:var(--muted);">Username: <span class="kode">{{ d.username }}</span> {% if d.nip_nidn %}| NIDN/NIP: {{ d.nip_nidn }}{% endif %}</div>
+          </div>
+        </label>
+        {% endfor %}
+      {% else %}
+        <p style="color:var(--err); font-size:.85rem;">Belum ada dosen terdaftar di sistem. Silakan tambahkan dosen terlebih dahulu di menu Kelola Dosen.</p>
+      {% endif %}
+    </div>
+    
+    <div style="display:flex; gap:.6rem; border-top:1px solid var(--border); padding-top:1.2rem;">
+      <button class="btn primary" type="submit" {% if not dosen_list %}disabled{% endif %}>Simpan Penugasan</button>
+      <a class="btn" href="{{ url_for('prodi_detail', kode=kode) }}">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
