@@ -39,6 +39,46 @@
   .aksi-editor .kanan { display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; }
   #yaml-panel textarea { min-height:68vh; }
   .yaml-note { color:var(--muted); font-size:.78rem; margin:.5rem 0; }
+  .kko-panel { margin:0 0 1rem; padding:1rem; border:1px solid var(--border); border-left-width:5px;
+    border-radius:10px; background:var(--card); }
+  .kko-panel.lulus { border-left-color:var(--ok); }
+  .kko-panel.peringatan { border-left-color:#b76e00; }
+  .kko-panel.gagal { border-left-color:var(--err); }
+  .kko-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+  .kko-head h3 { margin:0 0 .2rem; font-size:1.08rem; }
+  .kko-head p { margin:0; color:var(--muted); font-size:.8rem; }
+  .kko-actions { display:flex; align-items:center; justify-content:flex-end; gap:.4rem; flex-wrap:wrap; }
+  .kko-ringkasan { display:flex; gap:.45rem; flex-wrap:wrap; margin:.85rem 0; }
+  .kko-angka { padding:.3rem .6rem; border-radius:999px; font-size:.76rem; font-weight:700;
+    background:var(--bg); border:1px solid var(--border); }
+  .kko-angka.ok { color:var(--ok); border-color:color-mix(in srgb, var(--ok) 40%, var(--border)); }
+  .kko-angka.warning { color:#9a5b00; border-color:rgba(183,110,0,.35); }
+  .kko-angka.error { color:var(--err); border-color:color-mix(in srgb, var(--err) 40%, var(--border)); }
+  .kko-panel details { border-top:1px solid var(--border); padding-top:.7rem; margin-top:.7rem; }
+  .kko-panel summary { cursor:pointer; font-size:.84rem; font-weight:700; }
+  .kko-scroll { overflow-x:auto; margin-top:.65rem; }
+  .kko-table { margin:0; font-size:.8rem; }
+  .kko-table th, .kko-table td { padding:.45rem .5rem; vertical-align:top; }
+  .kko-status { display:inline-block; padding:.13rem .42rem; border-radius:999px; font-size:.7rem; font-weight:700; }
+  .kko-status.sesuai { color:var(--ok); background:rgba(26,127,55,.1); }
+  .kko-status.peringatan { color:#9a5b00; background:rgba(183,110,0,.12); }
+  .kko-status.error { color:var(--err); background:rgba(198,40,40,.1); }
+  .kko-temuan { list-style:none; padding:0; margin:.65rem 0 0; display:grid; gap:.45rem; }
+  .kko-temuan li { padding:.55rem .65rem; border-radius:7px; font-size:.8rem; background:var(--bg); border-left:3px solid var(--border); }
+  .kko-temuan li.warning { border-left-color:#b76e00; }
+  .kko-temuan li.error { border-left-color:var(--err); }
+  .kko-temuan strong { display:block; margin-bottom:.15rem; }
+  .kko-ai-note { margin:.65rem 0; padding:.55rem .65rem; border-radius:7px; font-size:.78rem;
+    color:var(--muted); background:var(--bg); border:1px dashed var(--border); }
+  .kko-ai-list { display:grid; gap:.65rem; margin-top:.65rem; }
+  .kko-ai-card { padding:.75rem; border:1px solid var(--border); border-radius:8px; background:var(--bg); }
+  .kko-ai-card-head { display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.55rem; }
+  .kko-ai-card p { margin:.35rem 0 0; font-size:.8rem; white-space:pre-wrap; }
+  .kko-ai-card .asli { color:var(--muted); }
+  .kko-prioritas { padding:.13rem .42rem; border-radius:999px; font-size:.68rem; font-weight:700;
+    text-transform:capitalize; background:rgba(183,110,0,.12); color:#9a5b00; }
+  .kko-prioritas.tinggi { background:rgba(198,40,40,.1); color:var(--err); }
+  .kko-prioritas.rendah { background:rgba(26,127,55,.1); color:var(--ok); }
   @media (max-width:720px) {
     .two-col, .three-col { grid-template-columns:1fr; }
     .toolbar { align-items:flex-start; gap:.7rem; }
@@ -53,6 +93,110 @@
     <button class="btn" type="submit" form="form-simpan" formaction="{{ url_for('hasilkan_satu', kode=kode) }}">Simpan &amp; Hasilkan</button>
   </div>
 </div>
+
+{% if laporan_kko %}
+{% set label_status = {
+  'sesuai': 'Sesuai',
+  'perlu_konfirmasi': 'Perlu konfirmasi',
+  'tidak_sesuai': 'Tidak sesuai',
+  'target_belum_ditentukan': 'Target belum diisi',
+  'kko_tidak_ditemukan': 'KKO belum ditemukan',
+  'kata_tidak_terukur': 'Tidak terukur',
+  'tidak_dapat_dibandingkan': 'Tidak dapat dibandingkan'
+} %}
+<section class="kko-panel {{ laporan_kko.status }}" aria-labelledby="judul-validasi-kko">
+  <div class="kko-head">
+    <div>
+      <h3 id="judul-validasi-kko">Validasi Mutu KKO</h3>
+      <p>Analisis lokal berbasis kamus KKO. Klik Perbarui setelah mengubah rumusan atau level target.</p>
+    </div>
+    <div class="kko-actions">
+      {% if ai_aktif %}
+        <button class="btn" type="submit" form="form-simpan"
+                formaction="{{ url_for('saran_kko', kode=kode) }}" data-kko-ai="true"
+                {% if not laporan_kko.temuan %}disabled title="Tidak ada temuan yang perlu diperbaiki"{% endif %}>
+          Minta Saran AI
+        </button>
+      {% else %}
+        <span class="helper">Saran AI opsional belum dikonfigurasi.</span>
+      {% endif %}
+      <button class="btn" type="submit" form="form-simpan"
+              formaction="{{ url_for('periksa_satu', kode=kode) }}">Perbarui Validasi</button>
+    </div>
+  </div>
+
+  <div class="kko-ringkasan" aria-label="Ringkasan validasi KKO">
+    <span class="kko-angka">{{ laporan_kko.ringkasan.total }} capaian</span>
+    <span class="kko-angka ok">{{ laporan_kko.ringkasan.sesuai }} sesuai</span>
+    <span class="kko-angka warning">{{ laporan_kko.ringkasan.peringatan }} peringatan</span>
+    <span class="kko-angka error">{{ laporan_kko.ringkasan.error }} error</span>
+  </div>
+
+  <details {% if laporan_kko.status == 'gagal' %}open{% endif %}>
+    <summary>Hasil CPMK dan Sub-CPMK ({{ laporan_kko.hasil_level|length }})</summary>
+    <div class="kko-scroll">
+      <table class="kko-table">
+        <thead><tr><th>Komponen</th><th>KKO utama</th><th>Terdeteksi</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for item in laporan_kko.hasil_level %}
+          {% set status_css = 'sesuai' if item.status == 'sesuai' else ('error' if item.status in ['tidak_sesuai','kata_tidak_terukur','tidak_dapat_dibandingkan'] else 'peringatan') %}
+          <tr>
+            <td><strong>{{ item.lokasi }}</strong></td>
+            <td>{{ item.kata_kerja or '-' }}</td>
+            <td>{{ item.level_terdeteksi or (item.kemungkinan_level|join('/')) or '-' }}</td>
+            <td>{{ item.level_target or '-' }}</td>
+            <td><span class="kko-status {{ status_css }}">{{ label_status.get(item.status, item.status) }}</span></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details {% if laporan_kko.temuan %}open{% endif %}>
+    <summary>Temuan dan tindakan yang diperlukan ({{ laporan_kko.temuan|length }})</summary>
+    {% if laporan_kko.temuan %}
+      <ul class="kko-temuan">
+      {% for item in laporan_kko.temuan %}
+        <li class="{{ item.severity }}"><strong>{{ item.lokasi }}</strong>{{ item.pesan }}</li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p class="helper" style="margin-top:.65rem;">Tidak ada masalah mutu KKO yang ditemukan.</p>
+    {% endif %}
+  </details>
+
+  {% if saran_kko %}
+  <details open>
+    <summary>Saran AI ({{ saran_kko.saran|length }})</summary>
+    <p class="kko-ai-note">
+      {{ saran_kko.ringkasan or 'Saran telah dibuat.' }}
+      Hasil ini hanya bahan tinjauan dan belum mengubah atau menyimpan RPS.
+    </p>
+    {% if saran_kko.saran %}
+      <div class="kko-ai-list">
+      {% for item in saran_kko.saran %}
+        <article class="kko-ai-card">
+          <div class="kko-ai-card-head">
+            <strong>{{ item.komponen }} &mdash; {{ item.identitas }}</strong>
+            <span class="kko-prioritas {{ item.prioritas }}">{{ item.prioritas }}</span>
+          </div>
+          {% if item.teks_asli %}<p class="asli"><strong>Saat ini:</strong> {{ item.teks_asli }}</p>{% endif %}
+          <p><strong>Saran:</strong> {{ item.rumusan_saran }}</p>
+          {% if item.level_target or item.level_target_saran %}
+            <p><strong>Level:</strong> {{ item.level_target or '-' }} &rarr; {{ item.level_target_saran or '-' }}</p>
+          {% endif %}
+          <p><strong>Alasan:</strong> {{ item.alasan }}</p>
+        </article>
+      {% endfor %}
+      </div>
+    {% else %}
+      <p class="helper" style="margin-top:.65rem;">Tidak ada saran tambahan.</p>
+    {% endif %}
+  </details>
+  {% endif %}
+</section>
+{% endif %}
 
 <form method="post" action="{{ url_for('simpan', kode=kode) }}" id="form-simpan" class="rps-form">
   <input type="hidden" name="mode" id="editor-mode" value="form">
@@ -83,17 +227,20 @@
         <div class="field"><label for="bentuk_pembelajaran">Bentuk pembelajaran</label><input id="bentuk_pembelajaran" value="{{ rps.get('bentuk_pembelajaran','') }}"></div>
         <div class="field"><label for="periode">Periode</label><input id="periode" value="{{ rps.get('periode','') }}"></div>
       </div>
-      {% set daftar_pengesahan = rps.get('pengesahan', []) %}
+      {% set daftar_pengesahan = prodi.get('pengesahan', []) if prodi and prodi.get('pengesahan') else rps.get('pengesahan', []) %}
       <div class="field" style="margin-top:.9rem;">
-        <label>Pengesahan &mdash; dosen penyusun, ketua program studi, dan dekan</label>
+        <label>Pengesahan &mdash; bersumber dari halaman Kelola Prodi</label>
         <div class="three-col">
-          {% for label in ['Pengesah 1', 'Pengesah 2', 'Pengesah 3'] %}
+          {% for jabatan in jabatan_pengesah %}
             {% set item = daftar_pengesahan[loop.index0] if daftar_pengesahan|length > loop.index0 else '' %}
-            <input class="pengesah-input" aria-label="{{ label }}" placeholder="{{ label }}"
-                   value="{{ item.get('nama','') if item is mapping else item }}">
+            <div class="field">
+              <label for="pengesah-rps-{{ loop.index }}">Pengesah {{ loop.index }} &mdash; {{ jabatan }}</label>
+              <input id="pengesah-rps-{{ loop.index }}" class="pengesah-input"
+                     value="{{ item.get('nama','') if item is mapping else item }}" readonly>
+            </div>
           {% endfor %}
         </div>
-        <p class="helper" style="margin-top:.35rem;">Urutan nama menentukan posisi tanda tangan pada dokumen.</p>
+        <p class="helper" style="margin-top:.35rem;">Untuk mengganti nama, ubah data pengesah pada halaman Kelola Prodi.</p>
       </div>
     </fieldset>
 
@@ -183,12 +330,35 @@
   const refCpmk = (value) => String(value ?? "").replace(/^CPMK/i, "");
   const nilaiRefCpmk = (value) => /^\d+$/.test(String(value)) ? Number(value) : value;
   const terpilih = (daftar, value) => list(daftar).some(x => String(x) === String(value));
+  const levelKognitif = ["C1", "C2", "C3", "C4", "C5", "C6"];
+  const levelBloomTertinggi = (daftar) => {
+    const level = list(daftar)
+      .map(x => String(x).trim().toUpperCase())
+      .filter(x => levelKognitif.includes(x))
+      .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    return level[level.length - 1] || "";
+  };
+  const opsiLevelTarget = (value) => {
+    const aktif = String(value ?? "").trim().toUpperCase();
+    return `<option value="" ${aktif ? "" : "selected"}>Belum ditentukan</option>` +
+      levelKognitif.map(level =>
+        `<option value="${level}" ${aktif === level ? "selected" : ""}>${level}</option>`
+      ).join("");
+  };
 
   if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
-  data.cpmk = list(data.cpmk);
-  data.sub_cpmk = list(data.sub_cpmk);
+  data.cpmk = list(data.cpmk).map(item => ({
+    ...item,
+    domain: item?.domain || "kognitif",
+    level_target: item?.level_target || levelBloomTertinggi(item?.bloom)
+  }));
+  data.sub_cpmk = list(data.sub_cpmk).map(item => ({
+    ...item,
+    domain: item?.domain || "kognitif",
+    level_target: item?.level_target || ""
+  }));
   if (data.sub_cpmk.length === 0) {
-    data.sub_cpmk = [{id:"Sub-CPMK1", cpmk:[1], deskripsi:"TODO"}];
+    data.sub_cpmk = [{id:"Sub-CPMK1", cpmk:[1], domain:"kognitif", level_target:"C3", deskripsi:"TODO"}];
   }
   const mingguLama = list(data.mingguan);
   data.mingguan = Array.from({length: Math.max(16, mingguLama.length)}, (_, i) =>
@@ -214,8 +384,10 @@
         </div>
         <div class="two-col">
           <div class="field"><label>ID CPMK</label><input data-field="id" value="${esc(item.id || `CPMK${i + 1}`)}" readonly></div>
-          <div class="field"><label>Level Bloom &mdash; pisahkan dengan koma</label><input data-field="bloom" value="${esc(list(item.bloom).join(", "))}" placeholder="C3"></div>
+          <div class="field"><label>Domain</label><select data-field="domain"><option value="kognitif" selected>Kognitif</option></select></div>
         </div>
+        <div class="field" style="margin-top:.65rem;"><label>Level target KKO</label><select data-field="level_target">${opsiLevelTarget(item.level_target)}</select></div>
+        <div style="margin-top:.25rem;"><small style="color:var(--muted);">Satu level dominan C1&ndash;C6. RPS lama otomatis mengambil level Bloom tertinggi.</small></div>
         <div class="field" style="margin-top:.65rem;"><label>CPL yang dirujuk</label><div class="check-inline">${cekCpl(item.cpl, "cpl")}</div></div>
         <div class="field" style="margin-top:.65rem;"><label>Deskripsi CPMK</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
         </div>
@@ -231,7 +403,11 @@
           <div style="display:flex; justify-content:flex-end; margin-bottom:.55rem;">
             <button type="button" class="btn danger" data-remove-subcpmk="${i}" ${data.sub_cpmk.length <= 1 ? "disabled" : ""}>Hapus Sub-CPMK</button>
           </div>
-          <div class="field"><label>ID Sub-CPMK</label><input data-field="id" value="${esc(item.id || `Sub-CPMK${nomor}`)}" readonly></div>
+          <div class="two-col">
+            <div class="field"><label>ID Sub-CPMK</label><input data-field="id" value="${esc(item.id || `Sub-CPMK${nomor}`)}" readonly></div>
+            <div class="field"><label>Domain</label><select data-field="domain"><option value="kognitif" selected>Kognitif</option></select></div>
+          </div>
+          <div class="field" style="margin-top:.65rem;"><label>Level target KKO</label><select data-field="level_target">${opsiLevelTarget(item.level_target)}</select></div>
           <div class="field" style="margin-top:.65rem;"><label>CPMK yang dirujuk</label><div class="check-inline">${cekCpmk(item.cpmk, "cpmk")}</div></div>
           <div class="field" style="margin-top:.65rem;"><label>Deskripsi</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
         </div>
@@ -295,13 +471,18 @@
 
   function captureCpmk() {
     const lama = list(data.cpmk);
-    data.cpmk = $$(".cpmk-card").map((card, i) => ({
-      ...(lama[i] || {}),
-      id: nilai(card, "id").trim() || `CPMK${i + 1}`,
-      cpl: cek(card, "cpl"),
-      bloom: nilai(card, "bloom").split(/[,;]+/).map(x => x.trim()).filter(Boolean),
-      deskripsi: nilai(card, "deskripsi").trim()
-    }));
+    data.cpmk = $$(".cpmk-card").map((card, i) => {
+      const levelTarget = nilai(card, "level_target").trim().toUpperCase();
+      return {
+        ...(lama[i] || {}),
+        id: nilai(card, "id").trim() || `CPMK${i + 1}`,
+        cpl: cek(card, "cpl"),
+        domain: nilai(card, "domain").trim().toLowerCase() || "kognitif",
+        level_target: levelTarget,
+        bloom: levelTarget ? [levelTarget] : list(lama[i]?.bloom),
+        deskripsi: nilai(card, "deskripsi").trim()
+      };
+    });
   }
 
   function captureSubCpmk() {
@@ -310,6 +491,8 @@
         ...(lama[i] || {}),
         id: nilai(card, "id").trim() || `Sub-CPMK${i + 1}`,
         cpmk: cek(card, "cpmk").map(nilaiRefCpmk),
+        domain: nilai(card, "domain").trim().toLowerCase() || "kognitif",
+        level_target: nilai(card, "level_target").trim().toUpperCase(),
         deskripsi: nilai(card, "deskripsi").trim()
       }));
   }
@@ -404,7 +587,7 @@
   $("#tambah-cpmk").addEventListener("click", () => {
     captureAll();
     const nomor = data.cpmk.length + 1;
-    data.cpmk.push({id:`CPMK${nomor}`, cpl:data.cpl.slice(0, 1), bloom:["C3"], deskripsi:"TODO"});
+    data.cpmk.push({id:`CPMK${nomor}`, cpl:data.cpl.slice(0, 1), domain:"kognitif", level_target:"C3", bloom:["C3"], deskripsi:"TODO"});
     formDirty = true;
     renderDinamis();
   });
@@ -428,7 +611,7 @@
   $("#tambah-subcpmk").addEventListener("click", () => {
     captureAll();
     const nomor = data.sub_cpmk.length + 1;
-    data.sub_cpmk.push({id:`Sub-CPMK${nomor}`, cpmk:[1], deskripsi:"TODO"});
+    data.sub_cpmk.push({id:`Sub-CPMK${nomor}`, cpmk:[1], domain:"kognitif", level_target:"C3", deskripsi:"TODO"});
     formDirty = true;
     renderSubCpmk();
     renderMingguan();
@@ -483,6 +666,11 @@
   $("#tab-yaml").addEventListener("click", () => tampilkanTab("yaml"));
 
   $("#form-simpan").addEventListener("submit", event => {
+    if (event.submitter?.dataset.kkoAi === "true" &&
+        !window.confirm("Kirim bagian RPS terkait dan temuan validator ke provider AI? Saran tidak akan diterapkan atau disimpan otomatis.")) {
+      event.preventDefault();
+      return;
+    }
     if (event.submitter?.dataset.ai === "true" &&
         !window.confirm("Isi bagian TODO memakai AI? Draf hasil AI belum tersimpan sampai Anda menyimpannya.")) {
       event.preventDefault();

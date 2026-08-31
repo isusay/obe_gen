@@ -1,0 +1,209 @@
+versi: 1
+nama: Kamus KKO Taksonomi Bloom Revisi
+bahasa: id
+domain: kognitif
+catatan:
+  - Kamus ini digunakan sebagai acuan validasi mutu rumusan CPMK, Sub-CPMK, dan indikator.
+  - Level KKO tetap harus dibaca bersama objek, konteks, kondisi, dan kriteria performanya.
+  - Kata kerja pada bagian ambigu tidak boleh diputuskan levelnya tanpa membaca konteks kalimat.
+
+level:
+  C1:
+    urutan: 1
+    nama: Mengingat
+    deskripsi: Mengambil kembali fakta, istilah, konsep, atau prosedur dasar dari ingatan.
+    kata_kerja:
+      - mencatat
+      - mendefinisikan
+      - mendaftar
+      - mengingat
+      - mengenali
+      - mengulang
+      - mengutip
+      - menamai
+      - menandai
+      - menyebutkan
+      - menunjukkan
+      - memberi label
+      - memasangkan
+    contoh:
+      - Mahasiswa mampu menyebutkan komponen utama sistem jaringan komputer.
+
+  C2:
+    urutan: 2
+    nama: Memahami
+    deskripsi: Membangun makna dengan menjelaskan, menafsirkan, memberi contoh, atau membandingkan informasi.
+    kata_kerja:
+      - menjelaskan
+      - menggambarkan
+      - mengelompokkan
+      - menggeneralisasi
+      - menginterpretasikan
+      - mengklasifikasikan
+      - mengonversi
+      - merangkum
+      - menafsirkan
+      - menyimpulkan
+      - memperkirakan
+      - memparafrasakan
+      - memberi contoh
+      - menjabarkan
+    contoh:
+      - Mahasiswa mampu menjelaskan fungsi setiap lapisan pada model jaringan TCP/IP.
+
+  C3:
+    urutan: 3
+    nama: Menerapkan
+    deskripsi: Menggunakan konsep, metode, aturan, atau prosedur dalam situasi tertentu.
+    kata_kerja:
+      - menghitung
+      - mengimplementasikan
+      - mengonfigurasi
+      - mengoperasikan
+      - menggunakan
+      - menjalankan
+      - melaksanakan
+      - mempraktikkan
+      - mendemonstrasikan
+      - menerapkan
+      - menyelesaikan
+      - mensimulasikan
+      - menentukan
+      - mengeksekusi
+      - melakukan prosedur
+    contoh:
+      - Mahasiswa mampu mengonfigurasi access control list sesuai skenario jaringan yang diberikan.
+
+  C4:
+    urutan: 4
+    nama: Menganalisis
+    deskripsi: Memecah informasi menjadi bagian, menemukan hubungan, pola, penyebab, atau struktur yang mendasarinya.
+    kata_kerja:
+      - menganalisis
+      - mendeteksi
+      - mendiagnosis
+      - mengatribusikan
+      - menginvestigasi
+      - mengorganisasikan
+      - menguraikan
+      - menelaah
+      - memeriksa
+      - memetakan
+      - menemukan hubungan
+      - mengidentifikasi pola
+      - mengidentifikasi penyebab
+      - membedakan komponen
+      - menguji hubungan
+    contoh:
+      - Mahasiswa mampu menganalisis log firewall untuk mengidentifikasi pola serangan jaringan.
+
+  C5:
+    urutan: 5
+    nama: Mengevaluasi
+    deskripsi: Membuat pertimbangan berdasarkan kriteria dan standar yang dinyatakan secara jelas.
+    kata_kerja:
+      - membenarkan
+      - membuktikan
+      - mengevaluasi
+      - mengkritik
+      - memutuskan
+      - memvalidasi
+      - memverifikasi
+      - menilai
+      - menimbang
+      - merekomendasikan
+      - mempertahankan argumen
+      - memberikan argumentasi
+      - membuat justifikasi
+      - menguji berdasarkan kriteria
+      - menyeleksi berdasarkan kriteria
+    contoh:
+      - Mahasiswa mampu mengevaluasi rancangan keamanan jaringan berdasarkan standar dan kebutuhan organisasi.
+
+  C6:
+    urutan: 6
+    nama: Mencipta
+    deskripsi: Menggabungkan unsur untuk membentuk produk, rancangan, model, atau solusi baru yang koheren.
+    kata_kerja:
+      - mencipta
+      - menciptakan
+      - membangun
+      - mengembangkan
+      - menghasilkan
+      - mengintegrasikan
+      - mengombinasikan
+      - mengonstruksi
+      - memodifikasi
+      - memproduksi
+      - memprogram
+      - merancang
+      - merekayasa
+      - merencanakan
+      - merumuskan
+      - menyusun
+    contoh:
+      - Mahasiswa mampu merancang solusi keamanan jaringan yang memenuhi kebutuhan organisasi.
+
+kata_kerja_tidak_terukur:
+  - kata: memahami
+    alasan: Tidak menunjukkan perilaku yang dapat diamati secara langsung.
+  - kata: mengetahui
+    alasan: Tidak menunjukkan bukti performa yang harus dihasilkan mahasiswa.
+  - kata: mengerti
+    alasan: Tidak menunjukkan perilaku yang dapat diamati secara langsung.
+  - kata: mempelajari
+    alasan: Menjelaskan proses belajar, bukan hasil belajar yang dapat dinilai.
+  - kata: mengenal
+    alasan: Tidak menjelaskan kedalaman kemampuan atau bukti performa.
+  - kata: menguasai
+    alasan: Terlalu luas jika tidak disertai perilaku dan kriteria yang dapat diamati.
+  - kata: menyadari
+    alasan: Kondisi internal yang sulit diukur tanpa indikator perilaku.
+  - kata: menghayati
+    alasan: Kondisi internal yang memerlukan indikator perilaku afektif yang lebih spesifik.
+  - kata: memiliki wawasan
+    alasan: Tidak menyatakan tindakan atau produk yang dapat dinilai.
+  - kata: meningkatkan pemahaman
+    alasan: Menyatakan perubahan internal tanpa bukti performa yang jelas.
+
+kata_kerja_ambigu:
+  - kata: mengidentifikasi
+    kemungkinan_level: [C1, C4]
+    petunjuk: C1 untuk mengenali fakta atau objek; C4 jika digunakan untuk menemukan pola, hubungan, atau penyebab.
+  - kata: membandingkan
+    kemungkinan_level: [C2, C4]
+    petunjuk: C2 untuk menjelaskan persamaan dan perbedaan; C4 jika perbandingan dipakai untuk mengurai struktur atau menentukan hubungan.
+  - kata: membedakan
+    kemungkinan_level: [C2, C4]
+    petunjuk: C2 untuk membedakan ciri langsung; C4 untuk memilah bagian berdasarkan struktur atau hubungan.
+  - kata: menentukan
+    kemungkinan_level: [C3, C5]
+    petunjuk: C3 untuk memperoleh jawaban dengan prosedur; C5 jika keputusan dibuat berdasarkan kriteria atau standar.
+  - kata: memilih
+    kemungkinan_level: [C1, C3, C5]
+    petunjuk: Level bergantung pada apakah pilihan berupa pengenalan, penerapan prosedur, atau keputusan berdasarkan kriteria.
+  - kata: menguji
+    kemungkinan_level: [C3, C4, C5]
+    petunjuk: C3 untuk menjalankan prosedur uji, C4 untuk menemukan hubungan, dan C5 untuk menilai terhadap kriteria.
+  - kata: membuat
+    kemungkinan_level: [C3, C6]
+    petunjuk: C3 jika mengikuti contoh atau prosedur baku; C6 jika menghasilkan rancangan atau produk baru.
+  - kata: menyusun
+    kemungkinan_level: [C3, C6]
+    petunjuk: C3 jika mengikuti format baku; C6 jika mengintegrasikan unsur menjadi produk atau solusi baru.
+  - kata: menghasilkan
+    kemungkinan_level: [C3, C6]
+    petunjuk: C3 jika hasil diperoleh dengan prosedur baku; C6 jika hasilnya merupakan kreasi atau solusi baru.
+  - kata: memecahkan
+    kemungkinan_level: [C3, C4, C5]
+    petunjuk: Level ditentukan oleh kompleksitas masalah, kebutuhan analisis, dan penggunaan kriteria keputusan.
+  - kata: melakukan
+    kemungkinan_level: [C3, C4, C5]
+    petunjuk: Level ditentukan oleh objek tindakannya; misalnya melakukan konfigurasi (C3), analisis (C4), atau evaluasi berdasarkan kriteria (C5).
+
+frasa_pembuka_diabaikan:
+  - mampu
+  - mahasiswa mampu
+  - mahasiswa dapat
+  - peserta didik mampu
+  - setelah mengikuti perkuliahan mahasiswa mampu

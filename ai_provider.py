@@ -54,12 +54,22 @@ def muat_konfigurasi() -> dict:
     return {"provider": provider, "api_key": api_key, "base_url": base_url, "model": model}
 
 
-def panggil(system: str, user: str, *, max_tokens: int = 8000, temperature: float = 0.4) -> str:
+def panggil(
+    system: str,
+    user: str,
+    *,
+    max_tokens: int = 8000,
+    temperature: float = 0.4,
+    response_format: dict | None = None,
+) -> str:
     """Kirim prompt ke provider yang dikonfigurasi, kembalikan teks jawaban."""
     cfg = muat_konfigurasi()
     if cfg["provider"] == "anthropic":
         return _panggil_anthropic(system, user, cfg, max_tokens, temperature)
-    return _panggil_openai(system, user, cfg, max_tokens, temperature)
+    return _panggil_openai(
+        system, user, cfg, max_tokens, temperature,
+        response_format=response_format,
+    )
 
 
 def _panggil_anthropic(system, user, cfg, max_tokens, temperature) -> str:
@@ -93,24 +103,33 @@ def _panggil_anthropic(system, user, cfg, max_tokens, temperature) -> str:
     return teks
 
 
-def _panggil_openai(system, user, cfg, max_tokens, temperature) -> str:
+def _panggil_openai(
+    system, user, cfg, max_tokens, temperature, response_format=None
+) -> str:
     url = cfg["base_url"] or DEFAULT_OPENAI_URL
     headers = {"content-type": "application/json"}
     if cfg["api_key"]:
         headers["authorization"] = f"Bearer {cfg['api_key']}"
+    payload = {
+        "model": cfg["model"],
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+    }
+    if response_format is not None:
+        payload["response_format"] = response_format
+        # OpenRouter dapat memilih beberapa endpoint untuk satu model.
+        # Batasi ke endpoint yang benar-benar mendukung parameter schema.
+        if "openrouter.ai" in url.lower():
+            payload["provider"] = {"require_parameters": True}
     try:
         r = requests.post(
             url,
             headers=headers,
-            json={
-                "model": cfg["model"],
-                "max_tokens": max_tokens,
-                "temperature": temperature,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-            },
+            json=payload,
             timeout=120,
         )
     except requests.RequestException as x:

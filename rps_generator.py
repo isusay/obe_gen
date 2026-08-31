@@ -23,6 +23,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm
 from docx.table import _Cell
 
+import kko_parser
+
 BASE = Path(__file__).resolve().parent
 TEMPLATE = BASE / "template" / "RPS_base.docx"
 REF = BASE / "data"
@@ -38,6 +40,12 @@ MENIT_TATAP_MUKA = 50   # per SKS teori, per minggu
 MENIT_TERSTRUKTUR = 60  # per SKS teori, per minggu
 MENIT_MANDIRI = 60      # per SKS teori, per minggu
 MENIT_PRAKTIKUM = 170   # per SKS praktikum, per minggu
+
+JABATAN_PENGESAH = (
+    "Ketua Penjamu Fakultas",
+    "Dekan Fakultas",
+    "Ketua Penjamu Rektorat",
+)
 
 
 # --------------------------------------------------------------------------
@@ -102,22 +110,28 @@ def _cari_file_ttd(nama: str, urutan: int, ttd_path: str | Path | None = None) -
     if not folder_ttd.exists():
         return None
 
-    # 1. Cek berdasarkan urutan: data/ttd/pengesah_1.png
-    p_urutan = folder_ttd / f"pengesah_{urutan}.png"
-    if p_urutan.exists():
-        return p_urutan
+    ekstensi_gambar = (".png", ".jpg", ".jpeg")
 
-    # 2. Cek berdasarkan nama persis: data/ttd/Taufik Nurhidayat, S.Kom., M.Kom.png
-    p_nama = folder_ttd / f"{nama}.png"
-    if p_nama.exists():
-        return p_nama
+    # 1. Cek berdasarkan posisi jabatan: data/ttd/ttd_p1.jpeg, dst.
+    for nama_dasar in (f"ttd_p{urutan}", f"pengesah_{urutan}"):
+        for ekstensi in ekstensi_gambar:
+            p_urutan = folder_ttd / f"{nama_dasar}{ekstensi}"
+            if p_urutan.exists():
+                return p_urutan
 
-    # 3. Cek berdasarkan nama tanpa gelar: data/ttd/Taufik Nurhidayat.png
+    # 2. Cek berdasarkan nama persis dan beberapa format gambar umum.
+    for ekstensi in ekstensi_gambar:
+        p_nama = folder_ttd / f"{nama}{ekstensi}"
+        if p_nama.exists():
+            return p_nama
+
+    # 3. Cek berdasarkan nama tanpa gelar.
     nama_bersih = re.sub(r"[,.].*", "", nama).strip()
     if nama_bersih:
-        p_bersih = folder_ttd / f"{nama_bersih}.png"
-        if p_bersih.exists():
-            return p_bersih
+        for ekstensi in ekstensi_gambar:
+            p_bersih = folder_ttd / f"{nama_bersih}{ekstensi}"
+            if p_bersih.exists():
+                return p_bersih
 
     return None
 
@@ -142,7 +156,13 @@ def set_teks_paragraf_terakhir(tc, teks: str, doc_table=None, urutan: int = 1, t
         t.set(qn("xml:space"), "preserve")
         r.append(t)
 
-    # Cek dan sisipkan gambar TTD (.png) jika ada
+    # Hapus gambar contoh/lama yang mungkin masih tertanam di template.
+    for drawing in tc.findall(".//" + qn("w:drawing")):
+        induk = drawing.getparent()
+        if induk is not None:
+            induk.remove(drawing)
+
+    # Cek dan sisipkan gambar TTD jika ada.
     file_ttd = _cari_file_ttd(teks, urutan, ttd_path)
     if file_ttd and doc_table is not None:
         try:
@@ -257,11 +277,22 @@ def peta_cpl_lokal(daftar_cpl: list[str]) -> dict[str, str]:
     return {kode: f"CPL{i:02d}" for i, kode in enumerate(daftar_cpl, 1)}
 
 
+def muat_pengesahan_prodi(kode_prodi: str) -> list:
+    """Ambil nama pengesah terbaru dari halaman/data Kelola Prodi."""
+    path = REF / "prodi" / f"{kode_prodi}.yaml"
+    if not path.exists():
+        return []
+    data = yaml.safe_load(path.read_text(encoding="utf8")) or {}
+    pengesahan = data.get("pengesahan", [])
+    return pengesahan if isinstance(pengesahan, list) else []
+
+
 # --------------------------------------------------------------------------
 # Pengisian dokumen
 # --------------------------------------------------------------------------
 def isi_identitas(doc, s, cpl_ref, bk_ref, lokal):
-    tbl = doc.tables[T_IDENT]._tbl
+    tabel_docx = doc.tables[T_IDENT]
+    tbl = tabel_docx._tbl
     trs = tbl.tr_lst
     sks_t, sks_p = s["sks_teori"], s["sks_praktikum"]
     sks = sks_t + sks_p
@@ -278,15 +309,23 @@ def isi_identitas(doc, s, cpl_ref, bk_ref, lokal):
     set_cell(c[1], ["Dosen Pengampu", s["dosen_pengampu"]])
     set_cell(c[2], ["Bentuk Pembelajaran", s["bentuk_pembelajaran"]])
 
+    c = cells(trs[2])
+    for i, jabatan in enumerate(JABATAN_PENGESAH, 1):
+        set_cell(c[i], [jabatan])
+
     c = cells(trs[3])
-    for i, item in enumerate(s["pengesahan"], 1):
+    daftar_pengesahan = s.get("pengesahan", []) or []
+    for i in range(1, len(JABATAN_PENGESAH) + 1):
+        item = daftar_pengesahan[i - 1] if len(daftar_pengesahan) >= i else ""
         if isinstance(item, dict):
             nama = item.get("nama", "")
             ttd_custom = item.get("ttd")
         else:
             nama = str(item)
             ttd_custom = None
-        set_teks_paragraf_terakhir(c[i], nama, doc_table=tbl, urutan=i, ttd_path=ttd_custom)
+        set_teks_paragraf_terakhir(
+            c[i], nama, doc_table=tabel_docx, urutan=i, ttd_path=ttd_custom
+        )
 
     # --- CPL (dinomori ulang secara lokal) ---
     blok = blok_baris(tbl, ROW_CPL, len(s["cpl"]))
@@ -302,7 +341,8 @@ def isi_identitas(doc, s, cpl_ref, bk_ref, lokal):
     blok = blok_baris(tbl, ROW_CPMK + geser, len(s["cpmk"]))
     for tr, item in zip(blok, s["cpmk"]):
         ref = ",".join(lokal[k].replace("CPL", "") for k in item["cpl"])
-        bloom = ",".join(item.get("bloom", []))
+        target = str(item.get("level_target", "")).strip()
+        bloom = target if target else ",".join(item.get("bloom", []))
         c = cells(tr)
         set_cell(c[1], [item["id"]])
         set_cell(c[2], [f"{item['deskripsi'].rstrip()} ({ref})({bloom})"])
@@ -388,7 +428,11 @@ def isi_mingguan(doc, s, lokal):
 def buat_rps(path_spec: Path, keluaran: Path | None = None) -> Path:
     s = yaml.safe_load(path_spec.read_text(encoding="utf8"))
     periksa(s, path_spec.name)
-    cpl_ref, bk_ref = muat_referensi(s.get("prodi", "ti"))
+    kode_prodi = s.get("prodi", "ti")
+    pengesahan_prodi = muat_pengesahan_prodi(kode_prodi)
+    if pengesahan_prodi:
+        s["pengesahan"] = pengesahan_prodi
+    cpl_ref, bk_ref = muat_referensi(kode_prodi)
     lokal = peta_cpl_lokal(s["cpl"])
 
     doc = Document(str(TEMPLATE))
@@ -406,6 +450,396 @@ def buat_rps(path_spec: Path, keluaran: Path | None = None) -> Path:
 # --------------------------------------------------------------------------
 class Galat(Exception):
     pass
+
+
+def temukan_kata_tidak_terukur(s: dict) -> list[dict]:
+    """Temukan kata/frasa tidak terukur pada rumusan hasil belajar RPS."""
+    temuan: list[dict] = []
+    kamus = kko_parser.muat_kamus()
+
+    def periksa_teks(komponen: str, identitas: str, teks: object) -> None:
+        teks = str(teks or "").strip()
+        if not teks:
+            return
+        hasil = kko_parser.parse_kko(teks, kamus=kamus)
+        sudah_dilaporkan: set[str] = set()
+        for item in hasil["tidak_terukur"]:
+            kata = item["kata_kerja"]
+            if kata in sudah_dilaporkan:
+                continue
+            sudah_dilaporkan.add(kata)
+            temuan.append({
+                "komponen": komponen,
+                "identitas": identitas,
+                "lokasi": f"{komponen} {identitas}".strip(),
+                "teks": teks,
+                "kata_kerja": kata,
+                "alasan": item["alasan"],
+            })
+
+    for nomor, cpmk in enumerate(s.get("cpmk", []), 1):
+        periksa_teks("CPMK", str(cpmk.get("id", nomor)), cpmk.get("deskripsi"))
+
+    for nomor, sub in enumerate(s.get("sub_cpmk", []), 1):
+        periksa_teks("Sub-CPMK", str(sub.get("id", nomor)), sub.get("deskripsi"))
+
+    for nomor_minggu, minggu in enumerate(s.get("mingguan", []), 1):
+        identitas_minggu = minggu.get("minggu", nomor_minggu)
+        indikator = minggu.get("indikator", [])
+        if isinstance(indikator, str):
+            indikator = [indikator]
+        for nomor_indikator, teks in enumerate(indikator or [], 1):
+            periksa_teks(
+                "Indikator",
+                f"minggu {identitas_minggu}.{nomor_indikator}",
+                teks,
+            )
+
+    return temuan
+
+
+def bandingkan_level_kko(s: dict) -> list[dict]:
+    """Bandingkan KKO utama CPMK/Sub-CPMK dengan ``level_target``.
+
+    Fungsi mengembalikan seluruh status agar nanti dapat ditampilkan di UI.
+    Hanya status ``tidak_sesuai`` yang menjadi galat pada validator utama.
+    """
+    hasil_perbandingan: list[dict] = []
+    kamus = kko_parser.muat_kamus()
+    level_valid = {f"C{i}" for i in range(1, 7)}
+
+    def periksa_item(komponen: str, nomor: int, item: dict) -> None:
+        identitas = str(item.get("id", nomor))
+        lokasi = f"{komponen} {identitas}"
+        teks = str(item.get("deskripsi", "") or "").strip()
+        domain = str(item.get("domain", "kognitif") or "").strip().lower()
+        target = str(item.get("level_target", "") or "").strip().upper()
+        dasar = {
+            "komponen": komponen,
+            "identitas": identitas,
+            "lokasi": lokasi,
+            "teks": teks,
+            "domain": domain,
+            "level_target": target,
+            "kata_kerja": None,
+            "level_terdeteksi": None,
+            "kemungkinan_level": [],
+        }
+
+        utama = kko_parser.parse_kko(teks, kamus=kamus)["kko_utama"]
+        rincian = {
+            **dasar,
+            "kata_kerja": utama["kata_kerja"] if utama else None,
+            "level_terdeteksi": utama["level"] if utama else None,
+            "kemungkinan_level": utama["kemungkinan_level"] if utama else [],
+        }
+        if utama and utama["kategori"] == "tidak_terukur":
+            status = "kata_tidak_terukur"
+        elif not target:
+            status = "target_belum_ditentukan"
+        elif domain != "kognitif" or target not in level_valid:
+            status = "tidak_dapat_dibandingkan"
+        elif utama is None:
+            status = "kko_tidak_ditemukan"
+        elif utama["kategori"] == "ambigu":
+            status = (
+                "perlu_konfirmasi"
+                if target in utama["kemungkinan_level"]
+                else "tidak_sesuai"
+            )
+        else:
+            status = "sesuai" if utama["level"] == target else "tidak_sesuai"
+        hasil_perbandingan.append({**rincian, "status": status})
+
+    for nomor, cpmk in enumerate(s.get("cpmk", []), 1):
+        periksa_item("CPMK", nomor, cpmk)
+    for nomor, sub in enumerate(s.get("sub_cpmk", []), 1):
+        refs = sub.get("cpmk", []) or []
+        deskripsi = kko_parser.normalisasi_teks(sub.get("deskripsi", ""))
+        if not refs and re.match(
+                r"^(uts|uas|ujian tengah semester|ujian akhir semester)\b", deskripsi):
+            continue
+        periksa_item("Sub-CPMK", nomor, sub)
+
+    return hasil_perbandingan
+
+
+def periksa_hubungan_capaian(s: dict) -> list[dict]:
+    """Periksa rantai referensi CPMK -> Sub-CPMK -> indikator mingguan."""
+    temuan: list[dict] = []
+
+    def nomor_cpmk(nilai: object) -> str:
+        return re.sub(r"^CPMK", "", str(nilai or "").strip(), flags=re.IGNORECASE)
+
+    def tambah(kode: str, lokasi: str, pesan: str, **rincian: object) -> None:
+        temuan.append({
+            "kode": kode,
+            "lokasi": lokasi,
+            "pesan": pesan,
+            **rincian,
+        })
+
+    cpmk_list = s.get("cpmk", []) or []
+    sub_list = s.get("sub_cpmk", []) or []
+    cpmk_map = {
+        nomor_cpmk(item.get("id", nomor)): item
+        for nomor, item in enumerate(cpmk_list, 1)
+    }
+    cakupan_cpmk: dict[str, set[str]] = {nomor: set() for nomor in cpmk_map}
+    sub_reguler: list[dict] = []
+
+    for nomor, sub in enumerate(sub_list, 1):
+        identitas = str(sub.get("id", f"Sub-CPMK{nomor}"))
+        deskripsi_normal = kko_parser.normalisasi_teks(sub.get("deskripsi", ""))
+        refs = {nomor_cpmk(x) for x in (sub.get("cpmk", []) or []) if nomor_cpmk(x)}
+        ujian_legacy = not refs and bool(re.match(
+            r"^(uts|uas|ujian tengah semester|ujian akhir semester)\b",
+            deskripsi_normal,
+        ))
+        if ujian_legacy:
+            continue
+
+        item = {
+            "id": identitas,
+            "deskripsi": str(sub.get("deskripsi", "") or "").strip(),
+            "deskripsi_normal": deskripsi_normal,
+            "cpmk": refs,
+        }
+        sub_reguler.append(item)
+        if not refs:
+            tambah(
+                "sub_tanpa_cpmk",
+                f"Sub-CPMK {identitas}",
+                "tidak merujuk CPMK mana pun",
+                sub_cpmk=identitas,
+            )
+        for ref in refs:
+            if ref in cakupan_cpmk:
+                cakupan_cpmk[ref].add(identitas)
+
+    for nomor, sub_ids in cakupan_cpmk.items():
+        if sub_ids:
+            continue
+        identitas = str(cpmk_map[nomor].get("id", f"CPMK{nomor}"))
+        tambah(
+            "cpmk_tanpa_sub",
+            f"CPMK {identitas}",
+            "belum dijabarkan oleh Sub-CPMK mana pun",
+            cpmk=identitas,
+        )
+
+    sub_dari_id = {item["id"].casefold(): item for item in sub_reguler}
+    sub_dari_deskripsi: dict[str, list[dict]] = {}
+    for item in sub_reguler:
+        if item["deskripsi_normal"]:
+            sub_dari_deskripsi.setdefault(item["deskripsi_normal"], []).append(item)
+
+    sub_dipakai: set[str] = set()
+    for nomor, minggu in enumerate(s.get("mingguan", []) or [], 1):
+        if minggu.get("ujian"):
+            continue
+        minggu_ke = minggu.get("minggu", nomor)
+        lokasi = f"Minggu {minggu_ke}"
+        referensi = str(minggu.get("sub_cpmk", "") or "").strip()
+        kandidat: list[dict] = []
+        if referensi.casefold() in sub_dari_id:
+            kandidat = [sub_dari_id[referensi.casefold()]]
+        else:
+            kandidat = sub_dari_deskripsi.get(
+                kko_parser.normalisasi_teks(referensi), []
+            )
+
+        sub_terpilih = None
+        if not referensi:
+            tambah(
+                "minggu_tanpa_sub",
+                lokasi,
+                "belum merujuk Sub-CPMK",
+                minggu=minggu_ke,
+            )
+        elif not kandidat:
+            tambah(
+                "referensi_sub_tidak_dikenal",
+                lokasi,
+                f"referensi Sub-CPMK '{referensi}' tidak ditemukan",
+                minggu=minggu_ke,
+                referensi=referensi,
+            )
+        elif len(kandidat) > 1:
+            daftar_id = ", ".join(item["id"] for item in kandidat)
+            tambah(
+                "referensi_sub_ambigu",
+                lokasi,
+                f"referensi Sub-CPMK cocok dengan beberapa butir: {daftar_id}",
+                minggu=minggu_ke,
+                referensi=referensi,
+            )
+        else:
+            sub_terpilih = kandidat[0]
+            sub_dipakai.add(sub_terpilih["id"])
+
+        if sub_terpilih is not None:
+            cpmk_minggu = {
+                nomor_cpmk(x) for x in (minggu.get("cpmk", []) or []) if nomor_cpmk(x)
+            }
+            if cpmk_minggu != sub_terpilih["cpmk"]:
+                daftar_minggu = ", ".join(f"CPMK{x}" for x in sorted(cpmk_minggu)) or "-"
+                daftar_sub = ", ".join(
+                    f"CPMK{x}" for x in sorted(sub_terpilih["cpmk"])
+                ) or "-"
+                tambah(
+                    "cpmk_minggu_tidak_konsisten",
+                    lokasi,
+                    f"CPMK mingguan [{daftar_minggu}] tidak konsisten dengan "
+                    f"{sub_terpilih['id']} [{daftar_sub}]",
+                    minggu=minggu_ke,
+                    sub_cpmk=sub_terpilih["id"],
+                )
+
+        indikator = minggu.get("indikator", [])
+        if isinstance(indikator, str):
+            indikator = [indikator]
+        indikator_terisi = [str(x).strip() for x in (indikator or []) if str(x).strip()]
+        if not indikator_terisi:
+            tambah(
+                "minggu_tanpa_indikator",
+                lokasi,
+                "minimal satu indikator wajib diisi",
+                minggu=minggu_ke,
+            )
+
+    for item in sub_reguler:
+        if item["id"] in sub_dipakai:
+            continue
+        tambah(
+            "sub_tidak_dipakai",
+            f"Sub-CPMK {item['id']}",
+            "belum digunakan dalam rencana mingguan",
+            sub_cpmk=item["id"],
+        )
+
+    return temuan
+
+
+def buat_laporan_mutu_kko(s: dict) -> dict:
+    """Buat laporan terstruktur untuk panel Validasi Mutu KKO."""
+    temuan_panel: list[dict] = []
+
+    def tambah(severity: str, lokasi: str, pesan: str, kode: str) -> None:
+        temuan_panel.append({
+            "severity": severity,
+            "lokasi": lokasi,
+            "pesan": pesan,
+            "kode": kode,
+        })
+
+    try:
+        tidak_terukur = temukan_kata_tidak_terukur(s)
+        alasan_tidak_terukur = {
+            item["lokasi"]: item for item in tidak_terukur
+        }
+        perbandingan = bandingkan_level_kko(s)
+    except kko_parser.KamusKKOError as x:
+        return {
+            "status": "gagal",
+            "ringkasan": {"sesuai": 0, "peringatan": 0, "error": 1, "total": 0},
+            "hasil_level": [],
+            "temuan": [{
+                "severity": "error",
+                "lokasi": "Validator KKO",
+                "pesan": str(x),
+                "kode": "kamus_tidak_tersedia",
+            }],
+        }
+
+    for item in perbandingan:
+        status = item["status"]
+        kata = item["kata_kerja"] or "-"
+        kandidat = "/".join(item["kemungkinan_level"]) or "-"
+        target = item["level_target"] or "-"
+        if status == "tidak_sesuai":
+            tambah(
+                "error", item["lokasi"],
+                f"KKO utama '{kata}' terdeteksi {kandidat}, tidak sesuai target {target}.",
+                status,
+            )
+        elif status == "kata_tidak_terukur":
+            rincian = alasan_tidak_terukur.get(item["lokasi"], {})
+            alasan = rincian.get("alasan", "Tidak dapat diamati secara langsung.")
+            tambah("error", item["lokasi"], f"KKO '{kata}' tidak terukur: {alasan}", status)
+        elif status == "tidak_dapat_dibandingkan":
+            tambah(
+                "error", item["lokasi"],
+                f"Domain '{item['domain']}' atau target '{target}' tidak didukung.",
+                status,
+            )
+        elif status == "target_belum_ditentukan":
+            tambahan = " KKO juga belum ditemukan." if not item["kata_kerja"] else ""
+            tambah(
+                "warning", item["lokasi"],
+                f"Level target belum ditentukan.{tambahan}",
+                status,
+            )
+        elif status == "kko_tidak_ditemukan":
+            tambah(
+                "warning", item["lokasi"],
+                "KKO utama belum ditemukan dalam rumusan.",
+                status,
+            )
+        elif status == "perlu_konfirmasi":
+            tambah(
+                "warning", item["lokasi"],
+                f"KKO '{kata}' ambigu ({kandidat}); target {target} perlu dikonfirmasi dari konteks.",
+                status,
+            )
+
+    lokasi_perbandingan = {item["lokasi"] for item in perbandingan}
+    for item in tidak_terukur:
+        if item["lokasi"] in lokasi_perbandingan:
+            continue
+        tambah(
+            "error", item["lokasi"],
+            f"KKO '{item['kata_kerja']}' tidak terukur: {item['alasan']}",
+            "kata_tidak_terukur",
+        )
+
+    kamus = kko_parser.muat_kamus()
+    for nomor_minggu, minggu in enumerate(s.get("mingguan", []) or [], 1):
+        if minggu.get("ujian"):
+            continue
+        minggu_ke = minggu.get("minggu", nomor_minggu)
+        indikator = minggu.get("indikator", [])
+        if isinstance(indikator, str):
+            indikator = [indikator]
+        for nomor_indikator, teks in enumerate(indikator or [], 1):
+            lokasi = f"Indikator minggu {minggu_ke}.{nomor_indikator}"
+            if lokasi in {x["lokasi"] for x in tidak_terukur}:
+                continue
+            if not kko_parser.parse_kko(teks, kamus=kamus)["kko_utama"]:
+                tambah(
+                    "warning", lokasi,
+                    f"KKO belum dikenali pada rumusan: {str(teks).strip()}",
+                    "kko_indikator_tidak_ditemukan",
+                )
+
+    for item in periksa_hubungan_capaian(s):
+        tambah("error", item["lokasi"], item["pesan"], item["kode"])
+
+    jumlah_error = sum(x["severity"] == "error" for x in temuan_panel)
+    jumlah_warning = sum(x["severity"] == "warning" for x in temuan_panel)
+    jumlah_sesuai = sum(x["status"] == "sesuai" for x in perbandingan)
+    status_panel = "gagal" if jumlah_error else ("peringatan" if jumlah_warning else "lulus")
+    return {
+        "status": status_panel,
+        "ringkasan": {
+            "sesuai": jumlah_sesuai,
+            "peringatan": jumlah_warning,
+            "error": jumlah_error,
+            "total": len(perbandingan),
+        },
+        "hasil_level": perbandingan,
+        "temuan": temuan_panel,
+    }
 
 
 def periksa(s: dict, nama: str):
@@ -433,10 +867,49 @@ def periksa(s: dict, nama: str):
     if not s["sub_cpmk"]:
         e.append("minimal harus ada satu Sub-CPMK")
 
+    try:
+        for item in temukan_kata_tidak_terukur(s):
+            pesan = (
+                f"{item['lokasi']}: kata/frasa tidak terukur "
+                f"'{item['kata_kerja']}'"
+            )
+            if item["alasan"]:
+                pesan += f": {item['alasan']}"
+            e.append(pesan)
+    except kko_parser.KamusKKOError as x:
+        e.append(f"validator KKO tidak dapat dijalankan: {x}")
+
+    try:
+        for item in bandingkan_level_kko(s):
+            if item["status"] != "tidak_sesuai":
+                continue
+            if item["level_terdeteksi"]:
+                deteksi = item["level_terdeteksi"]
+            else:
+                deteksi = "/".join(item["kemungkinan_level"]) or "tidak diketahui"
+            e.append(
+                f"{item['lokasi']}: KKO utama '{item['kata_kerja']}' "
+                f"terdeteksi {deteksi}, tidak sesuai level_target "
+                f"{item['level_target']}"
+            )
+    except kko_parser.KamusKKOError as x:
+        pesan = f"validator KKO tidak dapat dijalankan: {x}"
+        if pesan not in e:
+            e.append(pesan)
+
+    for item in periksa_hubungan_capaian(s):
+        e.append(f"{item['lokasi']}: {item['pesan']}")
+
     id_cpmk = {c["id"] for c in s["cpmk"]}
     if len(id_cpmk) != len(s["cpmk"]):
         e.append("ID CPMK tidak boleh duplikat")
     for c in s["cpmk"]:
+        domain = str(c.get("domain", "")).strip().lower()
+        level_target = str(c.get("level_target", "")).strip().upper()
+        if domain and domain != "kognitif":
+            e.append(f"{c['id']} memiliki domain yang belum didukung: {domain}")
+        if level_target and level_target not in {f"C{i}" for i in range(1, 7)}:
+            e.append(f"{c['id']} memiliki level_target tidak valid: {level_target}")
         for k in c["cpl"]:
             if k not in s["cpl"]:
                 e.append(f"{c['id']} merujuk {k} yang tidak dibebankan pada MK ini")
@@ -449,6 +922,12 @@ def periksa(s: dict, nama: str):
     if len(id_sub_cpmk) != len(s["sub_cpmk"]):
         e.append("ID Sub-CPMK tidak boleh duplikat")
     for sc in s["sub_cpmk"]:
+        domain = str(sc.get("domain", "")).strip().lower()
+        level_target = str(sc.get("level_target", "")).strip().upper()
+        if domain and domain != "kognitif":
+            e.append(f"{sc['id']} memiliki domain yang belum didukung: {domain}")
+        if level_target and level_target not in {f"C{i}" for i in range(1, 7)}:
+            e.append(f"{sc['id']} memiliki level_target tidak valid: {level_target}")
         for k in sc.get("cpmk", []):
             if f"CPMK{str(k).replace('CPMK','')}" not in id_cpmk:
                 e.append(f"{sc['id']} merujuk CPMK{k} yang tidak ada")
@@ -463,12 +942,6 @@ def periksa(s: dict, nama: str):
         for k in m.get("cpl", []):
             if k not in s["cpl"]:
                 e.append(f"minggu {m['minggu']} merujuk {k} yang tidak dibebankan")
-        ref_sub = m.get("sub_cpmk")
-        if (not m.get("ujian") and isinstance(ref_sub, str)
-                and ref_sub.startswith("Sub-CPMK") and ref_sub not in id_sub_cpmk):
-            e.append(f"minggu {m['minggu']} merujuk Sub-CPMK yang tidak ada: "
-                     f"{ref_sub}")
-
     if e:
         raise Galat(f"{nama}:\n  - " + "\n  - ".join(e))
 

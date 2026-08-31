@@ -1,6 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Edit MK Matriks — {{ mk.kode_mk }}{% endblock %}
 {% block content %}
+<style>
+  .mapping-options {
+    display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.4rem; max-height:180px;
+    overflow-y:auto; padding:.6rem; border:1px solid var(--border); border-radius:6px;
+    background:var(--bg);
+  }
+  .mapping-option {
+    font-size:.8rem; display:flex; align-items:center; gap:.3rem; background:var(--card);
+    border:1px solid var(--border); padding:.25rem .5rem; border-radius:4px; cursor:pointer;
+  }
+  .mapping-option:hover, .mapping-option:focus-within {
+    border-color:var(--accent); color:var(--accent);
+  }
+  .mapping-tooltip {
+    position:fixed; z-index:1000; max-width:min(440px, calc(100vw - 2rem));
+    padding:.55rem .7rem; border-radius:7px; border:1px solid var(--border);
+    background:var(--card); color:var(--fg); box-shadow:0 8px 24px rgba(0,0,0,.18);
+    font-size:.78rem; line-height:1.45; pointer-events:none;
+  }
+  .mapping-tooltip[hidden] { display:none; }
+</style>
 <div class="page-head">
   <h2>Edit Mata Kuliah: {{ mk.kode_mk }} - {{ mk.nama_mk }}</h2>
   <p><a class="plain" href="{{ url_for('prodi_detail', kode=kode) }}">&larr; {{ nama_prodi }}</a> / Matriks Kurikulum</p>
@@ -41,10 +62,12 @@
 
     <div style="margin-top:1.2rem;">
       <label style="font-weight:600; font-size:.85rem;">Pemetaan CPL Prodi yang Dibebankan:</label>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.4rem; max-height:180px; overflow-y:auto; padding:.6rem; border:1px solid var(--border); border-radius:6px; background:var(--bg);">
+      <div class="mapping-options">
         {% for c in cpl_semua %}
-          <label style="font-size:.8rem; display:flex; align-items:center; gap:.3rem; background:var(--card); border:1px solid var(--border); padding:.25rem .5rem; border-radius:4px; cursor:pointer;">
-            <input type="checkbox" name="cpl" value="{{ c.kode }}" {% if c.kode in cpl_terpilih %}checked{% endif %}> {{ c.kode }}
+          <label class="mapping-option" data-tooltip="{{ c.teks }}">
+            <input type="checkbox" name="cpl" value="{{ c.kode }}"
+                   aria-label="{{ c.kode }} — {{ c.teks }}"
+                   {% if c.kode in cpl_terpilih %}checked{% endif %}> {{ c.kode }}
           </label>
         {% endfor %}
       </div>
@@ -52,10 +75,12 @@
 
     <div style="margin-top:1.2rem;">
       <label style="font-weight:600; font-size:.85rem;">Pemetaan Bahan Kajian (BK):</label>
-      <div style="display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.4rem; max-height:180px; overflow-y:auto; padding:.6rem; border:1px solid var(--border); border-radius:6px; background:var(--bg);">
+      <div class="mapping-options">
         {% for b in bk_semua %}
-          <label style="font-size:.8rem; display:flex; align-items:center; gap:.3rem; background:var(--card); border:1px solid var(--border); padding:.25rem .5rem; border-radius:4px; cursor:pointer;">
-            <input type="checkbox" name="bk" value="{{ b.kode }}" {% if b.kode in bk_terpilih %}checked{% endif %}> {{ b.kode }}
+          <label class="mapping-option" data-tooltip="{{ b.teks }}">
+            <input type="checkbox" name="bk" value="{{ b.kode }}"
+                   aria-label="{{ b.kode }} — {{ b.teks }}"
+                   {% if b.kode in bk_terpilih %}checked{% endif %}> {{ b.kode }}
           </label>
         {% endfor %}
       </div>
@@ -72,4 +97,52 @@
     </div>
   </form>
 </fieldset>
+
+<div id="mapping-tooltip" class="mapping-tooltip" role="tooltip" hidden></div>
+<script>
+(() => {
+  const tooltip = document.getElementById("mapping-tooltip");
+  const pilihan = document.querySelectorAll(".mapping-option[data-tooltip]");
+  let aktif = null;
+
+  function posisi(elemen) {
+    const jarak = 8;
+    const batas = 12;
+    const kotak = elemen.getBoundingClientRect();
+    const tip = tooltip.getBoundingClientRect();
+    let kiri = Math.min(kotak.left, window.innerWidth - tip.width - batas);
+    kiri = Math.max(batas, kiri);
+    let atas = kotak.bottom + jarak;
+    if (atas + tip.height > window.innerHeight - batas) {
+      atas = Math.max(batas, kotak.top - tip.height - jarak);
+    }
+    tooltip.style.left = `${kiri}px`;
+    tooltip.style.top = `${atas}px`;
+  }
+
+  function tampilkan(elemen) {
+    aktif = elemen;
+    tooltip.textContent = elemen.dataset.tooltip;
+    tooltip.hidden = false;
+    requestAnimationFrame(() => posisi(elemen));
+  }
+
+  function sembunyikan() {
+    aktif = null;
+    tooltip.hidden = true;
+  }
+
+  pilihan.forEach(elemen => {
+    elemen.addEventListener("mouseenter", () => tampilkan(elemen));
+    elemen.addEventListener("mouseleave", sembunyikan);
+    elemen.addEventListener("focusin", () => tampilkan(elemen));
+    elemen.addEventListener("focusout", sembunyikan);
+  });
+  window.addEventListener("scroll", () => { if (aktif) posisi(aktif); }, true);
+  window.addEventListener("resize", () => { if (aktif) posisi(aktif); });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") sembunyikan();
+  });
+})();
+</script>
 {% endblock %}

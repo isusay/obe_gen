@@ -30,7 +30,60 @@ git push -u origin develop
 
 ---
 
-## Langkah 2 — Setup Server (VPS/Linux)
+## Langkah 2A — Jalankan Lokal di Windows (Docker Desktop)
+
+> Gunakan ini untuk pengembangan di laptop/PC Windows sebelum deploy ke server.
+
+**Prasyarat**: Docker Desktop sudah terinstall dan berjalan.
+
+### Jalankan Production (port 5000)
+
+```powershell
+# Dari folder project
+cd D:\project\obe_generator_v2\rps-generator
+
+# Salin .env.example menjadi .env dan isi API key
+copy .env.example .env
+
+# Jalankan container production
+docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+
+# Akses di browser: http://localhost:5000
+```
+
+### Jalankan Staging (port 5001) — Secara Bersamaan
+
+```powershell
+# Jalankan container staging di port 5001 (bisa jalan bersamaan dengan production)
+docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d --build
+
+# Akses di browser: http://localhost:5001
+```
+
+### Perintah Berguna
+
+```powershell
+# Lihat status container yang berjalan
+docker ps
+
+# Lihat log realtime
+docker logs rps-generator-production -f
+docker logs rps-generator-staging -f
+
+# Stop semua container
+docker compose -f docker-compose.yml -f docker-compose.production.yml down
+docker compose -f docker-compose.yml -f docker-compose.staging.yml down
+
+# Rebuild setelah ada perubahan kode
+docker compose -f docker-compose.yml -f docker-compose.production.yml up -d --build
+```
+
+> **Catatan**: Data production tersimpan di folder `data/` dan staging di `data-staging/` —
+> keduanya terpisah sehingga tidak saling mengganggu.
+
+---
+
+## Langkah 2B — Setup Server VPS/Linux (untuk Deploy ke Internet)
 
 Lakukan ini di **setiap server** (production & staging, bisa server yang sama):
 

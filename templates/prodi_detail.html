@@ -15,18 +15,13 @@
         <label for="nama">Nama prodi</label>
         <input type="text" id="nama" name="nama" value="{{ nama }}" required>
       </div>
+      {% for jabatan in jabatan_pengesah %}
       <div class="field">
-        <label for="p1">Pengesah 1</label>
-        <input type="text" id="p1" name="pengesahan" value="{{ pengesahan[0] if pengesahan|length > 0 else '' }}">
+        <label for="p{{ loop.index }}">Pengesah {{ loop.index }} &mdash; {{ jabatan }}</label>
+        <input type="text" id="p{{ loop.index }}" name="pengesahan"
+               value="{{ pengesahan[loop.index0] if pengesahan|length > loop.index0 else '' }}">
       </div>
-      <div class="field">
-        <label for="p2">Pengesah 2</label>
-        <input type="text" id="p2" name="pengesahan" value="{{ pengesahan[1] if pengesahan|length > 1 else '' }}">
-      </div>
-      <div class="field">
-        <label for="p3">Pengesah 3</label>
-        <input type="text" id="p3" name="pengesahan" value="{{ pengesahan[2] if pengesahan|length > 2 else '' }}">
-      </div>
+      {% endfor %}
     </div>
     <div style="margin-top:.8rem;">
       <button class="btn primary" type="submit">Simpan</button>
@@ -296,4 +291,3 @@
   {% endif %}
 </fieldset>
 {% endblock %}
-

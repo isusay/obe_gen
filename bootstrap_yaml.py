@@ -61,12 +61,15 @@ def kerangka(r: dict, program_studi: str | None = None, pengesahan: list[str] | 
     for i, k in enumerate(cpl, 1):
         L += [f"  - id: CPMK{i}",
               f"    cpl: [{k}]",
+              "    domain: kognitif",
+              "    level_target: C3",
               "    bloom: [C3]",
               "    deskripsi: TODO"]
     L += ["", "# Jumlah Sub-CPMK fleksibel. Satu Sub-CPMK dapat digunakan pada beberapa pertemuan.",
           "sub_cpmk:"]
     for i in range(1, len(cpl) + 1):
-        L += [f"  - id: Sub-CPMK{i}", f"    cpmk: [{i}]", "    deskripsi: TODO"]
+        L += [f"  - id: Sub-CPMK{i}", f"    cpmk: [{i}]",
+              "    domain: kognitif", "    level_target: C3", "    deskripsi: TODO"]
 
     L += ["", "materi_kajian:"] + [f"  - TODO materi {i}" for i in range(1, 13)]
     L += ["", "deskripsi_singkat: >-", "  TODO", "",

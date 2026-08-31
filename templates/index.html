@@ -1,5 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
+<style>
+  .badge-button { border:0; cursor:pointer; font-family:inherit; }
+  .badge-button:hover, .badge-button:focus-visible { outline:2px solid var(--err); outline-offset:2px; }
+  .dialog-galat { width:min(680px, calc(100vw - 2rem)); max-height:min(82vh, 720px); padding:0;
+    border:1px solid var(--border); border-radius:12px; background:var(--card); color:var(--fg);
+    box-shadow:0 18px 60px rgba(0,0,0,.28); }
+  .dialog-galat::backdrop { background:rgba(20,20,24,.58); backdrop-filter:blur(2px); }
+  .dialog-galat-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+    padding:1rem 1.1rem; border-bottom:1px solid var(--border); }
+  .dialog-galat-head h3 { margin:0 0 .2rem; font-size:1.05rem; }
+  .dialog-galat-head p { margin:0; color:var(--muted); font-size:.8rem; }
+  .dialog-galat-close { border:0; background:transparent; color:var(--muted); cursor:pointer;
+    font-size:1.35rem; line-height:1; padding:.15rem .3rem; }
+  .dialog-galat-body { padding:1rem 1.1rem; overflow:auto; max-height:calc(82vh - 145px); }
+  .dialog-galat-body pre { margin:0; padding:.8rem; border:1px solid rgba(198,40,40,.22); border-radius:8px;
+    background:rgba(198,40,40,.06); color:var(--err); font: .8rem/1.5 ui-monospace, Consolas, monospace;
+    white-space:pre-wrap; overflow-wrap:anywhere; }
+  .dialog-galat-aksi { display:flex; justify-content:flex-end; gap:.4rem; margin-top:1rem; }
+</style>
 <div class="page-head">
   <h2>{{ 'Daftar RPS' if user_login.role == 'admin' else 'RPS Saya' }}</h2>
   <p>{{ 'Kelola & buat Rencana Pembelajaran Semester untuk seluruh dosen' if user_login.role == 'admin'
@@ -63,10 +82,31 @@
       {% if mk.status == 'OK' %}
         <span class="badge ok">valid</span>
       {% else %}
-        <span class="badge gagal">gagal</span>
+        <button class="badge gagal badge-button" type="button"
+                data-buka-dialog="dialog-galat-{{ loop.index }}"
+                aria-haspopup="dialog">gagal</button>
       {% endif %}
     </div>
-    {% if mk.status != 'OK' %}<div class="pesan-galat">{{ mk.pesan }}</div>{% endif %}
+
+    {% if mk.status != 'OK' %}
+    <dialog class="dialog-galat" id="dialog-galat-{{ loop.index }}"
+            aria-labelledby="judul-dialog-galat-{{ loop.index }}">
+      <div class="dialog-galat-head">
+        <div>
+          <h3 id="judul-dialog-galat-{{ loop.index }}">Validasi gagal &mdash; {{ mk.kode }}</h3>
+          <p>{{ mk.nama or 'RPS belum memiliki nama mata kuliah' }}</p>
+        </div>
+        <form method="dialog"><button class="dialog-galat-close" value="tutup" aria-label="Tutup dialog">&times;</button></form>
+      </div>
+      <div class="dialog-galat-body">
+        <pre>{{ mk.pesan }}</pre>
+        <div class="dialog-galat-aksi">
+          <form method="dialog"><button class="btn" value="tutup">Tutup</button></form>
+          <a class="btn primary" href="{{ url_for('edit', kode=mk.kode) }}">Buka &amp; Perbaiki RPS</a>
+        </div>
+      </div>
+    </dialog>
+    {% endif %}
 
     <div class="aksi">
       {% if mk.docx %}
@@ -105,6 +145,18 @@
   var kartu = Array.prototype.slice.call(document.querySelectorAll('#grid-kartu .kartu'));
   var jumlahEl = document.getElementById('jumlah-hasil');
   var tanpaHasil = document.getElementById('tanpa-hasil');
+
+  document.querySelectorAll('[data-buka-dialog]').forEach(function (tombol) {
+    tombol.addEventListener('click', function () {
+      var dialog = document.getElementById(tombol.dataset.bukaDialog);
+      if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+    });
+  });
+  document.querySelectorAll('.dialog-galat').forEach(function (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  });
 
   function terapkan() {
     var q = cari.value.trim().toLowerCase();

@@ -28,6 +28,7 @@ from flask import (Flask, abort, flash, redirect, render_template,
 import ai_fill
 import ai_provider
 import ai_assistant
+import kko_ai
 import auth
 import database
 import bootstrap_yaml
@@ -191,7 +192,10 @@ def admin_required(fn):
 
 @app.context_processor
 def suntik_user():
-    return {"user_login": current_user()}
+    return {
+        "user_login": current_user(),
+        "jabatan_pengesah": gen.JABATAN_PENGESAH,
+    }
 
 
 def pemilik_kode(kode: str) -> str | None:
@@ -217,6 +221,36 @@ def bisa_akses_mk(kode: str) -> bool:
 def kode_dari_nama_berkas(nama_berkas: str) -> str | None:
     m = NAMA_BERKAS_KODE_POLA.match(nama_berkas)
     return m.group(1) if m else None
+
+
+def _docx_rps_usang(kode: str, path_docx: Path) -> bool:
+    """True jika DOCX lebih lama daripada RPS, Prodi, template, kode, atau TTD."""
+    sumber_rps = RPS_DIR / f"{kode}.yaml"
+    if not path_docx.exists() or not sumber_rps.exists():
+        return True
+
+    sumber = [sumber_rps, gen.TEMPLATE, Path(gen.__file__)]
+    try:
+        rps = yaml.safe_load(sumber_rps.read_text(encoding="utf8")) or {}
+        prodi = PRODI_DIR / f"{rps.get('prodi', 'ti')}.yaml"
+        if prodi.exists():
+            sumber.append(prodi)
+    except yaml.YAMLError:
+        pass
+
+    folder_ttd = BASE / "data" / "ttd"
+    if folder_ttd.exists():
+        sumber.append(folder_ttd)
+        sumber.extend(p for p in folder_ttd.iterdir() if p.is_file())
+
+    waktu_sumber = max(p.stat().st_mtime for p in sumber if p.exists())
+    return path_docx.stat().st_mtime < waktu_sumber
+
+
+def _perbarui_docx_rps(kode: str, path_docx: Path) -> None:
+    """Bangun ulang artefak DOCX yang kedaluwarsa sebelum dikirim."""
+    if _docx_rps_usang(kode, path_docx):
+        gen.buat_rps(RPS_DIR / f"{kode}.yaml", path_docx)
 
 
 def daftar_mk(pemilik: str | None = None):
@@ -305,7 +339,7 @@ class DrafRPSError(ValueError):
     """Payload editor tidak bisa diubah menjadi dokumen RPS."""
 
 
-def _render_editor(kode: str, isi: str, status: int = 200):
+def _render_editor(kode: str, isi: str, status: int = 200, saran_kko: dict | None = None):
     """Render editor form + YAML dari satu teks sumber."""
     rps = {}
     galat_yaml = ""
@@ -321,10 +355,12 @@ def _render_editor(kode: str, isi: str, status: int = 200):
     prodi = muat_prodi(kode_prodi)
     cpl_ref, bk_ref = cpl_bk_prodi(kode_prodi) if prodi else ({}, {})
     latest_review = database.get_latest_ai_review(kode_prodi, kode)
+    laporan_kko = gen.buat_laporan_mutu_kko(rps) if rps and not galat_yaml else None
     return render_template(
         "edit.html", kode=kode, isi=isi, rps=rps, galat_yaml=galat_yaml,
         prodi=prodi, cpl_ref=cpl_ref, bk_ref=bk_ref,
-        latest_review=latest_review,
+        latest_review=latest_review, laporan_kko=laporan_kko,
+        saran_kko=saran_kko,
         ai_aktif=ai_terkonfigurasi()), status
 
 
@@ -943,7 +979,16 @@ def pratinjau(nama_berkas):
     kode = kode_dari_nama_berkas(nama_berkas)
     if not kode or not bisa_akses_mk(kode):
         abort(403)
-    return send_file(path, as_attachment=False, download_name=nama_berkas)
+    try:
+        _perbarui_docx_rps(kode, path)
+    except Exception as x:
+        flash(f"Pratinjau gagal diperbarui: {type(x).__name__}: {x}", "error")
+        return redirect(url_for("edit", kode=kode))
+    respons = send_file(
+        path, as_attachment=False, download_name=nama_berkas, max_age=0
+    )
+    respons.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return respons
 
 
 @app.route("/edit/<kode>")
@@ -1014,6 +1059,47 @@ def ai_isi(kode):
         flash(f"Draf AI belum lolos validasi, tinjau manual sebelum disimpan:\n{x}", "error")
 
     return _render_editor(kode, draf)
+
+
+@app.route("/saran-kko/<kode>", methods=["POST"])
+@login_required
+def saran_kko(kode):
+    """Berikan saran AI atas temuan KKO tanpa mengubah berkas RPS."""
+    f = RPS_DIR / f"{kode}.yaml"
+    if not f.exists():
+        abort(404)
+    if not bisa_akses_mk(kode):
+        abort(403)
+
+    isi_awal = f.read_text(encoding="utf8")
+    try:
+        rps, isi_draf = _draf_dari_request(kode, isi_awal)
+    except DrafRPSError as x:
+        isi_gagal = request.form.get("isi") or isi_awal
+        flash(f"Draf tidak dapat dianalisis AI: {x}", "error")
+        return _render_editor(kode, isi_gagal, 400)
+
+    if not ai_terkonfigurasi():
+        flash("Saran AI belum tersedia. Atur RPS_AI_PROVIDER, RPS_AI_API_KEY, dan "
+              "RPS_AI_MODEL di berkas .env.", "error")
+        return _render_editor(kode, isi_draf)
+
+    laporan = gen.buat_laporan_mutu_kko(rps)
+    if not laporan.get("temuan"):
+        hasil = {
+            "ringkasan": "Validator lokal tidak menemukan masalah yang memerlukan saran AI.",
+            "saran": [],
+        }
+        return _render_editor(kode, isi_draf, saran_kko=hasil)
+
+    try:
+        hasil = kko_ai.buat_saran(rps, laporan)
+    except (ai_provider.KonfigurasiAIError, ai_provider.PanggilanAIError) as x:
+        flash(f"Saran AI gagal dibuat: {x}", "error")
+        return _render_editor(kode, isi_draf)
+
+    flash("Saran AI berhasil dibuat dan belum diterapkan ke RPS.", "ok")
+    return _render_editor(kode, isi_draf, saran_kko=hasil)
 
 
 @app.route("/periksa/<kode>", methods=["POST"])
@@ -1300,6 +1386,11 @@ def unduh(nama_berkas):
     kode = kode_dari_nama_berkas(nama_berkas)
     if not kode or not bisa_akses_mk(kode):
         abort(403)
+    try:
+        _perbarui_docx_rps(kode, path)
+    except Exception as x:
+        flash(f"Dokumen gagal diperbarui: {type(x).__name__}: {x}", "error")
+        return redirect(url_for("edit", kode=kode))
     return send_file(path, as_attachment=True, download_name=nama_berkas)
 
 

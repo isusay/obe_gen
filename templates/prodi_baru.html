@@ -19,20 +19,15 @@
   </div>
 
   <fieldset>
-    <legend>Daftar pengesah (dosen penyusun / ketua prodi / dekan)</legend>
+    <legend>Daftar pengesah RPS</legend>
     <div class="form-grid">
+      {% for jabatan in jabatan_pengesah %}
       <div class="field">
-        <label for="pengesahan1">Pengesah 1</label>
-        <input type="text" id="pengesahan1" name="pengesahan" value="{{ f.getlist('pengesahan')[0] if f.getlist('pengesahan')|length > 0 else '' }}">
+        <label for="pengesahan{{ loop.index }}">Pengesah {{ loop.index }} &mdash; {{ jabatan }}</label>
+        <input type="text" id="pengesahan{{ loop.index }}" name="pengesahan"
+               value="{{ f.getlist('pengesahan')[loop.index0] if f.getlist('pengesahan')|length > loop.index0 else '' }}">
       </div>
-      <div class="field">
-        <label for="pengesahan2">Pengesah 2</label>
-        <input type="text" id="pengesahan2" name="pengesahan" value="{{ f.getlist('pengesahan')[1] if f.getlist('pengesahan')|length > 1 else '' }}">
-      </div>
-      <div class="field">
-        <label for="pengesahan3">Pengesah 3</label>
-        <input type="text" id="pengesahan3" name="pengesahan" value="{{ f.getlist('pengesahan')[2] if f.getlist('pengesahan')|length > 2 else '' }}">
-      </div>
+      {% endfor %}
     </div>
   </fieldset>
 
