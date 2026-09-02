@@ -1,297 +1,365 @@
-kode_mk: TI60104
-nama_mk: Jaringan Komputer
-semester: 3
-sks_teori: 2
-sks_praktikum: 2
-program_studi: Teknik Informatika
-dosen_pengampu: TODO
+bahan_kajian:
+- BK07
+- BK08
 bentuk_pembelajaran: Kuliah, Praktikum
-periode: Ganjil 2025/2026
-pengesahan:
-  - Taufik Nurhidayat, S.Kom., M.Kom
-  - Topan Setiawan, S.Sos., M.I.Kom
-  - Yusuf Eko Rohmadi, S.Kom., M.Eng
-
-# CPL prodi yang dibebankan. Urutan menentukan penomoran lokal:
-# yang pertama menjadi CPL01 pada dokumen RPS.
-cpl: [CPL03, CPL04, CPL07]
-
-bahan_kajian: [BK07, BK08]
-
-# ---- BAGIAN YANG PERLU DIISI ----------------------------------
-# Jumlah CPMK bebas. Setiap CPL di atas wajib dirujuk minimal satu CPMK.
+cpl:
+- CPL02
+- CPL04
+- CPL07
+- CPL-08
 cpmk:
-  - id: CPMK1
-    cpl: [CPL03]
-    bloom: [C3]
-    deskripsi: TODO
-  - id: CPMK2
-    cpl: [CPL04]
-    bloom: [C3]
-    deskripsi: TODO
-  - id: CPMK3
-    cpl: [CPL07]
-    bloom: [C3]
-    deskripsi: TODO
+- bloom:
+  - C4
+  cpl:
+  - CPL04
+  deskripsi: 'Mahasiswa (A) mampu menganalisis konsep dasar, arsitektur, dan ruang lingkup jaringan komputer (B) berdasarkan teori, model
 
-# Wajib 16 butir: 14 pertemuan materi + UTS (ke-8) + UAS (ke-16).
-sub_cpmk:
-  - id: Sub-CPMK1
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK2
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK3
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK4
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK5
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK6
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK7
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK8
-    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
-  - id: Sub-CPMK9
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK10
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK11
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK12
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK13
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK14
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK15
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK16
-    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
+    referensi OSI/TCP-IP, serta studi kasus sederhana (C) dengan benar (D). (CPL04; C4)'
+  id: CPMK1
+- bloom:
+  - C6
+  cpl:
+  - CPL-08
+  - CPL04
+  deskripsi: 'Mahasiswa (A) mampu menganalisis kebutuhan serta merancang topologi dan skema pengalamatan jaringan komputer (B)
 
+    berdasarkan kebutuhan pengguna dan skenario yang diberikan (C) secara tepat (D). (CPL04, CPL08; C6)'
+  id: CPMK2
+- bloom:
+  - C4
+  cpl:
+  - CPL-08
+  - CPL04
+  - CPL07
+  deskripsi: 'Mahasiswa (A) mampu mengimplementasikan konfigurasi, melakukan pengujian, serta menganalisis dan menyelesaikan permasalahan
+
+    jaringan komputer (B) menggunakan perangkat keras dan perangkat lunak pendukung (C) secara tepat dan sesuai prosedur (D).
+
+    (CPL04, CPL07, CPL08, C4)'
+  id: CPMK3
+- id: CPMK4
+  cpl:
+  - CPL02
+  bloom:
+  - P2
+  deskripsi: 'Mahasiswa (A) mampu bekerja sama dalam tim serta menerapkan etika profesi, disiplin, dan tanggung jawab dalam kegiatan
+
+    administrasi dan pengelolaan jaringan komputer (B) melalui kegiatan praktikum dan proyek kelompok (C) secara konsisten dan
+
+    bertanggung jawab (D). (CPL02, P3)'
+deskripsi_singkat: 'Mata kuliah Jaringan Komputer membahas konsep, prinsip, dan teknologi yang digunakan dalam perancangan, implementasi, serta pengelolaan jaringan
+
+  komputer. Materi meliputi konsep dasar jaringan komputer, model referensi komunikasi, topologi jaringan, media transmisi, pengalamatan IP dan
+
+  subnetting, routing, jaringan nirkabel, serta administrasi jaringan. Pembelajaran dilaksanakan melalui kegiatan teori dan praktikum sehingga mahasiswa
+
+  mampu menganalisis kebutuhan, merancang, mengimplementasikan, menguji, serta melakukan troubleshooting jaringan komputer sesuai kebutuhan
+
+  pengguna dengan menerapkan sikap profesional dan kerja sama tim.'
+dosen_pengampu: TODO
+kode_mk: TI60104
 materi_kajian:
-  - TODO materi 1
-  - TODO materi 2
-  - TODO materi 3
-  - TODO materi 4
-  - TODO materi 5
-  - TODO materi 6
-  - TODO materi 7
-  - TODO materi 8
-  - TODO materi 9
-  - TODO materi 10
-  - TODO materi 11
-  - TODO materi 12
-
-deskripsi_singkat: >-
-  TODO
-
-pustaka:
-  - TODO pustaka 1
-  - TODO pustaka 2
-  - TODO pustaka 3
-
-# Total bobot seluruh minggu WAJIB 100%.
+- 1. Pengenalan Jaringan Komputer
+- 2. Topologi dan Desain Jaringan
+- 3. Media Transmisi & Pengkabelan
+- 4. IP Address dan Subnetting
+- 5. Routing
+- 6. Wireless LAN
+- 7. Administrasi Jaringan (DHCP, DNS, NAT, VLAN, Mikrotik)
+- 8. Troubleshooting dan Pengujian Jaringan
+- 9. Mini Project
 mingguan:
-  - minggu: 1
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 2
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 3
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 4
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 5
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 6
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 7
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 8
-    ujian: true
-    judul: Ujian Tengah Semester
-    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
-    cpl: [CPL03]
-    bobot: 20
-    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
-    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
-    metode: uji tulis, praktikum
-    tugas: UTS
-  - minggu: 9
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 10
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 11
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 12
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 13
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 14
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 15
-    cpmk: [1]
-    cpl: [CPL03]
-    bobot: 4.3
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi, praktikum
-    materi: TODO
-    pustaka: TODO
-  - minggu: 16
-    ujian: true
-    judul: Ujian Akhir Semester
-    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
-    cpl: [CPL03, CPL04, CPL07]
-    bobot: 25
-    kriteria: Penguasaan seluruh CPMK mata kuliah
-    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
-    metode: uji tulis, praktikum
-    tugas: UAS
+- bentuk_penilaian: TODO
+  bobot: 5
+  cpl:
+  - CPL04
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 1
+  pustaka: TODO
+  sub_cpmk: Sub-CPMK1
+- bentuk_penilaian: TODO
+  bobot: 7.5
+  cpl:
+  - CPL-08
+  - CPL04
+  cpmk:
+  - 2
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 2
+  pustaka: TODO
+  sub_cpmk: Sub-CPMK2
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 3
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 4
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 5
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 6
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 7
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+  bobot: 20
+  cpl:
+  - CPL03
+  deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+  judul: Ujian Tengah Semester
+  kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+  metode: uji tulis, praktikum
+  minggu: 8
+  tugas: UTS
+  ujian: true
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 9
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 10
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 11
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 12
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 13
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 14
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: TODO
+  bobot: 4.3
+  cpl:
+  - CPL03
+  cpmk:
+  - 1
+  indikator:
+  - TODO
+  kriteria: TODO
+  materi: TODO
+  metode: Tatap Muka, ceramah, diskusi, praktikum
+  minggu: 15
+  pustaka: TODO
+  sub_cpmk: TODO
+- bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+  bobot: 25
+  cpl:
+  - CPL03
+  - CPL04
+  - CPL07
+  deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+  judul: Ujian Akhir Semester
+  kriteria: Penguasaan seluruh CPMK mata kuliah
+  metode: uji tulis, praktikum
+  minggu: 16
+  tugas: UAS
+  ujian: true
+nama_mk: Jaringan Komputer
+pengesahan:
+- Taman Ginting, S.Kom., M.Eng
+- Taufik Nurhidayat, S.Kom., M.Kom
+- Yusuf Eko Rohmadi, S.Kom., M.Eng
+periode: Ganjil 2025/2026
+program_studi: Teknik Informatika
+pustaka:
+- '[1] Kurose, J. F., & Ross, K. W. (2026). Computer Networking, Global Edition (9th Edition). Pearson.'
+- '[2] Tanenbaum, A. S., & Wetherall, D. J. (2011). Computer Networks (5th Edition). Pearson.[3] Oliver Bonaventure (2022). Computer Networking: Principles, Protocols and Practice. Saylor Foundation.'
+- '[4] Wendell Odom (2024). CCNA 200-301 Official Cert Guide Library (2nd Edition). Cisco Press.'
+- '[5] Putra Wanda (2020). Menguasai Jaringan Komputer pada Cisco dan Mikrotik. Deepublish.'
+- '[6] Todd Lammle & Donald Robb (2024). CCNA Certification Study Guide (Exam 200-301 v1.1).'
+- '[7] Doug Lowe (2024). Networking All-in-One For Dummies (9th Edition).'
+- '[8] Cisco Networking Academy – CCNA v7 Course Materials (selalu diperbarui).'
+- '[9] RFC 791, RFC 950, RFC 1918, RFC 4632'
+semester: 3
+sks_praktikum: 2
+sks_teori: 2
+sub_cpmk:
+- cpmk:
+  - 1
+  deskripsi: 'Mahasiswa (A) mampu menganalisis konsep dasar, fungsi perangkat keras, perangkat lunak, serta ruang lingkup jaringan komputer
+
+    (B) berdasarkan teori dan karakteristik jaringan komputer (C) dengan benar (D). (C4; CPMK-1)'
+  id: Sub-CPMK1
+- cpmk:
+  - 2
+  deskripsi: 'Mahasiswa (A) mampu menganalisis kebutuhan pengguna, menentukan topologi jaringan yang sesuai, serta mengimplementasikan
+
+    media transmisi melalui penyusunan kabel straight-through dan cross-over (B) berdasarkan studi kasus dan standar pengkabelan
+
+    jaringan (C) secara tepat (D). (C4, P3; CPMK-2)'
+  id: Sub-CPMK2
+- cpmk:
+  - 2
+  - 3
+  deskripsi: 'Mahasiswa (A) mampu menganalisis kebutuhan alamat IP dalam menyusun skema subnetting dan mengimplementasikan konfigurasi
+
+    alamat IP pada perangkat jaringan (B), berdasarkan kebutuhan jaringan yang diberikan (C) secara tepat (D). (C4, P3; CPMK-2,
+
+    CPMK-3)'
+  id: Sub-CPMK3
+- cpmk:
+  - 3
+  deskripsi: 'Mahasiswa (A) mampu mengimplementasikan konfigurasi routing serta menganalisis hasil konfigurasi untuk menyelesaikan
+
+    permasalahan konektivitas jaringan (B) menggunakan simulator atau perangkat jaringan (C) secara tepat dan sesuai prosedur (D). (C4,
+
+    P3; CPMK-3)'
+  id: Sub-CPMK4
+- cpmk:
+  - 3
+  deskripsi: 'Mahasiswa (A) mampu mengimplementasikan jaringan nirkabel beserta konfigurasi parameter dasar dan keamanan jaringan (B)
+
+    menggunakan access point atau simulator (C) secara tepat sesuai kebutuhan pengguna (D). (C3, P3; CPMK-3)'
+  id: Sub-CPMK5
+- cpmk:
+  - 3
+  deskripsi: 'Mahasiswa (A) mampu mengimplementasikan administrasi jaringan melalui konfigurasi VLAN dan layanan dasar Mikrotik (B)
+
+    berdasarkan skenario jaringan yang diberikan (C) secara tepat dan sesuai prosedur (D). (C3, P4; CPMK-3)'
+  id: Sub-CPMK6
+- cpmk:
+  - 2
+  - 3
+  - 4
+  deskripsi: 'Mahasiswa (A) mampu menganalisis kebutuhan dalam merancang, mengimplementasikan, menguji, serta mempresentasikan solusi
+
+    jaringan komputer (B) berdasarkan studi kasus organisasi secara berkelompok (C) dengan profesional, tepat, dan bertanggung jawab
+
+    (D). (C6, P4, A3; CPMK-2, CPMK-3, CPMK-4)'
+  id: Sub-CPMK7

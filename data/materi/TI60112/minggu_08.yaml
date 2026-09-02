@@ -1,0 +1,89 @@
+jenis: evaluasi
+judul: Ujian Tengah Semester - Internet of Things
+tujuan:
+- Mengevaluasi pemahaman mahasiswa terhadap konsep dasar, arsitektur, dan ekosistem Internet of Things
+- Mengukur kemampuan mahasiswa dalam merancang dan mengimplementasikan sistem IoT menggunakan mikrokontroler
+- Menilai keterampilan mahasiswa dalam mengintegrasikan sensor, aktuator, dan protokol komunikasi IoT
+- Mengevaluasi kemampuan mahasiswa dalam mengimplementasikan konektivitas dan integrasi platform cloud IoT
+ruang_lingkup:
+- Konsep dasar Internet of Things, komponen ekosistem, dan karakteristik sistem IoT
+- Arsitektur sistem IoT berlapis (perception, network, application layer) dan model referensi
+- Protokol komunikasi IoT (MQTT, CoAP, HTTP/HTTPS) dan karakteristik masing-masing
+- Pemrograman mikrokontroler ESP32/Arduino untuk aplikasi IoT
+- Interfacing dan pemrograman sensor (DHT, ultrasonic, LDR) dan aktuator (relay, motor, LED)
+- Konektivitas jaringan wireless (WiFi, Bluetooth) dan implementasi komunikasi data
+- Integrasi sistem IoT dengan platform cloud (ThingSpeak, Blynk, Firebase)
+kisi_kisi:
+- indikator: Mahasiswa mampu menjelaskan konsep dasar IoT, komponen ekosistem, dan perbedaan IoT dengan sistem embedded tradisional
+  bentuk_soal: Pilihan ganda dan uraian
+  level_kognitif: C2 (Memahami)
+- indikator: Mahasiswa mampu menganalisis arsitektur sistem IoT dan fungsi setiap layer dalam komunikasi end-to-end
+  bentuk_soal: Uraian dan studi kasus
+  level_kognitif: C4 (Menganalisis)
+- indikator: Mahasiswa mampu membandingkan protokol komunikasi IoT (MQTT, CoAP, HTTP) dan menentukan protokol yang sesuai untuk skenario tertentu
+  bentuk_soal: Uraian dan studi kasus
+  level_kognitif: C4 (Menganalisis)
+- indikator: Mahasiswa mampu menulis kode program untuk membaca data sensor menggunakan ESP32/Arduino
+  bentuk_soal: Praktikum pemrograman
+  level_kognitif: C3 (Menerapkan)
+- indikator: Mahasiswa mampu merancang rangkaian interfacing sensor dan aktuator dengan mikrokontroler
+  bentuk_soal: Studi kasus desain dan praktikum
+  level_kognitif: C5 (Mengevaluasi)
+- indikator: Mahasiswa mampu mengimplementasikan koneksi WiFi dan komunikasi data dari ESP32 ke server
+  bentuk_soal: Praktikum implementasi
+  level_kognitif: C3 (Menerapkan)
+- indikator: Mahasiswa mampu mengintegrasikan sistem IoT dengan platform cloud dan menampilkan data secara real-time
+  bentuk_soal: Praktikum integrasi sistem
+  level_kognitif: C3 (Menerapkan)
+petunjuk_pelaksanaan:
+- Ujian terdiri dari dua bagian yaitu tes teori (60 menit) dan tes praktikum (90 menit) dengan total waktu 150 menit
+- Tes teori mencakup 20 soal pilihan ganda (bobot 40%) dan 4 soal uraian (bobot 60%)
+- Tes praktikum dilakukan di laboratorium dengan menyediakan kit ESP32, sensor, aktuator, dan akses internet
+- Mahasiswa wajib membawa alat tulis untuk tes teori dan laptop dengan software Arduino IDE/PlatformIO terinstal untuk praktikum
+- Untuk tes teori, mahasiswa tidak diperkenankan membuka buku, catatan, atau menggunakan perangkat elektronik
+- Untuk tes praktikum, mahasiswa diperbolehkan mengakses dokumentasi resmi Arduino/ESP32 dan referensi library
+- Mahasiswa harus mendemonstrasikan hasil implementasi praktikum kepada pengawas dan menjelaskan cara kerja sistem
+- Kode program praktikum harus dikumpulkan melalui platform LMS dalam format .ino atau .cpp beserta dokumentasi singkat
+- Penilaian praktikum mencakup aspek fungsionalitas sistem (50%), kualitas kode (25%), dan pemahaman konsep (25%)
+contoh_soal:
+- 'Soal Pilihan Ganda: Protokol komunikasi IoT yang menggunakan model publish-subscribe dan cocok untuk perangkat dengan keterbatasan bandwidth adalah: A) HTTP, B) MQTT, C) FTP, D) SMTP. (Jawaban: B)'
+- 'Soal Uraian: Jelaskan perbedaan antara protokol MQTT dan CoAP dalam konteks IoT. Sebutkan minimal 3 aspek pembeda dan berikan contoh skenario aplikasi yang sesuai untuk masing-masing protokol. (Bobot: 15 poin)'
+- 'Soal Uraian: Gambarkan dan jelaskan arsitektur sistem IoT 3-layer (perception, network, application). Berikan contoh komponen teknologi yang digunakan pada setiap layer untuk aplikasi smart home monitoring suhu dan kelembaban. (Bobot: 20 poin)'
+- 'Soal Studi Kasus: Sebuah sistem monitoring kualitas udara menggunakan sensor MQ-135 yang terhubung ke ESP32. Data sensor perlu dikirim ke cloud setiap 5 menit dan ditampilkan dalam dashboard web. Analisislah: (a) arsitektur sistem yang tepat, (b) protokol komunikasi yang sesuai, (c) platform cloud yang dapat digunakan, (d) pertimbangan konsumsi daya. (Bobot: 25 poin)'
+- 'Soal Praktikum 1: Buatlah program ESP32 untuk membaca data suhu dan kelembaban dari sensor DHT22. Data harus ditampilkan di Serial Monitor setiap 2 detik dengan format: ''Suhu: XX.X C, Kelembaban: XX.X %''. Implementasikan error handling jika sensor gagal dibaca. (Bobot: 25 poin)'
+- 'Soal Praktikum 2: Implementasikan sistem IoT yang mengirimkan data suhu dari DHT22 ke platform ThingSpeak menggunakan ESP32 melalui koneksi WiFi. Data harus dikirim setiap 15 detik. Sertakan indikator LED yang berkedip saat data berhasil dikirim dan menyala terus saat terjadi error koneksi. (Bobot: 35 poin)'
+- 'Soal Praktikum 3: Kembangkan sistem kontrol LED jarak jauh menggunakan ESP32 yang dapat menerima perintah ON/OFF melalui MQTT broker (broker.hivemq.com). LED harus menyala saat menerima perintah ''ON'' pada topic ''iot/led/control'' dan mati saat menerima ''OFF''. Tambahkan fitur publish status LED ke topic ''iot/led/status''. (Bobot: 40 poin)'
+rubrik:
+- kriteria: Tes Teori - Pilihan Ganda
+  bobot: 20
+  deskripsi: Penilaian pemahaman konsep dasar IoT, arsitektur, protokol, dan komponen sistem melalui 20 soal pilihan ganda. Setiap soal bernilai 1 poin. Mencakup konsep IoT, ekosistem, arsitektur layer, protokol komunikasi, karakteristik sensor/aktuator, dan platform cloud.
+- kriteria: Tes Teori - Uraian Konsep dan Analisis
+  bobot: 30
+  deskripsi: Penilaian kemampuan menjelaskan, menganalisis, dan membandingkan konsep IoT secara mendalam. Dinilai dari kelengkapan jawaban (40%), ketepatan konsep (40%), dan kemampuan analisis (20%). Mencakup penjelasan arsitektur, perbandingan protokol, dan analisis studi kasus.
+- kriteria: Praktikum - Fungsionalitas Sistem
+  bobot: 25
+  deskripsi: Penilaian terhadap sistem IoT yang diimplementasikan berfungsi sesuai spesifikasi. Sistem harus dapat membaca sensor dengan akurat, mengirim data ke cloud, dan merespons perintah kontrol. Dinilai dari kelengkapan fitur (40%), akurasi pembacaan (30%), dan stabilitas sistem (30%).
+- kriteria: Praktikum - Kualitas Kode Program
+  bobot: 12
+  deskripsi: Penilaian terhadap struktur kode, penggunaan library yang tepat, implementasi error handling, dan dokumentasi kode. Kode harus efisien, mudah dibaca, menggunakan naming convention yang baik, dan memiliki komentar yang memadai. Dinilai dari struktur (40%), efisiensi (30%), dan dokumentasi (30%).
+- kriteria: Praktikum - Pemahaman dan Demonstrasi
+  bobot: 13
+  deskripsi: Penilaian kemampuan mahasiswa menjelaskan cara kerja sistem, alur program, dan troubleshooting saat demonstrasi. Mahasiswa harus dapat menjelaskan fungsi setiap bagian kode, alasan pemilihan protokol/platform, dan cara mengatasi error yang muncul. Dinilai dari kejelasan penjelasan (50%) dan kemampuan troubleshooting (50%).
+referensi:
+- McEwen, A., & Cassimally, H. (2013). Designing the Internet of Things. Wiley.
+- Schwartz, M. (2016). Internet of Things with ESP8266. Packt Publishing.
+catatan_verifikasi:
+- Perlu verifikasi ketersediaan referensi lengkap untuk pustaka pertama yang tercantum sebagai '[object Object]' dalam daftar pustaka
+- Perlu konfirmasi ketersediaan perangkat keras di laboratorium (ESP32, sensor DHT22/MQ-135, LED, relay, breadboard, kabel jumper)
+- Perlu memastikan akses internet stabil di laboratorium untuk koneksi ke platform cloud dan MQTT broker
+- Perlu verifikasi akun ThingSpeak atau platform cloud alternatif yang akan digunakan untuk praktikum
+- Disarankan membuat backup soal praktikum dengan tingkat kesulitan berbeda untuk mengantisipasi kendala teknis
+- Perlu menyiapkan rubrik penilaian detail untuk setiap soal praktikum sebelum pelaksanaan ujian
+kode_mk: TI60112
+nama_mk: Internet of Things
+minggu: 8
+status: draf
+sub_cpmk: ''
+indikator_rps: []
+metode_rps: uji tulis, praktikum
+materi_rps: Ujian Tengah Semester

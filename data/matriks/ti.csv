@@ -46,7 +46,7 @@ no,kode_mk,nama_mk,semester,sks_teori,sks_praktikum,sks_total,prasyarat,cpl,bk,a
 45,TI60119,Seminar Proposal,7,0,2,2,Riset Teknologi Informasi; Telah menempuh minimal 120 SKS,CPL05; CPL06,BK26; BK27,Penyusunan dan presentasi proposal penelitian
 46,TI60120,Digital Forensic,7,2,1,3,Analisis Keamanan Siber,CPL02; CPL08; CPL10,BK02; BK05; BK09,Akuisisi dan analisis bukti digital; rantai kustodi
 47,TI60121,Ethical Hacking,7,2,1,3,,CPL01; CPL02; CPL08; CPL10,BK02; BK05; BK09,Pengujian keamanan legal dan beretika; taat hukum mutlak
-48,TI60122,Pemrosesan Bahasa Alami,7,1,2,3,Data Mining,CPL04; CPL07,BK12; BK18,Intelligent Systems; pemrosesan teks dan bahasa
+48,TI60122,Pemrosesan Bahasa Alami,7,1,2,3,"Kecerdasan Buatan, Data Mining",CPL04; CPL07,BK12; BK18,Intelligent Systems; pemrosesan teks dan bahasa
 49,TI60123,Game Development,7,1,2,3,,CPL04; CPL07; CPL09,BK04; BK17; BK19,"Game engine, grafika interaktif, desain pengalaman pemain"
 50,UBY60104,Kuliah Kerja Nyata,7,0,3,3,Telah menempuh minimal 100 SKS,CPL01; CPL02; CPL05,BK01; BK26,Pengabdian masyarakat; kepekaan sosial dan kerja tim
 51,TI60219,Tugas Akhir,8,0,4,4,Seminar Proposal; Telah menempuh minimal 140 SKS,CPL06; CPL07; CPL08; CPL10,BK26; BK27,Tugas akhir; deskripsi saintifik dan solusi computing

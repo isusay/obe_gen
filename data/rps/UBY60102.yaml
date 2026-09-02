@@ -1,293 +1,388 @@
-kode_mk: UBY60102
-nama_mk: Pengantar Teknologi Informasi dan Komunikasi
-semester: 1
-sks_teori: 2
-sks_praktikum: 0
-program_studi: Teknik Informatika
-dosen_pengampu: TODO
+bahan_kajian:
+- BK11
+- BK15
+- BK16
 bentuk_pembelajaran: Kuliah
-periode: Ganjil 2025/2026
-pengesahan:
-  - Taufik Nurhidayat, S.Kom., M.Kom
-  - Topan Setiawan, S.Sos., M.I.Kom
-  - Yusuf Eko Rohmadi, S.Kom., M.Eng
-
-# CPL prodi yang dibebankan. Urutan menentukan penomoran lokal:
-# yang pertama menjadi CPL01 pada dokumen RPS.
-cpl: [CPL02, CPL03]
-
-bahan_kajian: [BK01, BK15]
-
-# ---- BAGIAN YANG PERLU DIISI ----------------------------------
-# Jumlah CPMK bebas. Setiap CPL di atas wajib dirujuk minimal satu CPMK.
+cpl:
+- CPL03
+- CPL05
+- CPL07
 cpmk:
-  - id: CPMK1
-    cpl: [CPL02]
-    bloom: [C3]
-    deskripsi: TODO
-  - id: CPMK2
-    cpl: [CPL03]
-    bloom: [C3]
-    deskripsi: TODO
-
-# Wajib 16 butir: 14 pertemuan materi + UTS (ke-8) + UAS (ke-16).
-sub_cpmk:
-  - id: Sub-CPMK1
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK2
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK3
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK4
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK5
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK6
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK7
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK8
-    deskripsi: UTS - Evaluasi capaian CPMK1 dan CPMK2
-  - id: Sub-CPMK9
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK10
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK11
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK12
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK13
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK14
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK15
-    cpmk: [1]
-    deskripsi: TODO
-  - id: Sub-CPMK16
-    deskripsi: UAS - Evaluasi ketercapaian seluruh CPMK mata kuliah
-
+- bloom:
+  - C3
+  cpl:
+  - CPL05
+  - CPL07
+  deskripsi: Mampu menerapkan pengetahuan tentang perangkat keras, perangkat lunak, jaringan komputer, dan sistem operasi untuk memecahkan permasalahan dasar komputasi
+  domain: kognitif
+  id: CPMK1
+  level_target: C3
+- bloom:
+  - C3
+  cpl:
+  - CPL03
+  deskripsi: Mampu menerapkan pemahaman tentang sistem informasi, keamanan data, dan aplikasi teknologi informasi dalam konteks organisasi dan kehidupan sehari-hari
+  domain: kognitif
+  id: CPMK2
+  level_target: C3
+deskripsi_singkat: Mata kuliah ini memperkenalkan konsep fundamental teknologi informasi dan komunikasi, mencakup arsitektur komputer, perangkat keras dan lunak, sistem operasi, jaringan komputer, basis data, keamanan informasi, serta aplikasi TIK dalam berbagai bidang kehidupan dan organisasi
+dosen_pengampu: Dhefi Intan Lukmana. S.Kom.M.Kom
+kode_mk: UBY60102
 materi_kajian:
-  - TODO materi 1
-  - TODO materi 2
-  - TODO materi 3
-  - TODO materi 4
-  - TODO materi 5
-  - TODO materi 6
-  - TODO materi 7
-  - TODO materi 8
-  - TODO materi 9
-  - TODO materi 10
-  - TODO materi 11
-  - TODO materi 12
-
-deskripsi_singkat: >-
-  TODO
-
-pustaka:
-  - TODO pustaka 1
-  - TODO pustaka 2
-  - TODO pustaka 3
-
-# Total bobot seluruh minggu WAJIB 100%.
+- Konsep dasar TIK dan evolusi teknologi informasi
+- Arsitektur dan organisasi sistem komputer
+- Perangkat keras komputer dan peripheral
+- Perangkat lunak sistem dan aplikasi
+- Sistem operasi dan manajemen sumber daya
+- Jaringan komputer dan internet
+- Basis data dan sistem informasi
+- Keamanan informasi dan privasi data
+- Aplikasi TIK dalam bisnis dan organisasi
+- Teknologi mobile dan cloud computing
+- Etika dan hukum dalam TIK
+- Tren dan perkembangan teknologi masa depan
 mingguan:
-  - minggu: 1
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 2
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 3
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 4
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 5
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 6
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 7
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 8
-    ujian: true
-    judul: Ujian Tengah Semester
-    deskripsi: Evaluasi capaian CPMK1 dan CPMK2
-    cpl: [CPL02]
-    bobot: 20
-    kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
-    bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
-    metode: uji tulis
-    tugas: UTS
-  - minggu: 9
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 10
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 11
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 12
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 13
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 14
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 3.9
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 15
-    cpmk: [1]
-    cpl: [CPL02]
-    bobot: 4.3
-    sub_cpmk: TODO
-    indikator:
-      - TODO
-    kriteria: TODO
-    bentuk_penilaian: TODO
-    metode: Tatap Muka, ceramah, diskusi
-    materi: TODO
-    pustaka: TODO
-  - minggu: 16
-    ujian: true
-    judul: Ujian Akhir Semester
-    deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
-    cpl: [CPL02, CPL03]
-    bobot: 25
-    kriteria: Penguasaan seluruh CPMK mata kuliah
-    bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
-    metode: uji tulis
-    tugas: UAS
+- bentuk_penilaian: Tes tertulis, diskusi kelas
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Menjelaskan pengertian dan ruang lingkup TIK
+  - Mengidentifikasi komponen utama sistem TIK
+  - Mendeskripsikan evolusi teknologi informasi
+  kriteria: Ketepatan konsep, kelengkapan penjelasan, pemahaman konteks historis
+  materi: Konsep dasar TIK, definisi, ruang lingkup, dan sejarah perkembangan teknologi informasi dan komunikasi
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 1
+  pustaka: Williams & Sawyer (2015), Laudon & Laudon (2020)
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep dasar, ruang lingkup, dan evolusi teknologi informasi dan komunikasi
+- bentuk_penilaian: Tes tertulis, tugas identifikasi komponen
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Menjelaskan arsitektur Von Neumann
+  - Mengidentifikasi komponen utama CPU
+  - Mendeskripsikan proses eksekusi instruksi
+  kriteria: Ketepatan diagram, pemahaman fungsi komponen, kemampuan menjelaskan alur kerja
+  materi: Arsitektur dan organisasi sistem komputer, model Von Neumann, CPU, memori, dan bus sistem
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 2
+  pustaka: Stallings (2016), Patterson & Hennessy (2017)
+  sub_cpmk: Mahasiswa mampu menjelaskan arsitektur dan organisasi sistem komputer serta komponen-komponennya
+- bentuk_penilaian: Tes tertulis, tugas identifikasi perangkat
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Mengidentifikasi jenis-jenis perangkat keras komputer
+  - Menjelaskan fungsi masing-masing komponen hardware
+  - Membandingkan spesifikasi perangkat keras
+  kriteria: Ketepatan identifikasi, kelengkapan fungsi, kemampuan analisis spesifikasi
+  materi: Perangkat keras komputer meliputi processor, memori, storage, input/output devices, dan peripheral
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 3
+  pustaka: White (2018), Mueller (2019)
+  sub_cpmk: Mahasiswa mampu mengidentifikasi dan menjelaskan fungsi berbagai perangkat keras komputer dan peripheral
+- bentuk_penilaian: Tes tertulis, tugas klasifikasi software
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Membedakan perangkat lunak sistem dan aplikasi
+  - Menjelaskan kategori perangkat lunak aplikasi
+  - Mengidentifikasi lisensi perangkat lunak
+  kriteria: Ketepatan klasifikasi, pemahaman perbedaan, pengetahuan lisensi
+  materi: Perangkat lunak sistem dan aplikasi, kategori software, lisensi, dan model distribusi perangkat lunak
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 4
+  pustaka: Pressman & Maxim (2020), Sommerville (2016)
+  sub_cpmk: Mahasiswa mampu membedakan dan menjelaskan jenis-jenis perangkat lunak sistem dan aplikasi
+- bentuk_penilaian: Tes tertulis, tugas analisis sistem operasi
+  bobot: 3.9
+  cpl:
+  - CPL07
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan fungsi dan komponen sistem operasi
+  - Mengidentifikasi jenis-jenis sistem operasi
+  - Mendeskripsikan manajemen proses dan memori
+  kriteria: Ketepatan konsep, kemampuan identifikasi, pemahaman mekanisme manajemen
+  materi: Sistem operasi, fungsi, komponen, jenis (Windows, Linux, MacOS), manajemen proses, memori, dan file
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 5
+  pustaka: Silberschatz et al. (2018), Tanenbaum & Bos (2015)
+  sub_cpmk: Mahasiswa mampu menjelaskan fungsi sistem operasi dan menerapkan konsep manajemen sumber daya komputer
+- bentuk_penilaian: Tes tertulis, tugas konfigurasi jaringan sederhana
+  bobot: 3.9
+  cpl:
+  - CPL07
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan konsep dasar jaringan komputer
+  - Mengidentifikasi topologi dan protokol jaringan
+  - Mendeskripsikan model OSI dan TCP/IP
+  kriteria: Ketepatan konsep, pemahaman topologi, kemampuan menjelaskan layer protokol
+  materi: Jaringan komputer, topologi, protokol, model OSI dan TCP/IP, internet, dan layanan jaringan
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 6
+  pustaka: Kurose & Ross (2017), Tanenbaum & Wetherall (2011)
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep jaringan komputer, topologi, dan protokol komunikasi data
+- bentuk_penilaian: Tes tertulis, tugas perancangan database sederhana
+  bobot: 3.9
+  cpl:
+  - CPL07
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan konsep basis data dan DBMS
+  - Mengidentifikasi model data
+  - Mendeskripsikan operasi dasar database
+  kriteria: Ketepatan konsep, pemahaman model data, kemampuan merancang struktur sederhana
+  materi: Basis data, sistem manajemen basis data (DBMS), model data, SQL, dan sistem informasi
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 7
+  pustaka: Elmasri & Navathe (2016), Connolly & Begg (2015)
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep basis data dan menerapkan operasi dasar sistem informasi
+- bentuk_penilaian: Ujian Tengah Semester (tes teori dan/atau praktik)
+  bobot: 20
+  cpl:
+  - CPL03
+  - CPL07
+  deskripsi: Evaluasi capaian CPMK1 dan CPMK2
+  judul: Ujian Tengah Semester
+  kriteria: Penguasaan konsep dan implementasi materi pertemuan 1-7
+  metode: uji tulis
+  minggu: 8
+  tugas: UTS
+  ujian: true
+- bentuk_penilaian: Tes tertulis, studi kasus keamanan
+  bobot: 3.9
+  cpl:
+  - CPL07
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan ancaman keamanan informasi
+  - Mengidentifikasi metode proteksi data
+  - Mendeskripsikan prinsip keamanan CIA
+  kriteria: Ketepatan identifikasi ancaman, pemahaman metode proteksi, penerapan prinsip keamanan
+  materi: Keamanan informasi, ancaman cyber, enkripsi, autentikasi, dan privasi data
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 9
+  pustaka: Whitman & Mattord (2018), Stallings & Brown (2018)
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep keamanan informasi dan menerapkan prinsip proteksi data
+- bentuk_penilaian: Tes tertulis, tugas analisis sistem informasi organisasi
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Menjelaskan peran TIK dalam organisasi
+  - Mengidentifikasi jenis sistem informasi bisnis
+  - Mendeskripsikan e-commerce dan e-business
+  kriteria: Pemahaman peran TIK, ketepatan klasifikasi sistem, kemampuan analisis aplikasi bisnis
+  materi: Aplikasi TIK dalam bisnis dan organisasi, sistem informasi manajemen, e-commerce, dan e-business
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 10
+  pustaka: Laudon & Laudon (2020), O'Brien & Marakas (2011)
+  sub_cpmk: Mahasiswa mampu menjelaskan aplikasi TIK dalam bisnis dan mengidentifikasi sistem informasi organisasi
+- bentuk_penilaian: Tes tertulis, tugas eksplorasi aplikasi mobile
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Menjelaskan teknologi mobile computing
+  - Mengidentifikasi platform mobile
+  - Mendeskripsikan aplikasi mobile dan IoT
+  kriteria: Pemahaman teknologi mobile, ketepatan identifikasi platform, pengetahuan ekosistem aplikasi
+  materi: Teknologi mobile computing, smartphone, tablet, sistem operasi mobile, dan Internet of Things (IoT)
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 11
+  pustaka: Satyanarayanan (2017), Talukder & Yavagal (2016)
+  sub_cpmk: Mahasiswa mampu menjelaskan teknologi mobile computing dan aplikasinya dalam kehidupan sehari-hari
+- bentuk_penilaian: Tes tertulis, tugas analisis layanan cloud
+  bobot: 3.9
+  cpl:
+  - CPL07
+  cpmk:
+  - 1
+  indikator:
+  - Menjelaskan konsep cloud computing
+  - Mengidentifikasi model layanan cloud (IaaS, PaaS, SaaS)
+  - Mendeskripsikan keuntungan dan tantangan cloud
+  kriteria: Ketepatan konsep, pemahaman model layanan, kemampuan analisis kelebihan dan kekurangan
+  materi: Cloud computing, model layanan (IaaS, PaaS, SaaS), deployment model, dan virtualisasi
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 12
+  pustaka: Erl et al. (2013), Marinescu (2017)
+  sub_cpmk: Mahasiswa mampu menjelaskan konsep cloud computing dan menerapkan pemahaman tentang model layanan cloud
+- bentuk_penilaian: Tes tertulis, diskusi kasus etika
+  bobot: 3.9
+  cpl:
+  - CPL05
+  cpmk:
+  - 2
+  indikator:
+  - Menjelaskan isu etika dalam penggunaan TIK
+  - Mengidentifikasi aspek hukum teknologi informasi
+  - Mendeskripsikan hak cipta dan privasi digital
+  kriteria: Pemahaman isu etika, pengetahuan regulasi, kemampuan analisis kasus
+  materi: Etika dan hukum dalam TIK, hak cipta, privasi, cybercrime, dan regulasi teknologi informasi
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 13
+  pustaka: Quinn (2017), Spinello (2017)
+  sub_cpmk: Mahasiswa mampu menjelaskan isu etika dan hukum dalam penggunaan teknologi informasi dan komunikasi
+- bentuk_penilaian: Tes tertulis, tugas eksplorasi teknologi emerging
+  bobot: 3.9
+  cpl:
+  - CPL03
+  cpmk:
+  - 2
+  indikator:
+  - Mengidentifikasi tren teknologi terkini
+  - Menjelaskan konsep AI, Big Data, dan Blockchain
+  - Mendeskripsikan dampak teknologi emerging
+  kriteria: Ketepatan identifikasi tren, pemahaman konsep teknologi baru, kemampuan analisis dampak
+  materi: Tren dan perkembangan teknologi masa depan, AI, Machine Learning, Big Data, Blockchain, dan teknologi emerging
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 14
+  pustaka: Schwab (2017), Lee (2018)
+  sub_cpmk: Mahasiswa mampu mengidentifikasi dan menjelaskan tren serta perkembangan teknologi informasi masa depan
+- bentuk_penilaian: Presentasi, laporan proyek
+  bobot: 4.3
+  cpl:
+  - CPL05
+  cpmk:
+  - 2
+  indikator:
+  - Menyusun analisis komprehensif tentang topik TIK
+  - Mempresentasikan hasil kajian dengan efektif
+  - Mendemonstrasikan pemahaman integratif materi
+  kriteria: Kelengkapan analisis, kualitas presentasi, kedalaman pemahaman, kemampuan komunikasi
+  materi: Proyek akhir - analisis dan presentasi topik TIK pilihan yang mengintegrasikan seluruh materi perkuliahan
+  metode: Tatap Muka, ceramah, diskusi
+  minggu: 15
+  pustaka: Seluruh pustaka yang digunakan selama perkuliahan
+  sub_cpmk: Mahasiswa mampu mengintegrasikan dan mempresentasikan pemahaman komprehensif tentang teknologi informasi dan komunikasi
+- bentuk_penilaian: Ujian Akhir Semester (tes teori, praktik, atau kombinasi)
+  bobot: 25
+  cpl:
+  - CPL03
+  - CPL05
+  - CPL07
+  deskripsi: Evaluasi ketercapaian seluruh CPMK mata kuliah
+  judul: Ujian Akhir Semester
+  kriteria: Penguasaan seluruh CPMK mata kuliah
+  metode: uji tulis
+  minggu: 16
+  tugas: UAS
+  ujian: true
+nama_mk: Pengantar Teknologi Informasi dan Komunikasi
+pengesahan:
+- Taman Ginting, S.Komp., M.Eng
+- Taufik Nurhidayat, S.Kom., M.Kom
+- Yusuf Eko Rohmadi, S.Kom., M.Eng
+periode: Ganjil 2026/2027
+program_studi: Teknik Informatika
+pustaka:
+- Williams, B. K., & Sawyer, S. C. (2015). Using Information Technology (11th ed.). McGraw-Hill Education.
+- Laudon, K. C., & Laudon, J. P. (2020). Management Information Systems - Managing the Digital Firm (16th ed.). Pearson.
+- Stallings, W. (2016). Computer Organization and Architecture (10th ed.). Pearson.
+- Silberschatz, A., Galvin, P. B., & Gagne, G. (2018). Operating System Concepts (10th ed.). Wiley.
+- Kurose, J. F., & Ross, K. W. (2017). Computer Networking - A Top-Down Approach (7th ed.). Pearson.
+semester: 1
+sks_praktikum: 0
+sks_teori: 2
+sub_cpmk:
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu menjelaskan konsep dasar, ruang lingkup, dan evolusi teknologi informasi dan komunikasi
+  domain: kognitif
+  id: Sub-CPMK1
+  level_target: C2
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu menjelaskan arsitektur dan organisasi sistem komputer serta komponen-komponennya
+  domain: kognitif
+  id: Sub-CPMK2
+  level_target: C2
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengidentifikasi dan menjelaskan fungsi berbagai perangkat keras komputer dan peripheral
+  domain: kognitif
+  id: Sub-CPMK3
+  level_target: C2
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu membedakan dan menjelaskan jenis-jenis perangkat lunak sistem dan aplikasi
+  domain: kognitif
+  id: Sub-CPMK4
+  level_target: C2
+- cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan fungsi sistem operasi dan menerapkan konsep manajemen sumber daya komputer
+  domain: kognitif
+  id: Sub-CPMK5
+  level_target: C3
+- cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan konsep jaringan komputer, topologi, dan protokol komunikasi data
+  domain: kognitif
+  id: Sub-CPMK6
+  level_target: C3
+- cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan konsep basis data dan menerapkan operasi dasar sistem informasi
+  domain: kognitif
+  id: Sub-CPMK7
+  level_target: C3
+- cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan konsep keamanan informasi dan menerapkan prinsip proteksi data
+  domain: kognitif
+  id: Sub-CPMK8
+  level_target: C3
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu menjelaskan aplikasi TIK dalam bisnis dan mengidentifikasi sistem informasi organisasi
+  domain: kognitif
+  id: Sub-CPMK9
+  level_target: C3
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu menjelaskan teknologi mobile computing dan aplikasinya dalam kehidupan sehari-hari
+  domain: kognitif
+  id: Sub-CPMK10
+  level_target: C3
+- cpmk:
+  - 1
+  deskripsi: Mahasiswa mampu menjelaskan konsep cloud computing dan menerapkan pemahaman tentang model layanan cloud
+  domain: kognitif
+  id: Sub-CPMK11
+  level_target: C3
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu menjelaskan isu etika dan hukum dalam penggunaan teknologi informasi dan komunikasi
+  domain: kognitif
+  id: Sub-CPMK12
+  level_target: C3
+- cpmk:
+  - 2
+  deskripsi: Mahasiswa mampu mengintegrasikan dan mempresentasikan pemahaman komprehensif tentang teknologi informasi dan komunikasi
+  domain: kognitif
+  id: Sub-CPMK13
+  level_target: C3
