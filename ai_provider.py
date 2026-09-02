@@ -48,7 +48,8 @@ def muat_konfigurasi() -> dict:
 
     if not model:
         raise KonfigurasiAIError("RPS_AI_MODEL belum diset di berkas .env")
-    if not api_key and not (provider == "openai" and "localhost" in base_url or "127.0.0.1" in base_url):
+    lokal = "localhost" in base_url or "127.0.0.1" in base_url
+    if not api_key and not (provider == "openai" and lokal):
         raise KonfigurasiAIError("RPS_AI_API_KEY belum diset di berkas .env")
 
     return {"provider": provider, "api_key": api_key, "base_url": base_url, "model": model}

@@ -14,11 +14,13 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import re
 import secrets
 from datetime import timedelta
 from functools import wraps
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 import yaml
 from dotenv import load_dotenv
@@ -142,6 +144,19 @@ app = Flask(__name__)
 app.secret_key = _muat_secret_key()
 app.permanent_session_lifetime = timedelta(days=14)
 
+# Debug hanya kalau FLASK_ENV=development (lihat .env.example). Default aman:
+# produksi. Pengembangan lokal memakai `flask run --debug`, tidak lewat sini.
+MODE_PENGEMBANGAN = os.environ.get("FLASK_ENV", "production").strip().lower() == "development"
+
+# Cookie sesi: HttpOnly dan SameSite=Lax selalu aktif. Secure hanya kalau
+# aplikasi benar-benar dilayani lewat HTTPS -- set SESSION_COOKIE_SECURE=1
+# di .env server setelah Nginx + sertifikat terpasang.
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "0").strip() == "1",
+)
+
 # Inisialisasi & sinkronisasi database dosen
 database.init_db()
 _password_admin_awal = auth.pastikan_admin_awal()
@@ -167,6 +182,16 @@ def ai_terkonfigurasi() -> bool:
 def current_user() -> dict | None:
     username = session.get("username")
     return auth.cari_pengguna(username) if username else None
+
+
+def tujuan_aman(target: str | None) -> str:
+    """Batasi redirect ke path internal saja, cegah open redirect lewat ?next=."""
+    if not target:
+        return url_for("index")
+    pecah = urlsplit(target)
+    if pecah.scheme or pecah.netloc or not pecah.path.startswith("/"):
+        return url_for("index")
+    return urlunsplit(("", "", pecah.path, pecah.query, pecah.fragment))
 
 
 def login_required(fn):
@@ -1412,8 +1437,7 @@ def login_kirim():
     session.clear()
     session["username"] = u["username"]
     session.permanent = True
-    tujuan = request.args.get("next") or url_for("index")
-    return redirect(tujuan)
+    return redirect(tujuan_aman(request.args.get("next")))
 
 
 @app.route("/logout", methods=["POST"])
@@ -1714,4 +1738,5 @@ def dashboard_mutu_prodi():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("FLASK_PORT", "5000")),
+            debug=MODE_PENGEMBANGAN)

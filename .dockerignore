@@ -1,0 +1,28 @@
+# Rahasia & state runtime. Semuanya di-mount lewat volume saat container
+# jalan, jadi tidak boleh ikut terpanggang ke dalam layer image.
+.env
+.env.production
+.env.staging
+.env.local
+data/.secret_key
+data/users.yaml
+data/prodi_management.db
+
+# Riwayat repo & perkakas pengembangan
+.git
+.github
+.gitignore
+.gitattributes
+.dockerignore
+.claude
+.venv
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Keluaran yang selalu dihasilkan ulang (juga di-mount lewat volume)
+out/
+out-staging/
+data-staging/

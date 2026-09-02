@@ -24,6 +24,12 @@ data/prodi_management.db
 # === Output Dokumen yang Dihasilkan ===
 out/
 
+# === Log server pengembangan lokal ===
+server-5001.stdout.log
+server-5001.stderr.log
+*.stdout.log
+*.stderr.log
+
 # === IDE & OS ===
 .vscode/
 .idea/
