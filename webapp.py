@@ -384,7 +384,7 @@ def baca_daftar_kode(path: Path):
             continue
         kode, _, teks = baris.partition(" - ")
         if teks:
-            hasil.append({"kode": kode.strip(), "teks": teks.strip()})
+            hasil.append({"kode": gen.normalisasi_kode(kode), "teks": teks.strip()})
     return hasil
 
 

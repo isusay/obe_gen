@@ -6,7 +6,7 @@ cpl:
 - CPL02
 - CPL04
 - CPL07
-- CPL-08
+- CPL08
 cpmk:
 - bloom:
   - C4
@@ -19,7 +19,7 @@ cpmk:
 - bloom:
   - C6
   cpl:
-  - CPL-08
+  - CPL08
   - CPL04
   deskripsi: 'Mahasiswa (A) mampu menganalisis kebutuhan serta merancang topologi dan skema pengalamatan jaringan komputer (B)
 
@@ -28,7 +28,7 @@ cpmk:
 - bloom:
   - C4
   cpl:
-  - CPL-08
+  - CPL08
   - CPL04
   - CPL07
   deskripsi: 'Mahasiswa (A) mampu mengimplementasikan konfigurasi, melakukan pengujian, serta menganalisis dan menyelesaikan permasalahan
@@ -86,7 +86,7 @@ mingguan:
 - bentuk_penilaian: TODO
   bobot: 7.5
   cpl:
-  - CPL-08
+  - CPL08
   - CPL04
   cpmk:
   - 2

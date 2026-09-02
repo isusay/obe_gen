@@ -238,6 +238,17 @@ def blok_baris(tbl, baris_acuan: int, jumlah: int):
 # --------------------------------------------------------------------------
 # Data referensi
 # --------------------------------------------------------------------------
+def normalisasi_kode(kode: object) -> str:
+    """Samakan penulisan kode CPL/BK: huruf besar, tanpa tanda hubung/spasi.
+
+    Dipakai bersama oleh generator dan webapp. Dulu hanya generator yang
+    membuang tanda hubung, sehingga `CPL-08` pada berkas referensi dikenal
+    validator sebagai CPL08 tetapi dikenal editor sebagai CPL-08 - dua bagian
+    sistem tidak lagi merujuk hal yang sama.
+    """
+    return str(kode or "").strip().upper().replace("-", "").replace(" ", "")
+
+
 def level_butir(item: dict) -> list[str]:
     """Daftar level target satu CPMK/Sub-CPMK, mis. ["C3", "A1", "P1"].
 
@@ -271,7 +282,7 @@ def muat_referensi(kode_prodi: str = "ti"):
             if not baris:
                 continue
             kode, teks = baris.split(" - ", 1)
-            d[kode.strip().replace("-", "")] = teks.strip()
+            d[normalisasi_kode(kode)] = teks.strip()
         return d
     return (parse(REF / "cpl" / f"{kode_prodi}.md"),
             parse(REF / "bk" / f"{kode_prodi}.md"))
@@ -877,7 +888,7 @@ def periksa(s: dict, nama: str):
         raise Galat(f"{nama}:\n  - " + "\n  - ".join(e))
 
     for k in s["cpl"]:
-        if k not in cpl_ref:
+        if normalisasi_kode(k) not in cpl_ref:
             e.append(f"CPL tidak dikenal: {k}")
     for k in s["bahan_kajian"]:
         if k not in bk_ref:
