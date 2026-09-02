@@ -1,11 +1,16 @@
 versi: 1
-nama: Kamus KKO Taksonomi Bloom Revisi
+nama: Kamus KKO Taksonomi Bloom Revisi (kognitif, afektif, psikomotorik)
 bahasa: id
-domain: kognitif
+domain_per_prefiks:
+  C: kognitif      # Bloom Revisi (Anderson & Krathwohl, 2001)
+  A: afektif       # Krathwohl
+  P: psikomotorik  # Dave
 catatan:
   - Kamus ini digunakan sebagai acuan validasi mutu rumusan CPMK, Sub-CPMK, dan indikator.
   - Level KKO tetap harus dibaca bersama objek, konteks, kondisi, dan kriteria performanya.
   - Kata kerja pada bagian ambigu tidak boleh diputuskan levelnya tanpa membaca konteks kalimat.
+  - Ranah ditentukan oleh prefiks level (C/A/P), mengikuti Panduan Kurikulum OBE APTIKOM hal. 31.
+  - "PERLU DITINJAU - daftar kata kerja A1-A5 dan P1-P5 disusun dari rujukan Krathwohl dan Dave, belum ditinjau tim SPMI. Tinjau sebelum dipakai untuk penilaian resmi."
 
 level:
   C1:
@@ -143,6 +148,158 @@ level:
       - menyusun
     contoh:
       - Mahasiswa mampu merancang solusi keamanan jaringan yang memenuhi kebutuhan organisasi.
+
+  A1:
+    urutan: 1
+    nama: Menerima
+    deskripsi: Bersedia memperhatikan dan menerima keberadaan suatu nilai, gagasan, atau aturan.
+    kata_kerja:
+      - menyimak
+      - memperhatikan
+      - mendengarkan
+      - menanyakan
+      - meminati
+      - bersedia
+      - menghadiri
+      - mematuhi
+      - mengikuti aturan
+    contoh:
+      - Mahasiswa bersedia mematuhi tata tertib praktikum selama perkuliahan berlangsung.
+
+  A2:
+    urutan: 2
+    nama: Menanggapi
+    deskripsi: Berpartisipasi aktif dan memberi reaksi terhadap nilai atau gagasan yang telah diterima.
+    kata_kerja:
+      - menanggapi
+      - merespons
+      - menjawab
+      - berpartisipasi
+      - membantu
+      - menyambut
+      - melaporkan
+      - mengajukan pendapat
+      - mendukung
+    contoh:
+      - Mahasiswa berpartisipasi aktif dalam diskusi kelompok mengenai etika profesi.
+
+  A3:
+    urutan: 3
+    nama: Menilai
+    deskripsi: Menerima suatu nilai sebagai keyakinan pribadi dan menunjukkan komitmen terhadapnya.
+    kata_kerja:
+      - menghargai
+      - mengapresiasi
+      - meyakini
+      - mengusulkan
+      - berinisiatif
+      - bekerja sama
+      - berkomitmen
+      - memprakarsai
+      - mengajak
+    contoh:
+      - Mahasiswa bekerja sama dalam tim multidisiplin untuk menyelesaikan proyek bersama.
+
+  A4:
+    urutan: 4
+    nama: Mengorganisasi
+    deskripsi: Menata nilai-nilai yang dianut menjadi satu sistem yang konsisten dan menyelesaikan pertentangan di antaranya.
+    kata_kerja:
+      - menata prioritas
+      - mengelola diri
+      - menyelaraskan nilai
+      - memadukan nilai
+      - bernegosiasi
+      - membangun konsensus
+      - mempertahankan pendirian
+      - mengatur
+    contoh:
+      - Mahasiswa mengelola diri dan menata prioritas kerja selama pengerjaan proyek tim.
+
+  A5:
+    urutan: 5
+    nama: Karakterisasi
+    deskripsi: Menjadikan nilai sebagai bagian dari watak yang tampak konsisten dalam perilaku sehari-hari.
+    kata_kerja:
+      - bertakwa
+      - berdisiplin
+      - berakhlak
+      - bertanggung jawab
+      - berperilaku jujur
+      - membiasakan diri
+      - menginternalisasi
+      - menjunjung tinggi
+      - meneladankan
+    contoh:
+      - Mahasiswa bertakwa kepada Tuhan Yang Maha Esa dan berdisiplin dalam kehidupan bermasyarakat.
+
+  P1:
+    urutan: 1
+    nama: Imitasi
+    deskripsi: Menirukan gerakan atau prosedur setelah mengamati contoh yang diperagakan.
+    kata_kerja:
+      - menirukan
+      - meniru
+      - menyalin
+      - mereplikasi
+      - mengikuti contoh
+      - mengulangi langkah
+    contoh:
+      - Mahasiswa menirukan langkah konfigurasi perangkat sesuai contoh yang diperagakan dosen.
+
+  P2:
+    urutan: 2
+    nama: Manipulasi
+    deskripsi: Melakukan gerakan atau prosedur berdasarkan panduan tertulis, tanpa perlu melihat contoh langsung.
+    kata_kerja:
+      - merakit
+      - memasang
+      - menyetel
+      - menginstalasi
+      - membongkar pasang
+      - menyambungkan
+    contoh:
+      - Mahasiswa merakit rangkaian sensor sesuai panduan praktikum yang tersedia.
+
+  P3:
+    urutan: 3
+    nama: Presisi
+    deskripsi: Melakukan gerakan atau prosedur secara mandiri, akurat, dan konsisten tanpa panduan.
+    kata_kerja:
+      - mengalibrasi
+      - mengendalikan
+      - memperagakan
+      - menera
+      - melakukan dengan tepat
+      - menguasai teknik
+    contoh:
+      - Mahasiswa mengalibrasi sensor hingga mencapai ambang galat yang ditetapkan.
+
+  P4:
+    urutan: 4
+    nama: Artikulasi
+    deskripsi: Memadukan beberapa keterampilan menjadi rangkaian gerakan yang selaras dan sesuai konteks.
+    kata_kerja:
+      - mengoordinasikan
+      - mengadaptasi
+      - memadukan gerakan
+      - memadukan teknik
+      - merangkai prosedur
+    contoh:
+      - Mahasiswa mengoordinasikan pemasangan perangkat dan konfigurasi jaringan dalam satu rangkaian kerja.
+
+  P5:
+    urutan: 5
+    nama: Naturalisasi
+    deskripsi: Menampilkan keterampilan secara otomatis, mahir, dan efisien tanpa lagi memikirkan langkahnya.
+    kata_kerja:
+      - membiasakan gerakan
+      - menampilkan secara mahir
+      - melakukan secara otomatis
+      - bekerja tanpa bantuan
+      - menguasai penuh
+    contoh:
+      - Mahasiswa menampilkan secara mahir prosedur pemulihan jaringan dalam waktu terbatas.
 
 kata_kerja_tidak_terukur:
   - kata: memahami

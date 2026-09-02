@@ -50,13 +50,58 @@ class PerbandinganLevelKKOTest(unittest.TestCase):
         hasil = generator.bandingkan_level_kko(rps)[0]
         self.assertEqual(hasil["status"], "tidak_sesuai")
 
-    def test_rps_lama_tanpa_target_tidak_dipaksa(self):
+    def test_tanpa_level_sama_sekali_tidak_dipaksa(self):
+        rps = rps_sederhana(cpmk=[{
+            "id": "CPMK1", "deskripsi": "Mampu menjelaskan konsep jaringan."
+        }])
+        hasil = generator.bandingkan_level_kko(rps)[0]
+        self.assertEqual(hasil["status"], "target_belum_ditentukan")
+
+    def test_bloom_dipakai_sebagai_target(self):
+        """`bloom` adalah anotasi yang ikut tercetak di dokumen, jadi ia yang
+        dijadikan target - bukan sekadar catatan historis."""
         rps = rps_sederhana(cpmk=[{
             "id": "CPMK1", "bloom": ["C2", "C3"],
             "deskripsi": "Mampu menjelaskan konsep jaringan."
         }])
         hasil = generator.bandingkan_level_kko(rps)[0]
-        self.assertEqual(hasil["status"], "target_belum_ditentukan")
+        self.assertEqual(hasil["status"], "sesuai")
+        self.assertEqual(hasil["level_terdeteksi"], "C2")
+
+    def test_daftar_lintas_ranah_cocok_salah_satu(self):
+        """Format APTIKOM [C3, A1, P1]: KKO utama cukup cocok salah satunya."""
+        rps = rps_sederhana(sub_cpmk=[{
+            "id": "Sub-CPMK1", "bloom": ["C3", "A1", "P1"],
+            "deskripsi": "Mahasiswa mampu menerapkan protokol komunikasi IoT."
+        }])
+        hasil = generator.bandingkan_level_kko(rps)[0]
+        self.assertEqual(hasil["status"], "sesuai")
+        self.assertEqual(hasil["level_terdeteksi"], "C3")
+
+    def test_ranah_afektif_dikenali(self):
+        rps = rps_sederhana(cpmk=[{
+            "id": "CPMK1", "bloom": ["A5"],
+            "deskripsi": "Mahasiswa bertakwa kepada Tuhan Yang Maha Esa."
+        }])
+        hasil = generator.bandingkan_level_kko(rps)[0]
+        self.assertEqual(hasil["status"], "sesuai")
+        self.assertEqual(hasil["domain"], "afektif")
+
+    def test_ranah_psikomotorik_dikenali(self):
+        rps = rps_sederhana(cpmk=[{
+            "id": "CPMK1", "bloom": ["P2"],
+            "deskripsi": "Mahasiswa merakit rangkaian sensor sesuai panduan."
+        }])
+        hasil = generator.bandingkan_level_kko(rps)[0]
+        self.assertEqual(hasil["status"], "sesuai")
+        self.assertEqual(hasil["domain"], "psikomotorik")
+
+    def test_level_tidak_dikenal_ditolak_validator(self):
+        rps = copy.deepcopy(yaml.safe_load(
+            (BASE / "data" / "rps" / "TI60209.yaml").read_text(encoding="utf8")))
+        rps["cpmk"][0]["bloom"] = ["X9"]
+        with self.assertRaisesRegex(generator.Galat, "level tidak valid: X9"):
+            generator.periksa(rps, "TI60209-uji")
 
     def test_kko_tidak_ditemukan_dilaporkan_tanpa_galat(self):
         rps = rps_sederhana(sub_cpmk=[{
@@ -69,8 +114,8 @@ class PerbandinganLevelKKOTest(unittest.TestCase):
     def test_validator_utama_menolak_level_yang_berbeda(self):
         sumber = BASE / "data" / "rps" / "TI60209.yaml"
         rps = copy.deepcopy(yaml.safe_load(sumber.read_text(encoding="utf8")))
-        rps["cpmk"][0]["domain"] = "kognitif"
-        rps["cpmk"][0]["level_target"] = "C4"
+        rps["cpmk"][0]["bloom"] = ["C4"]
+        rps["cpmk"][0].pop("level_target", None)
         with self.assertRaisesRegex(generator.Galat, "CPMK CPMK1.*C2.*C4"):
             generator.periksa(rps, "TI60209-uji")
 

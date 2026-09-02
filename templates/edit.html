@@ -331,35 +331,45 @@
   const refCpmk = (value) => String(value ?? "").replace(/^CPMK/i, "");
   const nilaiRefCpmk = (value) => /^\d+$/.test(String(value)) ? Number(value) : value;
   const terpilih = (daftar, value) => list(daftar).some(x => String(x) === String(value));
-  const levelKognitif = ["C1", "C2", "C3", "C4", "C5", "C6"];
-  const levelBloomTertinggi = (daftar) => {
-    const level = list(daftar)
-      .map(x => String(x).trim().toUpperCase())
-      .filter(x => levelKognitif.includes(x))
-      .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
-    return level[level.length - 1] || "";
+  // Ranah ditentukan prefiks level (APTIKOM hal. 31): C kognitif, A afektif,
+  // P psikomotorik. Satu butir boleh memuat beberapa level lintas ranah,
+  // mengikuti format anotasi [C3, A1, P1] pada RPS contoh APTIKOM.
+  const RANAH = [
+    ["Kognitif", ["C1", "C2", "C3", "C4", "C5", "C6"]],
+    ["Afektif", ["A1", "A2", "A3", "A4", "A5"]],
+    ["Psikomotorik", ["P1", "P2", "P3", "P4", "P5"]],
+  ];
+  const semuaLevel = RANAH.flatMap(([, daftar]) => daftar);
+  const levelButir = (item) => {
+    const dari = Array.isArray(item?.bloom) || typeof item?.bloom === "string"
+      ? list(item.bloom)
+      : (item?.level_target ? [item.level_target] : []);
+    const hasil = [];
+    dari.map(x => String(x).trim().toUpperCase())
+        .filter(x => semuaLevel.includes(x))
+        .forEach(x => { if (!hasil.includes(x)) hasil.push(x); });
+    return hasil;
   };
-  const opsiLevelTarget = (value) => {
-    const aktif = String(value ?? "").trim().toUpperCase();
-    return `<option value="" ${aktif ? "" : "selected"}>Belum ditentukan</option>` +
-      levelKognitif.map(level =>
-        `<option value="${level}" ${aktif === level ? "selected" : ""}>${level}</option>`
-      ).join("");
-  };
+  const kisiLevel = (daftar, nama) => RANAH.map(([judul, level]) => `
+    <div style="margin-top:.35rem;">
+      <small style="color:var(--muted);">${judul}</small>
+      <div class="check-inline">${level.map(lv =>
+        `<label><input type="checkbox" data-check="${nama}" value="${lv}" ${terpilih(daftar, lv) ? "checked" : ""}> ${lv}</label>`
+      ).join("")}</div>
+    </div>`).join("");
 
   if (!data || typeof data !== "object" || Array.isArray(data)) data = {};
   data.cpmk = list(data.cpmk).map(item => ({
     ...item,
-    domain: item?.domain || "kognitif",
-    level_target: item?.level_target || levelBloomTertinggi(item?.bloom)
+    bloom: levelButir(item)
   }));
   data.sub_cpmk = list(data.sub_cpmk).map(item => ({
     ...item,
     domain: item?.domain || "kognitif",
-    level_target: item?.level_target || ""
+    bloom: levelButir(item)
   }));
   if (data.sub_cpmk.length === 0) {
-    data.sub_cpmk = [{id:"Sub-CPMK1", cpmk:[1], domain:"kognitif", level_target:"C3", deskripsi:"TODO"}];
+    data.sub_cpmk = [{id:"Sub-CPMK1", cpmk:[1], bloom:["C3"], deskripsi:"TODO"}];
   }
   const mingguLama = list(data.mingguan);
   data.mingguan = Array.from({length: Math.max(16, mingguLama.length)}, (_, i) =>
@@ -385,10 +395,10 @@
         </div>
         <div class="two-col">
           <div class="field"><label>ID CPMK</label><input data-field="id" value="${esc(item.id || `CPMK${i + 1}`)}" readonly></div>
-          <div class="field"><label>Domain</label><select data-field="domain"><option value="kognitif" selected>Kognitif</option></select></div>
+          <div class="field"><label>Level KKO</label><div style="font-size:.86rem; color:var(--muted); padding-top:.4rem;">dipilih di bawah</div></div>
         </div>
-        <div class="field" style="margin-top:.65rem;"><label>Level target KKO</label><select data-field="level_target">${opsiLevelTarget(item.level_target)}</select></div>
-        <div style="margin-top:.25rem;"><small style="color:var(--muted);">Satu level dominan C1&ndash;C6. RPS lama otomatis mengambil level Bloom tertinggi.</small></div>
+        <div class="field" style="margin-top:.65rem;"><label>Level KKO</label>${kisiLevel(item.bloom, "bloom")}</div>
+        <div style="margin-top:.25rem;"><small style="color:var(--muted);">Boleh lebih dari satu dan lintas ranah, mis. C3 + A1 + P1. Ranah mengikuti huruf depannya.</small></div>
         <div class="field" style="margin-top:.65rem;"><label>CPL yang dirujuk</label><div class="check-inline">${cekCpl(item.cpl, "cpl")}</div></div>
         <div class="field" style="margin-top:.65rem;"><label>Deskripsi CPMK</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
         </div>
@@ -406,9 +416,9 @@
           </div>
           <div class="two-col">
             <div class="field"><label>ID Sub-CPMK</label><input data-field="id" value="${esc(item.id || `Sub-CPMK${nomor}`)}" readonly></div>
-            <div class="field"><label>Domain</label><select data-field="domain"><option value="kognitif" selected>Kognitif</option></select></div>
+            <div class="field"><label>Level KKO</label><div style="font-size:.86rem; color:var(--muted); padding-top:.4rem;">dipilih di bawah</div></div>
           </div>
-          <div class="field" style="margin-top:.65rem;"><label>Level target KKO</label><select data-field="level_target">${opsiLevelTarget(item.level_target)}</select></div>
+          <div class="field" style="margin-top:.65rem;"><label>Level KKO</label>${kisiLevel(item.bloom, "bloom")}</div>
           <div class="field" style="margin-top:.65rem;"><label>CPMK yang dirujuk</label><div class="check-inline">${cekCpmk(item.cpmk, "cpmk")}</div></div>
           <div class="field" style="margin-top:.65rem;"><label>Deskripsi</label><textarea data-field="deskripsi" required>${esc(item.deskripsi)}</textarea></div>
         </div>
@@ -473,14 +483,15 @@
   function captureCpmk() {
     const lama = list(data.cpmk);
     data.cpmk = $$(".cpmk-card").map((card, i) => {
-      const levelTarget = nilai(card, "level_target").trim().toUpperCase();
+      const butir = { ...(lama[i] || {}) };
+      // Field lama tidak lagi dipakai: ranah kini tersirat dari prefiks level.
+      delete butir.domain;
+      delete butir.level_target;
       return {
-        ...(lama[i] || {}),
+        ...butir,
         id: nilai(card, "id").trim() || `CPMK${i + 1}`,
         cpl: cek(card, "cpl"),
-        domain: nilai(card, "domain").trim().toLowerCase() || "kognitif",
-        level_target: levelTarget,
-        bloom: levelTarget ? [levelTarget] : list(lama[i]?.bloom),
+        bloom: cek(card, "bloom"),
         deskripsi: nilai(card, "deskripsi").trim()
       };
     });
@@ -488,14 +499,18 @@
 
   function captureSubCpmk() {
     const lama = list(data.sub_cpmk);
-    data.sub_cpmk = $$(".sub-card").map((card, i) => ({
-        ...(lama[i] || {}),
+    data.sub_cpmk = $$(".sub-card").map((card, i) => {
+      const butir = { ...(lama[i] || {}) };
+      delete butir.domain;
+      delete butir.level_target;
+      return {
+        ...butir,
         id: nilai(card, "id").trim() || `Sub-CPMK${i + 1}`,
         cpmk: cek(card, "cpmk").map(nilaiRefCpmk),
-        domain: nilai(card, "domain").trim().toLowerCase() || "kognitif",
-        level_target: nilai(card, "level_target").trim().toUpperCase(),
+        bloom: cek(card, "bloom"),
         deskripsi: nilai(card, "deskripsi").trim()
-      }));
+      };
+    });
   }
 
   function captureMingguan() {
@@ -588,7 +603,7 @@
   $("#tambah-cpmk").addEventListener("click", () => {
     captureAll();
     const nomor = data.cpmk.length + 1;
-    data.cpmk.push({id:`CPMK${nomor}`, cpl:data.cpl.slice(0, 1), domain:"kognitif", level_target:"C3", bloom:["C3"], deskripsi:"TODO"});
+    data.cpmk.push({id:`CPMK${nomor}`, cpl:data.cpl.slice(0, 1), bloom:["C3"], deskripsi:"TODO"});
     formDirty = true;
     renderDinamis();
   });
@@ -612,7 +627,7 @@
   $("#tambah-subcpmk").addEventListener("click", () => {
     captureAll();
     const nomor = data.sub_cpmk.length + 1;
-    data.sub_cpmk.push({id:`Sub-CPMK${nomor}`, cpmk:[1], domain:"kognitif", level_target:"C3", deskripsi:"TODO"});
+    data.sub_cpmk.push({id:`Sub-CPMK${nomor}`, cpmk:[1], bloom:["C3"], deskripsi:"TODO"});
     formDirty = true;
     renderSubCpmk();
     renderMingguan();

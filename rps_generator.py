@@ -238,6 +238,27 @@ def blok_baris(tbl, baris_acuan: int, jumlah: int):
 # --------------------------------------------------------------------------
 # Data referensi
 # --------------------------------------------------------------------------
+def level_butir(item: dict) -> list[str]:
+    """Daftar level target satu CPMK/Sub-CPMK, mis. ["C3", "A1", "P1"].
+
+    Sumber kebenarannya kunci `bloom`, yang memang sudah berbentuk daftar dan
+    ikut tercetak di dokumen. Kunci `level_target` lama (nilai tunggal) tetap
+    dibaca sebagai cadangan supaya berkas lama tidak perlu dimigrasi.
+    """
+    nilai = item.get("bloom")
+    if isinstance(nilai, str):
+        nilai = [nilai]
+    daftar = [str(x).strip().upper() for x in (nilai or []) if str(x).strip()]
+    if not daftar:
+        tunggal = str(item.get("level_target", "") or "").strip().upper()
+        daftar = [tunggal] if tunggal else []
+    hasil: list[str] = []
+    for x in daftar:
+        if x not in hasil:
+            hasil.append(x)
+    return hasil
+
+
 def muat_referensi(kode_prodi: str = "ti"):
     """Muat referensi CPL & bahan kajian milik satu program studi
     (data/cpl/<kode_prodi>.md, data/bk/<kode_prodi>.md)."""
@@ -341,8 +362,7 @@ def isi_identitas(doc, s, cpl_ref, bk_ref, lokal):
     blok = blok_baris(tbl, ROW_CPMK + geser, len(s["cpmk"]))
     for tr, item in zip(blok, s["cpmk"]):
         ref = ",".join(lokal[k].replace("CPL", "") for k in item["cpl"])
-        target = str(item.get("level_target", "")).strip()
-        bloom = target if target else ",".join(item.get("bloom", []))
+        bloom = ",".join(level_butir(item))
         c = cells(tr)
         set_cell(c[1], [item["id"]])
         set_cell(c[2], [f"{item['deskripsi'].rstrip()} ({ref})({bloom})"])
@@ -506,21 +526,20 @@ def bandingkan_level_kko(s: dict) -> list[dict]:
     """
     hasil_perbandingan: list[dict] = []
     kamus = kko_parser.muat_kamus()
-    level_valid = {f"C{i}" for i in range(1, 7)}
+    level_valid = {str(x).upper() for x in kamus.get("level", {})}
 
     def periksa_item(komponen: str, nomor: int, item: dict) -> None:
         identitas = str(item.get("id", nomor))
         lokasi = f"{komponen} {identitas}"
         teks = str(item.get("deskripsi", "") or "").strip()
-        domain = str(item.get("domain", "kognitif") or "").strip().lower()
-        target = str(item.get("level_target", "") or "").strip().upper()
+        target = level_butir(item)
         dasar = {
             "komponen": komponen,
             "identitas": identitas,
             "lokasi": lokasi,
             "teks": teks,
-            "domain": domain,
-            "level_target": target,
+            "domain": ", ".join(sorted({kko_parser.domain_dari_level(x, kamus) for x in target} - {""})),
+            "level_target": ", ".join(target),
             "kata_kerja": None,
             "level_terdeteksi": None,
             "kemungkinan_level": [],
@@ -537,18 +556,20 @@ def bandingkan_level_kko(s: dict) -> list[dict]:
             status = "kata_tidak_terukur"
         elif not target:
             status = "target_belum_ditentukan"
-        elif domain != "kognitif" or target not in level_valid:
+        elif not set(target) <= level_valid:
             status = "tidak_dapat_dibandingkan"
         elif utama is None:
             status = "kko_tidak_ditemukan"
         elif utama["kategori"] == "ambigu":
             status = (
                 "perlu_konfirmasi"
-                if target in utama["kemungkinan_level"]
+                if set(utama["kemungkinan_level"]) & set(target)
                 else "tidak_sesuai"
             )
         else:
-            status = "sesuai" if utama["level"] == target else "tidak_sesuai"
+            # Satu butir boleh memuat beberapa level lintas ranah, mis.
+            # [C3, A1, P1]. KKO utama cukup cocok dengan salah satunya.
+            status = "sesuai" if utama["level"] in target else "tidak_sesuai"
         hasil_perbandingan.append({**rincian, "status": status})
 
     for nomor, cpmk in enumerate(s.get("cpmk", []), 1):
@@ -770,7 +791,7 @@ def buat_laporan_mutu_kko(s: dict) -> dict:
         elif status == "tidak_dapat_dibandingkan":
             tambah(
                 "error", item["lokasi"],
-                f"Domain '{item['domain']}' atau target '{target}' tidak didukung.",
+                f"Level target '{target}' tidak dikenal dalam kamus KKO.",
                 status,
             )
         elif status == "target_belum_ditentukan":
@@ -903,13 +924,11 @@ def periksa(s: dict, nama: str):
     id_cpmk = {c["id"] for c in s["cpmk"]}
     if len(id_cpmk) != len(s["cpmk"]):
         e.append("ID CPMK tidak boleh duplikat")
+    level_dikenal = {str(x).upper() for x in kko_parser.muat_kamus().get("level", {})}
     for c in s["cpmk"]:
-        domain = str(c.get("domain", "")).strip().lower()
-        level_target = str(c.get("level_target", "")).strip().upper()
-        if domain and domain != "kognitif":
-            e.append(f"{c['id']} memiliki domain yang belum didukung: {domain}")
-        if level_target and level_target not in {f"C{i}" for i in range(1, 7)}:
-            e.append(f"{c['id']} memiliki level_target tidak valid: {level_target}")
+        for lv in level_butir(c):
+            if lv not in level_dikenal:
+                e.append(f"{c['id']} memiliki level tidak valid: {lv}")
         for k in c["cpl"]:
             if k not in s["cpl"]:
                 e.append(f"{c['id']} merujuk {k} yang tidak dibebankan pada MK ini")
@@ -922,12 +941,9 @@ def periksa(s: dict, nama: str):
     if len(id_sub_cpmk) != len(s["sub_cpmk"]):
         e.append("ID Sub-CPMK tidak boleh duplikat")
     for sc in s["sub_cpmk"]:
-        domain = str(sc.get("domain", "")).strip().lower()
-        level_target = str(sc.get("level_target", "")).strip().upper()
-        if domain and domain != "kognitif":
-            e.append(f"{sc['id']} memiliki domain yang belum didukung: {domain}")
-        if level_target and level_target not in {f"C{i}" for i in range(1, 7)}:
-            e.append(f"{sc['id']} memiliki level_target tidak valid: {level_target}")
+        for lv in level_butir(sc):
+            if lv not in level_dikenal:
+                e.append(f"{sc['id']} memiliki level tidak valid: {lv}")
         for k in sc.get("cpmk", []):
             if f"CPMK{str(k).replace('CPMK','')}" not in id_cpmk:
                 e.append(f"{sc['id']} merujuk CPMK{k} yang tidak ada")

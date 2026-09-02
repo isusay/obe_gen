@@ -21,6 +21,23 @@ BASE = Path(__file__).resolve().parent
 KAMUS_DEFAULT = BASE / "data" / "kko.yaml"
 
 
+DOMAIN_PREFIKS = {"C": "kognitif", "A": "afektif", "P": "psikomotorik"}
+
+
+def domain_dari_level(level: object, kamus: dict[str, Any] | None = None) -> str:
+    """Ranah ditentukan oleh prefiks level: C kognitif, A afektif, P psikomotorik.
+
+    Mengikuti Panduan Kurikulum OBE APTIKOM hal. 31, yang memberi simbol C pada
+    cognitive dan pola penomoran yang sama untuk affective dan psychomotor.
+    """
+    cocok = re.match(r"\s*([A-Za-z])", str(level or ""))
+    if not cocok:
+        return ""
+    huruf = cocok.group(1).upper()
+    peta = (kamus or {}).get("domain_per_prefiks") or DOMAIN_PREFIKS
+    return str(peta.get(huruf, "") or "")
+
+
 class KamusKKOError(ValueError):
     """Kamus KKO tidak tersedia atau strukturnya tidak valid."""
 
@@ -196,7 +213,7 @@ def parse_kko(teks: object, kamus: dict[str, Any] | None = None) -> dict[str, An
         "teks_normal": teks_normal,
         "teks_dianalisis": teks_dianalisis,
         "frasa_pembuka": frasa_pembuka,
-        "domain": str(kamus.get("domain", "kognitif")),
+        "domain": domain_dari_level(utama["level"], kamus) if utama else "",
         "kko_utama": utama,
         "temuan": temuan,
         "tidak_terukur": [x for x in temuan if x["kategori"] == "tidak_terukur"],
