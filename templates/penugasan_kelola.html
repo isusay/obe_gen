@@ -11,6 +11,7 @@
   <p style="color:var(--muted); font-size:.85rem; margin-bottom:1.5rem;">Pilih satu atau lebih dosen yang bertanggung jawab mengampu mata kuliah ini dan menyusun RPS-nya.</p>
   
   <form method="post" action="{{ url_for('penugasan_simpan', kode=kode, kode_mk=kode_mk) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <div style="display:flex; flex-direction:column; gap:.8rem; margin-bottom:1.8rem;">
       {% if dosen_list %}
         {% for d in dosen_list %}

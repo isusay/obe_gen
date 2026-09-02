@@ -35,6 +35,7 @@
 {% else %}
 
 <form method="post" action="{{ url_for('baru_buat') }}">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
   <input type="hidden" name="prodi" value="{{ prodi.kode }}">
   <div class="form-grid">
     <div class="field">

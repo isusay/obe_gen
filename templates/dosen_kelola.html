@@ -13,6 +13,7 @@
 <div id="form-tambah-dosen" style="display:none; padding:1.2rem; border:1px solid var(--border); border-radius:8px; background:var(--card); margin-bottom:1.5rem;">
   <h4 style="margin-top:0; margin-bottom:1rem;">Tambah Dosen Baru</h4>
   <form method="post" action="{{ url_for('dosen_tambah') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
       <div class="field">
         <label for="username">Username (untuk login) *</label>
@@ -75,6 +76,7 @@
           
           {% if d.username != user_login.username %}
           <form class="inline" method="post" action="{{ url_for('dosen_hapus', username=d.username) }}" onsubmit="return confirm('Apakah Anda yakin ingin menghapus dosen {{ d.nama }}? Seluruh riwayat login dan penugasannya juga akan terhapus.');">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
             <button class="btn danger" type="submit">Hapus</button>
           </form>
           {% endif %}
@@ -85,6 +87,7 @@
     <tr id="edit-dosen-{{ loop.index }}" style="display:none; background:var(--card);">
       <td colspan="6" style="padding:1.2rem; border-top:1px dashed var(--border);">
         <form method="post" action="{{ url_for('dosen_edit', username=d.username) }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
           <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
             <div class="field">
               <label>Nama Lengkap & Gelar</label>

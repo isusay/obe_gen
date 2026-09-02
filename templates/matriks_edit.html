@@ -29,6 +29,7 @@
 
 <fieldset style="background:var(--card); padding:1.5rem; border-radius:8px;">
   <form method="post" action="{{ url_for('prodi_matriks_edit_simpan', kode=kode, kode_mk=mk.kode_mk) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
       <div class="field">
         <label>Kode MK</label>

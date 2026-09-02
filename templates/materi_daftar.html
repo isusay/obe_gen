@@ -29,6 +29,7 @@
   {% if ai_aktif %}
   <form class="inline" method="post" action="{{ url_for('materi_buat_semua', kode=kode) }}"
         onsubmit="return confirm('Buat semua materi yang belum tersedia? Proses ini melakukan beberapa panggilan AI dan dapat memerlukan waktu.');">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <button class="btn primary" type="submit">Buat Semua yang Belum Ada</button>
   </form>
   {% endif %}
@@ -61,6 +62,7 @@
     {% endif %}
     <form class="inline" method="post" action="{{ url_for('materi_buat_buku_ajar', kode=kode) }}"
           {% if buku_ada or buku_perlu_diperbarui %}onsubmit="return confirm('Buat ulang buku ajar dari seluruh materi terbaru?');"{% endif %}>
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
       <button class="btn primary" type="submit" {% if not semua_docx %}disabled{% endif %}>
         {{ 'Buat Ulang Buku Ajar' if buku_ada or buku_perlu_diperbarui else 'Gabungkan Buku Ajar' }}
       </button>
@@ -98,6 +100,7 @@
           {% if ai_aktif %}
             <form class="inline" method="post" action="{{ url_for('materi_buat', kode=kode, nomor=item.minggu) }}"
                   {% if item.draf %}onsubmit="return confirm('Buat ulang draf minggu {{ item.minggu }}? Draf saat ini akan diganti.');"{% endif %}>
+              <input type="hidden" name="_csrf" value="{{ csrf_token }}">
               <button class="btn" type="submit">{{ 'Buat Ulang AI' if item.draf else 'Buat Materi AI' }}</button>
             </form>
           {% endif %}

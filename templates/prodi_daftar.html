@@ -34,6 +34,7 @@
       {% if user_login.role == 'admin' %}
       <form class="inline" method="post" action="{{ url_for('prodi_hapus', kode=p.kode) }}"
             onsubmit="return confirm('Hapus prodi {{ p.nama }} beserta seluruh data CPL/BK-nya?');" style="margin-left:auto;">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
         <button class="btn danger" type="submit">Hapus</button>
       </form>
       {% endif %}

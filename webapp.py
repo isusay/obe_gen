@@ -215,11 +215,36 @@ def admin_required(fn):
     return wrapper
 
 
+# --- Proteksi CSRF --------------------------------------------------------
+# Token satu per sesi. Disuntikkan ke tiap form lewat variabel `csrf_token`,
+# lalu diperiksa pada semua request yang mengubah keadaan.
+METODE_AMAN = ("GET", "HEAD", "OPTIONS", "TRACE")
+
+
+def token_csrf() -> str:
+    if "_csrf" not in session:
+        session["_csrf"] = secrets.token_urlsafe(32)
+    return session["_csrf"]
+
+
+@app.before_request
+def periksa_csrf():
+    if request.method in METODE_AMAN:
+        return
+    dikirim = request.form.get("_csrf") or request.headers.get("X-CSRF-Token", "")
+    tersimpan = session.get("_csrf", "")
+    if not tersimpan or not dikirim or not secrets.compare_digest(dikirim, tersimpan):
+        abort(400, description=(
+            "Token CSRF tidak valid atau kedaluwarsa. "
+            "Muat ulang halaman lalu ulangi."))
+
+
 @app.context_processor
 def suntik_user():
     return {
         "user_login": current_user(),
         "jabatan_pengesah": gen.JABATAN_PENGESAH,
+        "csrf_token": token_csrf(),
     }
 
 
@@ -234,13 +259,34 @@ def pemilik_kode(kode: str) -> str | None:
     return s.get("dibuat_oleh") or None
 
 
+def mk_ditugaskan(username: str) -> set[str]:
+    """Kode MK yang ditugaskan ke seorang dosen lewat menu Penugasan Dosen Pengampu.
+
+    Kepemilikan sebuah RPS datang dari dua arah: `dibuat_oleh` di berkas YAML
+    (dosen yang membuat sendiri) dan tabel `penugasan` (ditugaskan prodi).
+    Keduanya harus dihitung, kalau tidak MK yang ditugaskan tidak akan pernah
+    muncul di daftar dosen bersangkutan.
+    """
+    if not username:
+        return set()
+    try:
+        return {
+            str(r.get("kode_mk", "")).strip().upper()
+            for r in database.list_penugasan_by_dosen(username)
+        }
+    except Exception:
+        return set()
+
+
 def bisa_akses_mk(kode: str) -> bool:
     u = current_user()
     if not u:
         return False
     if u["role"] == "admin":
         return True
-    return pemilik_kode(kode) == u["username"]
+    if pemilik_kode(kode) == u["username"]:
+        return True
+    return kode.strip().upper() in mk_ditugaskan(u["username"])
 
 
 def kode_dari_nama_berkas(nama_berkas: str) -> str | None:
@@ -282,6 +328,7 @@ def daftar_mk(pemilik: str | None = None):
     """Ringkasan tiap berkas YAML: kode, nama, status validasi, docx keluaran.
     Kalau pemilik diisi, hanya kembalikan MK dengan dibuat_oleh yang sama (untuk dosen)."""
     hasil = []
+    ditugaskan = mk_ditugaskan(pemilik) if pemilik is not None else set()
     for f in sorted(RPS_DIR.glob("*.yaml")):
         kode = f.stem
         item = {"kode": kode, "berkas": f.name, "nama": "", "status": "OK",
@@ -298,7 +345,9 @@ def daftar_mk(pemilik: str | None = None):
             continue
 
         item["dibuat_oleh"] = s.get("dibuat_oleh", "")
-        if pemilik is not None and item["dibuat_oleh"] != pemilik:
+        if (pemilik is not None
+                and item["dibuat_oleh"] != pemilik
+                and kode.strip().upper() not in ditugaskan):
             continue
         try:
             item["nama"] = s.get("nama_mk", "")

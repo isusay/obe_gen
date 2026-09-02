@@ -101,6 +101,7 @@
   <summary>Edit Draf YAML (Lanjutan)</summary>
   <p class="helper">Draf ini terpisah dari RPS. Jenis, metode, Sub-CPMK, indikator, dan materi RPS akan disinkronkan otomatis saat disimpan.</p>
   <form method="post" action="{{ url_for('materi_simpan', kode=kode, nomor=nomor) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <textarea class="editor-materi" name="isi" spellcheck="false">{{ isi }}</textarea>
     <div class="aksi-draf">
       <button class="btn primary" type="submit">Simpan Draf</button>
@@ -110,6 +111,7 @@
 </details>
 
 <form method="post" action="{{ url_for('materi_hasilkan_docx', kode=kode, nomor=nomor) }}" style="margin-top:1rem;">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
   <button class="btn primary" type="submit">Hasilkan DOCX dari Draf Tersimpan</button>
 </form>
 {% endblock %}

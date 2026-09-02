@@ -18,11 +18,13 @@
       <td>
         <form class="inline" method="post" action="{{ url_for('pengguna_reset', username=u.username) }}"
               onsubmit="return confirm('Reset password {{ u.username }}? Password baru akan ditampilkan sekali.');">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
           <button class="btn" type="submit">Reset Password</button>
         </form>
         {% if u.username != user_login.username %}
         <form class="inline" method="post" action="{{ url_for('pengguna_hapus', username=u.username) }}"
               onsubmit="return confirm('Hapus akun {{ u.username }}?');">
+          <input type="hidden" name="_csrf" value="{{ csrf_token }}">
           <button class="btn danger" type="submit">Hapus</button>
         </form>
         {% endif %}
@@ -36,6 +38,7 @@
 <fieldset style="max-width:420px;">
   <legend>Tambah pengguna</legend>
   <form method="post" action="{{ url_for('pengguna_tambah') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <div class="field" style="margin-bottom:.7rem;">
       <label for="username">Username</label>
       <input type="text" id="username" name="username" required>

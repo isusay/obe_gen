@@ -311,10 +311,10 @@ sub_cpmk:
   level_target: C2
 - cpmk:
   - 1
-  deskripsi: Mahasiswa mampu mengidentifikasi arsitektur sistem IoT dan layer-layer pada ekosistem IoT
+  deskripsi: (A) Mahasiswa (C) yang diberikan deskripsi studi kasus sistem IoT (misalnya smart farming atau smart building) (B) mampu menganalisis arsitekturnya dengan memetakan komponen ke dalam layer perception, network, middleware/processing, dan application, serta menjelaskan alur data antar layer (D)
   domain: kognitif
   id: Sub-CPMK2
-  level_target: C2
+  level_target: C4
 - cpmk:
   - 1
   deskripsi: Mahasiswa mampu menerapkan protokol komunikasi IoT seperti MQTT, CoAP, dan HTTP untuk pertukaran data
@@ -332,34 +332,28 @@ sub_cpmk:
   deskripsi: Mahasiswa mampu mengintegrasikan berbagai jenis sensor (suhu, kelembaban, gerak) dengan mikrokontroler
   domain: kognitif
   id: Sub-CPMK5
-  level_target: C3
+  level_target: C6
 - cpmk:
   - 2
-  deskripsi: Mahasiswa mampu mengendalikan aktuator (relay, motor, LED) melalui sistem IoT
+  deskripsi: Mahasiswa mampu menghubungkan perangkat IoT ke jaringan WiFi dan melakukan komunikasi data
   domain: kognitif
   id: Sub-CPMK6
   level_target: C3
 - cpmk:
   - 2
-  deskripsi: Mahasiswa mampu menghubungkan perangkat IoT ke jaringan WiFi dan melakukan komunikasi data
-  domain: kognitif
-  id: Sub-CPMK7
-  level_target: C3
-- cpmk:
-  - 2
   deskripsi: Mahasiswa mampu mengintegrasikan sistem IoT dengan platform cloud (ThingSpeak, Blynk, atau Firebase)
   domain: kognitif
-  id: Sub-CPMK8
-  level_target: C3
+  id: Sub-CPMK7
+  level_target: C6
 - cpmk:
   - 2
   deskripsi: Mahasiswa mampu menganalisis dan mengatasi permasalahan pada implementasi sistem IoT
   domain: kognitif
-  id: Sub-CPMK9
+  id: Sub-CPMK8
   level_target: C4
 - cpmk:
   - 2
   deskripsi: Mahasiswa mampu mengimplementasikan proyek IoT lengkap dengan integrasi sensor, aktuator, dan cloud platform
   domain: kognitif
-  id: Sub-CPMK10
+  id: Sub-CPMK9
   level_target: C3

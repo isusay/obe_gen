@@ -132,12 +132,14 @@ class SaranKKOAITest(unittest.TestCase):
         with webapp.app.test_client() as client:
             with client.session_transaction() as sesi:
                 sesi["username"] = "admin"
+                sesi["_csrf"] = "token-uji"
             with patch("webapp.ai_terkonfigurasi", return_value=True), patch(
                 "webapp.kko_ai.buat_saran", return_value=hasil_ai
             ):
                 respons = client.post(
                     "/saran-kko/TI60209",
-                    data={"mode": "yaml", "isi": sebelum.decode("utf8")},
+                    data={"mode": "yaml", "isi": sebelum.decode("utf8"),
+                          "_csrf": "token-uji"},
                 )
 
         self.assertEqual(respons.status_code, 200)

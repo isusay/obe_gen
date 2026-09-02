@@ -199,6 +199,7 @@
 {% endif %}
 
 <form method="post" action="{{ url_for('simpan', kode=kode) }}" id="form-simpan" class="rps-form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
   <input type="hidden" name="mode" id="editor-mode" value="form">
   <input type="hidden" name="data_json" id="data-json">
   <input type="hidden" name="normalize_yaml" id="normalize-yaml" value="0">

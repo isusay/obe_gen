@@ -30,6 +30,7 @@
   {% if daftar %}
   <form class="inline" method="post" action="{{ url_for('hasilkan_semua') }}"
         onsubmit="return confirm('Hasilkan dokumen untuk seluruh MK yang valid?');">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <button class="btn" type="submit">Hasilkan Semua</button>
   </form>
   {% endif %}
@@ -118,14 +119,17 @@
       <a class="btn" href="{{ url_for('materi_daftar', kode=mk.kode) }}">Materi</a>
       <form class="inline" method="post" action="{{ url_for('hapus', kode=mk.kode) }}"
             onsubmit="return confirm('Hapus {{ mk.kode }}.yaml beserta dokumen hasilnya?');" style="margin-left:auto;">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
         <button class="btn danger" type="submit">Hapus</button>
       </form>
     </div>
     <div class="aksi">
       <form class="inline" method="post" action="{{ url_for('periksa_satu', kode=mk.kode) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
         <button class="btn" type="submit">Periksa</button>
       </form>
       <form class="inline" method="post" action="{{ url_for('hasilkan_satu', kode=mk.kode) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
         <button class="btn" type="submit">Hasilkan</button>
       </form>
       {% if mk.docx %}
