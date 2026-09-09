@@ -147,5 +147,33 @@ class SaranKKOAITest(unittest.TestCase):
         self.assertEqual(sumber.read_bytes(), sebelum)
 
 
+class ContohJSONPadaPromptTest(unittest.TestCase):
+    """Contoh 'Format respons' di SYSTEM_PROMPT harus JSON yang valid.
+
+    Pernah rusak karena tanda kutip bersarang (\"C3\") ditulis di dalam string
+    tiga-kutip Python, sehingga model diberi contoh cacat lalu mengembalikan
+    struktur yang gagal divalidasi.
+    """
+
+    def _contoh(self):
+        return kko_ai.SYSTEM_PROMPT.split("Format respons:")[1].strip()
+
+    def test_contoh_dapat_diparse(self):
+        json.loads(self._contoh())
+
+    def test_contoh_memuat_kunci_yang_divalidasi(self):
+        data = json.loads(self._contoh())
+        self.assertIsInstance(data.get("ringkasan"), str)
+        self.assertIsInstance(data.get("saran"), list)
+        self.assertTrue(data["saran"])
+        for kunci in ("komponen", "identitas", "teks_asli", "level_target",
+                      "level_target_saran", "rumusan_saran", "alasan", "prioritas"):
+            self.assertIn(kunci, data["saran"][0])
+
+    def test_contoh_lolos_validator_respons(self):
+        """Contoh pada prompt harus lolos pemeriksaan yang sama dengan respons asli."""
+        kko_ai._validasi_respons(json.loads(self._contoh()))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -30,8 +30,8 @@ Format respons:
       "komponen": "CPMK|Sub-CPMK|Indikator|Relasi",
       "identitas": "lokasi/ID komponen",
       "teks_asli": "teks saat ini atau string kosong",
-      "level_target": "level saat ini, mis. \"C3\" atau \"C3, A1, P1\", atau string kosong",
-      "level_target_saran": "usulan level (C1-C6/A1-A5/P1-P5), boleh gabungan, atau string kosong",
+      "level_target": "level saat ini (mis. C3, atau C3+A1+P1) atau string kosong",
+      "level_target_saran": "usulan level dari C1-C6/A1-A5/P1-P5, boleh gabungan, atau string kosong",
       "rumusan_saran": "usulan rumusan atau tindakan konkret",
       "alasan": "alasan singkat yang mengacu pada temuan",
       "prioritas": "tinggi|sedang|rendah"
