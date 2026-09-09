@@ -175,5 +175,50 @@ class ContohJSONPadaPromptTest(unittest.TestCase):
         kko_ai._validasi_respons(json.loads(self._contoh()))
 
 
+class ResponsTerpotongTest(unittest.TestCase):
+    """Respons yang terpotong tidak boleh diterima sebagian.
+
+    Saat jawaban model terpotong karena kehabisan token, pemindaian cadangan
+    di _ambil_json sempat menemukan satu elemen "saran" yang kebetulan utuh
+    lalu mengembalikannya. Objek itu tidak punya "ringkasan", sehingga galat
+    yang muncul menyesatkan: seolah model salah format, padahal jawabannya
+    hanya terpenggal.
+    """
+
+    TERPOTONG = (
+        '{"ringkasan": "perlu perbaikan", "saran": ['
+        '{"komponen": "CPMK", "identitas": "CPMK1", "teks_asli": "x",'
+        ' "level_target": "C3", "level_target_saran": "C3",'
+        ' "rumusan_saran": "y", "alasan": "z", "prioritas": "tinggi"},'
+        '{"komponen": "CPMK", "identitas": "CPMK2", "teks_asli": "x", "level_targ'
+    )
+
+    def test_ditolak_bukan_dikembalikan_sepotong(self):
+        with self.assertRaises(ai_provider.PanggilanAIError) as ctx:
+            kko_ai._ambil_json(self.TERPOTONG)
+        self.assertIn("tidak memuat objek JSON yang valid", str(ctx.exception))
+
+    def test_galat_memuat_petunjuk_untuk_diagnosis(self):
+        with self.assertRaises(ai_provider.PanggilanAIError) as ctx:
+            kko_ai._ambil_json(self.TERPOTONG)
+        self.assertIn("Panjang respons", str(ctx.exception))
+
+    def test_respons_utuh_dalam_markdown_tetap_diterima(self):
+        utuh = ("Berikut hasilnya:" + chr(10) + "```json" + chr(10)
+                + '{"ringkasan": "ok", "saran": [{"komponen": "CPMK",'
+                + ' "identitas": "CPMK1", "teks_asli": "x", "level_target": "C3",'
+                + ' "level_target_saran": "C4", "rumusan_saran": "y",'
+                + ' "alasan": "z", "prioritas": "tinggi"}]}'
+                + chr(10) + "```")
+        hasil = kko_ai._ambil_json(utuh)
+        self.assertEqual(sorted(hasil), ["ringkasan", "saran"])
+        self.assertEqual(len(hasil["saran"]), 1)
+
+    def test_objek_berbentuk_salah_menyebut_kunci_yang_diterima(self):
+        with self.assertRaises(ai_provider.PanggilanAIError) as ctx:
+            kko_ai._validasi_respons({"error": {"message": "quota habis"}})
+        self.assertIn("error", str(ctx.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

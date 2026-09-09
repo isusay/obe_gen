@@ -121,6 +121,14 @@ def _payload_ringkas(rps: dict, laporan: dict) -> dict:
     }
 
 
+def _petunjuk_respons(teks: str, batas: int = 300) -> str:
+    """Ringkas respons mentah supaya kegagalan bisa didiagnosis tanpa menebak."""
+    teks = str(teks or "")
+    potongan = " ".join(teks[:batas].split())
+    ekor = "..." if len(teks) > batas else ""
+    return f"Panjang respons {len(teks)} karakter. Awalnya: {potongan}{ekor}"
+
+
 def _ambil_json(teks: str) -> dict:
     """Ambil objek JSON dari respons model tanpa mencoba memperbaiki JSON rusak."""
     bersih = str(teks or "").strip().lstrip("\ufeff")
@@ -162,11 +170,16 @@ def _ambil_json(teks: str) -> dict:
             data, _ = decoder.raw_decode(bersih[cocok.start():])
         except json.JSONDecodeError:
             continue
-        if isinstance(data, dict):
+        # Hanya terima objek yang benar-benar berbentuk dokumen saran. Tanpa
+        # syarat ini, respons yang terpotong di tengah membuat pemindaian
+        # menemukan satu elemen "saran" yang kebetulan utuh lalu
+        # mengembalikannya - dan galat yang muncul jadi menyesatkan.
+        if isinstance(data, dict) and "ringkasan" in data and "saran" in data:
             return data
 
     raise ai_provider.PanggilanAIError(
-        "respons saran AI tidak memuat objek JSON yang valid"
+        "respons saran AI tidak memuat objek JSON yang valid. "
+        + _petunjuk_respons(bersih)
     )
 
 
@@ -175,7 +188,8 @@ def _validasi_respons(data: dict) -> dict:
     daftar = data.get("saran")
     if not isinstance(ringkasan, str) or not isinstance(daftar, list):
         raise ai_provider.PanggilanAIError(
-            "respons saran AI tidak memiliki ringkasan dan daftar saran yang valid"
+            "respons saran AI tidak memiliki ringkasan dan daftar saran yang valid. "
+            f"Kunci yang diterima: {sorted(data)[:12]}"
         )
 
     hasil = []
@@ -213,7 +227,7 @@ def buat_saran(rps: dict, laporan: dict) -> dict:
     jawaban = ai_provider.panggil(
         SYSTEM_PROMPT,
         prompt,
-        max_tokens=4000,
+        max_tokens=8000,
         temperature=0.2,
         response_format=SARAN_KKO_RESPONSE_FORMAT,
     )
